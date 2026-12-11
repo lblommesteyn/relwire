@@ -116,3 +116,99 @@ def round (m : Mode) (idle : Option Bool) (r : Nat) (cells : List (Agent × Bool
   cells.map fun (s,b) => sample s r b v
 
 end RelWire
+
+namespace RelWire
+def encode : Mode → Bool → Drive
+  | .low,true | .high,false => .z
+  | _,true => .high
+  | _,false => .low
+
+def conventionalBias : Mode → Option Bool → Prop
+  | .low, idle => idle = some true
+  | .high, idle => idle = some false
+  | .push, _ => True
+
+theorem replay_electrical (m : Mode) (idle : Option Bool) (b : Bool)
+    (h : conventionalBias m idle) : resolve m idle [encode m b] = .bit b := by
+  cases m <;> cases b <;> simp_all [conventionalBias, resolve, encode]
+
+example : resolve .low (some false) [Drive.high] = .bit true ∧
+    resolve .low (some false) [encode .low true] = .bit false := by decide
+
+theorem round_success (m : Mode) (idle : Option Bool) (r : Nat)
+    (cells : List (Agent × Bool)) {a b : Agent}
+    (ha : some a ∈ round m idle r cells) (hb : some b ∈ round m idle r cells) :
+    a.bits.headD false = b.bits.headD false := by
+  obtain ⟨⟨s,i⟩,_,hx⟩ := List.mem_map.mp ha
+  obtain ⟨⟨t,j⟩,_,hy⟩ := List.mem_map.mp hb
+  exact sample_agreement hx hy
+
+inductive Event where
+  | data (role : Nat) (intended : Bool) (v : Bus)
+  | tick
+def transition (s : Agent) : Event → Option Agent
+  | .data r b v => sample s r b v
+  | .tick => some s
+
+theorem preserves_loss {q : Nat} {s t : Agent} {e : Event}
+    (lost : q ∈ s.lost) (h : transition s e = some t) : q ∈ t.lost := by
+  cases e with
+  | tick => cases h; exact lost
+  | data r b v =>
+    cases v <;> simp [transition, sample] at h
+    subst t
+    split <;> simp_all
+
+theorem persistent_surrender {q : Nat} {s t : Agent} (events : List Event)
+    (lost : q ∈ s.lost) (h : events.foldlM transition s = some t)
+    (m : Mode) (bit : Bool) : drive t q m bit = .z := by
+  induction events generalizing s with
+  | nil =>
+    change some s = some t at h
+    cases h
+    simp [drive, supplies, lost]
+  | cons e es ih =>
+    cases hx : transition s e with
+    | none => simp [List.foldlM,hx] at h
+    | some u =>
+      apply ih (preserves_loss lost hx)
+      simpa [List.foldlM,hx] using h
+end RelWire
+
+namespace RelWire
+-- Observer memory indexed by (field, bit). A sample overwrites only its
+-- addressed cell. A later sample of the same address replaces the old value.
+abbrev Addr := Nat × Nat
+abbrev Memory := Addr → Option Bool
+def storeBit (mem : Memory) (a : Addr) (b : Bool) : Memory :=
+  fun k => if k = a then some b else mem k
+def receive (mem : Memory) (xs : List (Addr × Bool)) : Memory :=
+  xs.foldl (fun m pair => storeBit m pair.1 pair.2) mem
+
+theorem untouched (m : Memory) (xs : List (Addr × Bool)) (a : Addr)
+    (fresh : ∀ x ∈ xs, x.1 ≠ a) : receive m xs a = m a := by
+  induction xs generalizing m with
+  | nil => rfl
+  | cons p ps ih =>
+    change receive (storeBit m p.1 p.2) ps a = _
+    rw [ih _ (fun x hx => fresh x (List.mem_cons_of_mem _ hx))]
+    simp [storeBit, Ne.symm (fresh p (by simp))]
+
+theorem last_transmitted (m : Memory) (pre post : List (Addr × Bool)) (a : Addr)
+    (b : Bool) (lastWrite : ∀ x ∈ post, x.1 ≠ a) :
+    receive m (pre ++ (a,b)::post) a = some b := by
+  simp only [receive, List.foldl_append, List.foldl_cons]
+  change receive (storeBit (receive m pre) a b) post a = some b
+  rw [untouched _ _ _ lastWrite]
+  simp [storeBit]
+
+def runBranch (n : Nat) (hist : List Bool) : Bool :=
+  let xs := hist.take n
+  match xs with
+  | [] => false
+  | b :: rest => rest.length + 1 == n && rest.all (· == b)
+
+theorem branch_on_shared_suffix {h k : List Bool} {n : Nat}
+    (agreed : h.take n = k.take n) : runBranch n h = runBranch n k := by
+  simp only [runBranch, agreed]
+end RelWire
