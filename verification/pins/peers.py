@@ -5,7 +5,7 @@ from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer
 import image_i2c
 import image_spi
 import image_uart
-from relwire_tt import Core, decode, load_stream
+from relwire_tt import Core, RelWireChip, decode, load_stream
 
 async def send(d, b):
     await FallingEdge(d.clk)
@@ -16,7 +16,7 @@ async def send(d, b):
     d.stb.value = 0
     await ClockCycles(d.clk, 3, rising=False)
 
-async def boot(d, img, cores, idle=15):
+async def boot(d, img, cores, idle=15, host_api=False):
     cocotb.start_soon(Clock(d.clk, 20, unit="ns").start())
     d.rst_n.value = 0
     d.idle.value = idle
@@ -25,8 +25,25 @@ async def boot(d, img, cores, idle=15):
     await ClockCycles(d.clk, 8)
     d.rst_n.value = 1
     await ClockCycles(d.clk, 8)
-    for b in load_stream(img, cores):
-        await send(d, b)
+    if host_api:
+        # Record the synchronous MicroPython port interface and replay every
+        # loader transition at the package pins, including frame reset.
+        actions = []
+        class Port:
+            def set_data(self, value): actions.append((d.data, value))
+            def set_frame(self, value): actions.append((d.frame, value))
+            def set_strobe(self, value): actions.append((d.stb, value))
+            def wait(self, cycles): actions.append((None, cycles))
+        RelWireChip(Port()).load(img, cores)
+        await FallingEdge(d.clk)
+        for signal, value in actions:
+            if signal is None:
+                await ClockCycles(d.clk, value, rising=False)
+            else:
+                signal.value = value
+    else:
+        for b in load_stream(img, cores):
+            await send(d, b)
 
 async def fields(d, img, core):
     value = 0
@@ -209,10 +226,10 @@ async def spi_external_target(d, mode):
         assert (got["mosi"],got["miso"])==(mosi,miso)
 
 @cocotb.test(timeout_time=2, timeout_unit="ms")
-@cocotb.parametrize(fault=["clean","parity","stop","omitted_cores"])
+@cocotb.parametrize(fault=["clean","parity","stop","omitted_cores","host_load"])
 async def uart7e1_external_tx(d, fault):
     import image_7e1
-    await boot(d,image_7e1,[Core([], {}) for _ in range(1 if fault=="omitted_cores" else 4)])
+    await boot(d,image_7e1,[Core([], {}) for _ in range(1 if fault in ("omitted_cores","host_load") else 4)], host_api=fault=="host_load")
     # A pin-level status monitor must see the transient mismatch even when
     # a later event overwrites last_code.
     observed=[]
@@ -230,7 +247,7 @@ async def uart7e1_external_tx(d, fault):
         await Timer(22013,unit="ns")
     d.peer_out.value=1
     await monitor_task
-    assert (7 in observed)==(fault!="clean")
+    assert (7 in observed)==(fault in ("parity","stop","omitted_cores"))
     await finish(d)
     assert (await fields(d,image_7e1,0))["data"]==bits
 
