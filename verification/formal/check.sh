@@ -12,3 +12,8 @@ LEAN_PATH="$tmp" lean --run Sampling.lean > "$tmp/lean-sample"
 dune exec --root ../.. ./verification/ocaml/sampling.exe > "$tmp/ocaml-sample"
 diff -u "$tmp/lean-sample" "$tmp/ocaml-sample"
 wc -l < "$tmp/lean-sample"
+LEAN_PATH="$tmp" lean -o "$tmp/Arbitration.olean" Arbitration.lean
+LEAN_PATH="$tmp" lean --run Contest.lean > "$tmp/lean-contest"
+dune exec --root ../.. ./verification/ocaml/contest.exe > "$tmp/ocaml-contest"
+diff -u "$tmp/lean-contest" "$tmp/ocaml-contest"
+wc -l < "$tmp/lean-contest"
