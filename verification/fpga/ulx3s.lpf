@@ -1,0 +1,48 @@
+LOCATE COMP "clk" SITE "G2";  # clk_25mhz
+IOBUF PORT "clk" IO_TYPE=LVCMOS33;
+LOCATE COMP "reset_n" SITE "A5";  # gn[8]
+IOBUF PORT "reset_n" IO_TYPE=LVCMOS33;
+LOCATE COMP "strobe" SITE "A4";  # gp[8]
+IOBUF PORT "strobe" IO_TYPE=LVCMOS33;
+LOCATE COMP "frame" SITE "A2";  # gp[9]
+IOBUF PORT "frame" IO_TYPE=LVCMOS33;
+LOCATE COMP "data[0]" SITE "B11";  # gp[0]
+IOBUF PORT "data[0]" IO_TYPE=LVCMOS33;
+LOCATE COMP "status[0]" SITE "C11";  # gn[0]
+IOBUF PORT "status[0]" IO_TYPE=LVCMOS33;
+LOCATE COMP "data[1]" SITE "A10";  # gp[1]
+IOBUF PORT "data[1]" IO_TYPE=LVCMOS33;
+LOCATE COMP "status[1]" SITE "A11";  # gn[1]
+IOBUF PORT "status[1]" IO_TYPE=LVCMOS33;
+LOCATE COMP "data[2]" SITE "A9";  # gp[2]
+IOBUF PORT "data[2]" IO_TYPE=LVCMOS33;
+LOCATE COMP "status[2]" SITE "B10";  # gn[2]
+IOBUF PORT "status[2]" IO_TYPE=LVCMOS33;
+LOCATE COMP "data[3]" SITE "B9";  # gp[3]
+IOBUF PORT "data[3]" IO_TYPE=LVCMOS33;
+LOCATE COMP "status[3]" SITE "C10";  # gn[3]
+IOBUF PORT "status[3]" IO_TYPE=LVCMOS33;
+LOCATE COMP "data[4]" SITE "A7";  # gp[4]
+IOBUF PORT "data[4]" IO_TYPE=LVCMOS33;
+LOCATE COMP "status[4]" SITE "A8";  # gn[4]
+IOBUF PORT "status[4]" IO_TYPE=LVCMOS33;
+LOCATE COMP "data[5]" SITE "C8";  # gp[5]
+IOBUF PORT "data[5]" IO_TYPE=LVCMOS33;
+LOCATE COMP "status[5]" SITE "B8";  # gn[5]
+IOBUF PORT "status[5]" IO_TYPE=LVCMOS33;
+LOCATE COMP "data[6]" SITE "C6";  # gp[6]
+IOBUF PORT "data[6]" IO_TYPE=LVCMOS33;
+LOCATE COMP "status[6]" SITE "C7";  # gn[6]
+IOBUF PORT "status[6]" IO_TYPE=LVCMOS33;
+LOCATE COMP "data[7]" SITE "A6";  # gp[7]
+IOBUF PORT "data[7]" IO_TYPE=LVCMOS33;
+LOCATE COMP "status[7]" SITE "B6";  # gn[7]
+IOBUF PORT "status[7]" IO_TYPE=LVCMOS33;
+LOCATE COMP "pins[0]" SITE "B1";  # gn[9]
+IOBUF PORT "pins[0]" IO_TYPE=LVCMOS33;
+LOCATE COMP "pins[1]" SITE "C4";  # gp[10]
+IOBUF PORT "pins[1]" IO_TYPE=LVCMOS33;
+LOCATE COMP "pins[2]" SITE "B4";  # gn[10]
+IOBUF PORT "pins[2]" IO_TYPE=LVCMOS33;
+LOCATE COMP "pins[3]" SITE "U18";  # gp[14]
+IOBUF PORT "pins[3]" IO_TYPE=LVCMOS33;
