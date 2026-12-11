@@ -212,3 +212,11 @@ theorem branch_on_shared_suffix {h k : List Bool} {n : Nat}
     (agreed : h.take n = k.take n) : runBranch n h = runBranch n k := by
   simp only [runBranch, agreed]
 end RelWire
+
+namespace RelWire
+theorem replay_valid_trace (m : Mode) (idle : Option Bool) (bias : conventionalBias m idle)
+    (xs : List Bool) (s : Agent) :
+    observe s (xs.map (fun b => resolve m idle [encode m b])) =
+    observe s (xs.map Bus.bit) := by
+  simp only [replay_electrical m idle _ bias]
+end RelWire

@@ -233,3 +233,52 @@ async def uart7e1_external_tx(d, fault):
     assert (7 in observed)==(fault!="clean")
     await finish(d)
     assert (await fields(d,image_7e1,0))["data"]==bits
+
+@cocotb.test(timeout_time=3, timeout_unit="ms")
+async def uart_standard_baud(d):
+    import image_uart9600
+    await boot(d,image_uart9600,[Core([], {}) for _ in range(4)])
+    await Timer(8307,unit="ns")
+    bits="11010001"
+    d.peer_oe.value=1
+    for b in "0"+bits+"1":
+        d.peer_out.value=int(b)
+        await Timer(104167,unit="ns")  # independent 9600 baud source
+    await finish(d)
+    assert (await fields(d,image_uart9600,0))["data"]==bits
+
+@cocotb.test(timeout_time=2, timeout_unit="ms")
+@cocotb.parametrize(khz=[100,400])
+async def i2c_external_controller_rate(d,khz):
+    import image_i2c_ns
+    cores=[Core(["target"],{"ack":"0","ack2":"0"})]+[Core([], {}) for _ in range(3)]
+    await boot(d,image_i2c_ns,cores)
+    await Timer(6505,unit="ns")
+    low,high=(5500,4500) if khz==100 else (1500,1000)
+    d.peer_out.value=0
+    d.peer_oe.value=2
+    await Timer(5000,unit="ns")
+    addr,data="10100110","01011101"
+    for n,b in enumerate(addr+"1"+data+"1"):
+        # Hold prior SDA until SCL has fallen, then give the peer setup time.
+        prev=int(d.peer_oe.value)&2
+        d.peer_oe.value=prev|1
+        await Timer(100,unit="ns")
+        mask=0 if b=="1" else 2
+        d.peer_oe.value=mask|1
+        await Timer(low-100,unit="ns")
+        d.peer_oe.value=mask
+        await Timer(high//2,unit="ns")
+        assert int(d.sda.value)==(0 if n in (8,17) else int(b)),(khz,n)
+        await Timer(high-high//2,unit="ns")
+    d.peer_oe.value=1
+    await Timer(200,unit="ns")
+    d.peer_oe.value=3
+    await Timer(low,unit="ns")
+    d.peer_oe.value=2
+    await Timer(high,unit="ns")
+    d.peer_oe.value=0
+    await finish(d)
+    for core in range(4):
+        got=await fields(d,image_i2c_ns,core)
+        assert (got["addr"],got["data"])==(addr,data)
