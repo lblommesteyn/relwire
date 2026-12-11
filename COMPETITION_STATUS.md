@@ -15,3 +15,6 @@ The tapeout CI recorded successful GDS, precheck, gl_test and gl_pins jobs at [r
 4. Build FPGA and waveform demonstrations, prior-art and reproducibility reports.
 
 No physical board has been identified for this checkout. FPGA timing, device interoperability and silicon behavior remain unmeasured. AI assistance includes the baseline setup, execution and evidence notes.
+
+## Proof coverage
+Lean 4.24 checks ordinary data sample agreement, bit-branch consistency, aperture stability, immediate demotion, observer field reconstruction, replay composition, held-low waits and suppressed transition classification. Common program point and stable input are assumptions. Arbitrary instruction execution, exceptional field types, complete projection correctness and progress remain open. Run verification/formal/check.sh with lean on PATH. All 1089 wire cases for up to four drivers agree with OCaml. The tapeout cocotb passed 9/9 locally. Independent peers passed 72 UART and six mode-0 SPI cases against the OCaml simulator (dune exec ./verification/ocaml/peers.exe).
