@@ -1,0 +1,5 @@
+read_verilog hw/rpm_core.v
+prep -top rpm_core
+async2sync
+opt
+sat -verify -seq 2 -tempinduct -set role_mask 0 -set-at 1 rst_n 0 -prove oe 0

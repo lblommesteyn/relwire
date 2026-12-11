@@ -1,0 +1,7 @@
+SAT proof finished - no model found: SUCCESS!
+SAT proof finished - no model found: SUCCESS!
+SAT proof finished - no model found: SUCCESS!
+SAT proof finished - no model found: SUCCESS!
+SAT proof finished - no model found: SUCCESS!
+SAT proof finished - no model found: SUCCESS!
+Yosys 0.33 (git sha1 2584903a060)

@@ -1,0 +1,3 @@
+inverted output detected by uart_external_rx
+discard observed data detected by uart_external_tx
+ignore held clock detected by i2c_external_target

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480">
+<rect width="100%" height="100%" fill="white"/><g font-family="sans-serif" fill="#132740">
+<text x="20.0" y="32" font-size="24">Shared poll/reply image · four RTL cores</text>
+<text x="20.0" y="56" font-size="14">Package pins and internal drive enables, sampled once per logical tick. Each tick spans 11 input clocks.</text>
+<text x="20.0" y="107" font-size="14">Clock</text>
+<path d="M195.0 92 H212.4 V107 H246.0 V92 H268.8 V107 H302.5 V92 H325.3 V107 H358.9 V92 H381.7 V107 H415.4 V92 H438.2 V107 H471.8 V92 H494.6 V107 H528.3 V92 H551.1 V107 H584.7 V92 H607.5 V107 H641.2 V92 H664.0 V107 H697.6 V92 H720.4 V107 H754.1 V92 H776.9 V107 H810.5 V92 H833.3 V107 H867.0 V92 H889.8 V107 H923.4 V92 H946.2 V107 H948.4 V92 H1045.0" fill="none" stroke="#176a74" stroke-width="2"/>
+<text x="20.0" y="151" font-size="14">Resolved data</text>
+<path d="M195.0 136 H215.6 V151 H327.4 V136 H609.7 V151 H723.7 V136 H1045.0" fill="none" stroke="#176a74" stroke-width="2"/>
+<text x="20.0" y="195" font-size="14">Losing initiator drives</text>
+<path d="M195.0 195 H212.4 V180 H246.0 V195 H1045.0" fill="none" stroke="#176a74" stroke-width="2"/>
+<text x="20.0" y="239" font-size="14">Winning initiator drives</text>
+<path d="M195.0 239 H212.4 V224 H358.9 V239 H381.7 V224 H415.4 V239 H438.2 V224 H471.8 V239 H494.6 V224 H528.3 V239 H551.1 V224 H584.7 V239 H607.5 V224 H641.2 V239 H664.0 V224 H697.6 V239 H720.4 V224 H754.1 V239 H776.9 V224 H810.5 V239 H833.3 V224 H867.0 V239 H889.8 V224 H923.4 V239 H946.2 V224 H948.4 V239 H1045.0" fill="none" stroke="#176a74" stroke-width="2"/>
+<text x="20.0" y="283" font-size="14">Target drives</text>
+<path d="M195.0 283 H609.7 V268 H723.7 V283 H1045.0" fill="none" stroke="#176a74" stroke-width="2"/>
+<text x="20.0" y="327" font-size="14">Observer drives</text>
+<path d="M195.0 327 H1045.0" fill="none" stroke="#176a74" stroke-width="2"/>
+<text x="20.0" y="371" font-size="14">Losing role demoted</text>
+<path d="M195.0 371 H248.2 V356 H1045.0" fill="none" stroke="#176a74" stroke-width="2"/>
+<text x="242.0" y="78" font-size="11">ID</text>
+<text x="242.0" y="133" font-size="11">0</text>
+<text x="298.5" y="78" font-size="11">ID</text>
+<text x="298.5" y="133" font-size="11">0</text>
+<text x="354.9" y="78" font-size="11">ID</text>
+<text x="354.9" y="133" font-size="11">1</text>
+<text x="411.4" y="78" font-size="11">ID</text>
+<text x="411.4" y="133" font-size="11">1</text>
+<text x="467.8" y="78" font-size="11">Q</text>
+<text x="467.8" y="133" font-size="11">1</text>
+<text x="524.3" y="78" font-size="11">R</text>
+<text x="524.3" y="133" font-size="11">1</text>
+<text x="580.7" y="78" font-size="11">R</text>
+<text x="580.7" y="133" font-size="11">1</text>
+<text x="637.2" y="78" font-size="11">R</text>
+<text x="637.2" y="133" font-size="11">0</text>
+<text x="693.6" y="78" font-size="11">R</text>
+<text x="693.6" y="133" font-size="11">0</text>
+<text x="750.1" y="78" font-size="11">C</text>
+<text x="750.1" y="133" font-size="11">1</text>
+<text x="806.5" y="78" font-size="11">C</text>
+<text x="806.5" y="133" font-size="11">1</text>
+<text x="863.0" y="78" font-size="11">C</text>
+<text x="863.0" y="133" font-size="11">1</text>
+<text x="919.4" y="78" font-size="11">C</text>
+<text x="919.4" y="133" font-size="11">1</text>
+<path d="M248.2 150 V382" stroke="#aa482c" stroke-dasharray="3 4"/>
+<text x="20.0" y="409" font-size="14">Tick 49: initiator 0 has lost arbitration. Its output enables stay clear for the rest of this trace.</text>
+<text x="20.0" y="437" font-size="14">ID = winning ID 0011, Q = request 1, R = target reply 1100, C = CRC-4. All four cores read back the same fields.</text>
+<text x="20.0" y="459" font-size="14">A high drive-enable lane means at least one protocol wire is driven by that core.</text>
+</g></svg>

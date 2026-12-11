@@ -1,0 +1,13 @@
+# Negative experiment. An endpoint tries to encode an unsent private bit
+# by selecting a long or short pulse. Endpoint projection must reject this.
+wire D push_pull pull_up
+field secret[1] from sender
+time fall, rise from sender
+protocol {
+  edge D -> 0 @fall in [10,inf]
+  if secret[0] == 1 {
+    edge D -> 1 @rise in [40,inf]
+  } else {
+    edge D -> 1 @rise in [20,inf]
+  }
+}

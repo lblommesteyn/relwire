@@ -1,0 +1,26 @@
+# Seven data bits LSB first, even parity, one stop bit, 100 ticks per cell.
+wire TXD push_pull pull_up
+field data[7] from tx
+crc parity[1] poly 1 from tx
+lit start_bit = 0 from tx
+lit stop_bit = 1 from tx
+time start from tx
+protocol {
+  edge TXD -> 0 @start in [10,inf]
+  after mid 50
+  sample TXD start_bit[0]
+  repeat i 7 {
+    after boundary 50
+    put TXD data[i]
+    after mid 50
+    sample TXD data[i] into parity
+  }
+  after boundary 50
+  put TXD parity[0]
+  after mid 50
+  sample TXD parity[0]
+  after boundary 50
+  put TXD stop_bit[0]
+  after mid 50
+  sample TXD stop_bit[0]
+}
