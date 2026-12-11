@@ -14,6 +14,7 @@ dune exec relwirec -- verification/programs/uart7e1.rw --emit-image "$out/image_
 dune exec relwirec -- examples/i2c_ns.rw --tick-ns 220 --emit-image "$out/image_i2c_ns.py"
 sed "s/const bit  = 100/const bit  = 474/" examples/uart.rw > "$out/uart9600.rw"
 dune exec relwirec -- "$out/uart9600.rw" --emit-image "$out/image_uart9600.py"
+dune exec relwirec -- verification/programs/handshake.rw --emit-image "$out/image_handshake.py"
 export PYTHONPATH="$out:$root/host:$root/verification/pins"
 cd "$out"
 make -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb COCOTB_TEST_MODULES=peers VERILOG_SOURCES="$root/verification/pins/tb.v $root/hw/rpm_top.v ${RELWIRE_CORE:-$root/hw/rpm_core.v}"

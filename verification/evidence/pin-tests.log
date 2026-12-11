@@ -1,16 +1,17 @@
-wrote /tmp/tmp.7JKXMxRwkr/image_uart.py (13 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_spi.py (10 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_i2c.py (25 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_poll.py (22 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_spi1.py (10 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_spi2.py (10 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_spi3.py (10 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_7e1.py (17 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_i2c_ns.py (25 words)
-wrote /tmp/tmp.7JKXMxRwkr/image_uart9600.py (13 words)
+wrote /tmp/tmp.axmDKqSyjo/image_uart.py (13 words)
+wrote /tmp/tmp.axmDKqSyjo/image_spi.py (10 words)
+wrote /tmp/tmp.axmDKqSyjo/image_i2c.py (25 words)
+wrote /tmp/tmp.axmDKqSyjo/image_poll.py (22 words)
+wrote /tmp/tmp.axmDKqSyjo/image_spi1.py (10 words)
+wrote /tmp/tmp.axmDKqSyjo/image_spi2.py (10 words)
+wrote /tmp/tmp.axmDKqSyjo/image_spi3.py (10 words)
+wrote /tmp/tmp.axmDKqSyjo/image_7e1.py (17 words)
+wrote /tmp/tmp.axmDKqSyjo/image_i2c_ns.py (25 words)
+wrote /tmp/tmp.axmDKqSyjo/image_uart9600.py (13 words)
+wrote /tmp/tmp.axmDKqSyjo/image_handshake.py (16 words)
 rm -f results.xml
 "make" -f /home/luke/relwire-competition/tools/cocotb/lib/python3.11/site-packages/cocotb_tools/makefiles/Makefile.sim results.xml
-make[1]: Entering directory '/tmp/tmp.7JKXMxRwkr'
+make[1]: Entering directory '/tmp/tmp.axmDKqSyjo'
 mkdir -p sim_build
 /usr/bin/iverilog -o sim_build/sim.vvp -s tb -g2012 -f sim_build/cmds.f  /home/luke/relwire-competition/relwire/verification/pins/tb.v /home/luke/relwire-competition/relwire/hw/rpm_top.v /home/luke/relwire-competition/relwire/hw/rpm_core.v
 rm -f results.xml
@@ -19,68 +20,74 @@ COCOTB_TEST_MODULES=peers COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=t
      -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /home/luke/relwire-competition/tools/cocotb/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
      0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
-     0.00ns INFO     cocotb                             Seeding Python random module with 1797025102
+     0.00ns INFO     cocotb                             Seeding Python random module with 1797025426
      0.00ns INFO     cocotb                             Initialized cocotb v2.0.1 from /home/luke/relwire-competition/tools/cocotb/lib/python3.11/site-packages/cocotb
      0.00ns INFO     cocotb                             Running tests
-     0.00ns INFO     cocotb.regression                  running peers.uart_external_tx (1/18)
+     0.00ns INFO     cocotb.regression                  running peers.uart_external_tx (1/20)
 277770.00ns INFO     cocotb.regression                  peers.uart_external_tx passed
-277770.00ns INFO     cocotb.regression                  running peers.uart_external_rx (2/18)
+277770.00ns INFO     cocotb.regression                  running peers.uart_external_rx (2/20)
 538250.00ns INFO     cocotb.regression                  peers.uart_external_rx passed
-538250.00ns INFO     cocotb.regression                  running peers.spi_external_controller (3/18)
+538250.00ns INFO     cocotb.regression                  running peers.spi_external_controller (3/20)
 727140.00ns INFO     cocotb.regression                  peers.spi_external_controller passed
-727140.00ns INFO     cocotb.regression                  running peers.i2c_external_target (4/18)
+727140.00ns INFO     cocotb.regression                  running peers.i2c_external_target (4/20)
 1225630.00ns INFO     cocotb.regression                  peers.i2c_external_target passed
-1225630.00ns INFO     cocotb.regression                  running peers.arbitrate_poll_reply (5/18)
+1225630.00ns INFO     cocotb.regression                  running peers.arbitrate_poll_reply (5/20)
 1472820.00ns INFO     cocotb.regression                  peers.arbitrate_poll_reply passed
-1472820.00ns INFO     cocotb.regression                  running peers.external_wins_arbitration (6/18)
+1472820.00ns INFO     cocotb.regression                  running peers.external_wins_arbitration (6/20)
                                                              An independent controller joins START, wins bit 0, and clocks the rest.
 2177370.00ns INFO     cocotb.regression                  peers.external_wins_arbitration passed
-2177370.00ns INFO     cocotb.regression                  running peers.spi_external_target/mode=0 (7/18)
+2177370.00ns INFO     cocotb.regression                  running peers.spi_external_target/mode=0 (7/20)
 2338220.01ns INFO     cocotb.regression                  peers.spi_external_target/mode=0 passed
-2338220.01ns INFO     cocotb.regression                  running peers.spi_external_target/mode=1 (8/18)
+2338220.01ns INFO     cocotb.regression                  running peers.spi_external_target/mode=1 (8/20)
 2499070.01ns INFO     cocotb.regression                  peers.spi_external_target/mode=1 passed
-2499070.01ns INFO     cocotb.regression                  running peers.spi_external_target/mode=2 (9/18)
+2499070.01ns INFO     cocotb.regression                  running peers.spi_external_target/mode=2 (9/20)
 2659920.01ns INFO     cocotb.regression                  peers.spi_external_target/mode=2 passed
-2659920.01ns INFO     cocotb.regression                  running peers.spi_external_target/mode=3 (10/18)
+2659920.01ns INFO     cocotb.regression                  running peers.spi_external_target/mode=3 (10/20)
 2820770.01ns INFO     cocotb.regression                  peers.spi_external_target/mode=3 passed
-2820770.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=0 (11/18)
+2820770.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=0 (11/20)
 3175900.01ns INFO     cocotb.regression                  peers.uart7e1_external_tx/fault=0 passed
-3175900.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=1 (12/18)
+3175900.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=1 (12/20)
 3531030.01ns INFO     cocotb.regression                  peers.uart7e1_external_tx/fault=1 passed
-3531030.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=2 (13/18)
+3531030.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=2 (13/20)
 3886160.01ns INFO     cocotb.regression                  peers.uart7e1_external_tx/fault=2 passed
-3886160.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=3 (14/18)
+3886160.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=3 (14/20)
 4222390.01ns INFO     cocotb.regression                  peers.uart7e1_external_tx/fault=3 passed
-4222390.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=4 (15/18)
+4222390.01ns INFO     cocotb.regression                  running peers.uart7e1_external_tx/fault=4 (15/20)
 4572300.01ns INFO     cocotb.regression                  peers.uart7e1_external_tx/fault=4 passed
-4572300.01ns INFO     cocotb.regression                  running peers.uart_standard_baud (16/18)
+4572300.01ns INFO     cocotb.regression                  running peers.uart_standard_baud (16/20)
 5693090.01ns INFO     cocotb.regression                  peers.uart_standard_baud passed
-5693090.01ns INFO     cocotb.regression                  running peers.i2c_external_controller_rate/khz=100 (17/18)
+5693090.01ns INFO     cocotb.regression                  running peers.i2c_external_controller_rate/khz=100 (17/20)
 5993040.02ns INFO     cocotb.regression                  peers.i2c_external_controller_rate/khz=100 passed
-5993040.02ns INFO     cocotb.regression                  running peers.i2c_external_controller_rate/khz=400 (18/18)
+5993040.02ns INFO     cocotb.regression                  running peers.i2c_external_controller_rate/khz=400 (18/20)
 6150490.02ns INFO     cocotb.regression                  peers.i2c_external_controller_rate/khz=400 passed
-6150490.02ns INFO     cocotb.regression                  ****************************************************************************************************
-                                                         ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
-                                                         ****************************************************************************************************
-                                                         ** peers.uart_external_tx                       PASS      277770.00           0.62     446709.14  **
-                                                         ** peers.uart_external_rx                       PASS      260480.00           0.54     481839.83  **
-                                                         ** peers.spi_external_controller                PASS      188890.00           0.41     462658.84  **
-                                                         ** peers.i2c_external_target                    PASS      498490.00           1.06     471617.08  **
-                                                         ** peers.arbitrate_poll_reply                   PASS      247190.00           0.55     449490.38  **
-                                                         ** peers.external_wins_arbitration              PASS      704550.00           1.50     469379.42  **
-                                                         ** peers.spi_external_target/mode=0             PASS      160850.00           0.37     431205.79  **
-                                                         ** peers.spi_external_target/mode=1             PASS      160850.00           0.38     424854.86  **
-                                                         ** peers.spi_external_target/mode=2             PASS      160850.00           0.37     434167.53  **
-                                                         ** peers.spi_external_target/mode=3             PASS      160850.00           0.36     448201.99  **
-                                                         ** peers.uart7e1_external_tx/fault=0            PASS      355130.00           1.03     344651.99  **
-                                                         ** peers.uart7e1_external_tx/fault=1            PASS      355130.00           0.99     358840.49  **
-                                                         ** peers.uart7e1_external_tx/fault=2            PASS      355130.00           0.99     360513.59  **
-                                                         ** peers.uart7e1_external_tx/fault=3            PASS      336230.00           0.91     367786.21  **
-                                                         ** peers.uart7e1_external_tx/fault=4            PASS      349910.00           0.95     367084.90  **
-                                                         ** peers.uart_standard_baud                     PASS     1120790.00           2.42     462400.76  **
-                                                         ** peers.i2c_external_controller_rate/khz=100   PASS      299950.00           0.68     439207.40  **
-                                                         ** peers.i2c_external_controller_rate/khz=400   PASS      157450.00           0.38     412053.22  **
-                                                         ****************************************************************************************************
-                                                         ** TESTS=18 PASS=18 FAIL=0 SKIP=0                        6150490.02          14.54     423128.98  **
-                                                         ****************************************************************************************************
-make[1]: Leaving directory '/tmp/tmp.7JKXMxRwkr'
+6150490.02ns INFO     cocotb.regression                  running peers.clockless_external_responder/command=0 (19/20)
+6311740.02ns INFO     cocotb.regression                  peers.clockless_external_responder/command=0 passed
+6311740.02ns INFO     cocotb.regression                  running peers.clockless_external_responder/command=1 (20/20)
+6531950.02ns INFO     cocotb.regression                  peers.clockless_external_responder/command=1 passed
+6531950.02ns INFO     cocotb.regression                  ******************************************************************************************************
+                                                         ** TEST                                          STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         ******************************************************************************************************
+                                                         ** peers.uart_external_tx                         PASS      277770.00           0.63     437856.90  **
+                                                         ** peers.uart_external_rx                         PASS      260480.00           0.59     438859.29  **
+                                                         ** peers.spi_external_controller                  PASS      188890.00           0.43     434310.16  **
+                                                         ** peers.i2c_external_target                      PASS      498490.00           1.07     464930.83  **
+                                                         ** peers.arbitrate_poll_reply                     PASS      247190.00           0.57     430840.29  **
+                                                         ** peers.external_wins_arbitration                PASS      704550.00           1.50     469621.55  **
+                                                         ** peers.spi_external_target/mode=0               PASS      160850.00           0.36     452258.13  **
+                                                         ** peers.spi_external_target/mode=1               PASS      160850.00           0.36     451244.17  **
+                                                         ** peers.spi_external_target/mode=2               PASS      160850.00           0.38     421081.74  **
+                                                         ** peers.spi_external_target/mode=3               PASS      160850.00           0.36     443677.21  **
+                                                         ** peers.uart7e1_external_tx/fault=0              PASS      355130.00           1.02     346763.23  **
+                                                         ** peers.uart7e1_external_tx/fault=1              PASS      355130.00           0.98     360679.10  **
+                                                         ** peers.uart7e1_external_tx/fault=2              PASS      355130.00           0.99     357413.82  **
+                                                         ** peers.uart7e1_external_tx/fault=3              PASS      336230.00           0.94     359082.66  **
+                                                         ** peers.uart7e1_external_tx/fault=4              PASS      349910.00           0.98     358280.20  **
+                                                         ** peers.uart_standard_baud                       PASS     1120790.00           2.40     466052.72  **
+                                                         ** peers.i2c_external_controller_rate/khz=100     PASS      299950.00           0.68     440604.85  **
+                                                         ** peers.i2c_external_controller_rate/khz=400     PASS      157450.00           0.38     412776.69  **
+                                                         ** peers.clockless_external_responder/command=0   PASS      161250.00           0.37     437389.26  **
+                                                         ** peers.clockless_external_responder/command=1   PASS      220210.00           0.50     436189.66  **
+                                                         ******************************************************************************************************
+                                                         ** TESTS=20 PASS=20 FAIL=0 SKIP=0                          6531950.02          15.54     420380.11  **
+                                                         ******************************************************************************************************
+make[1]: Leaving directory '/tmp/tmp.axmDKqSyjo'

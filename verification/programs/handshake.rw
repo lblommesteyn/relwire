@@ -1,0 +1,24 @@
+# Four-phase, clockless request/acknowledge bus. Both halves reuse one
+# bidirectional data wire. Bit 3 of the command selects a response.
+wire REQ push_pull pull_down
+wire ACK push_pull pull_down
+wire D push_pull floating
+field cmd[4] from initiator
+field answer[4] from responder
+time request, request_end from initiator
+time ready, ready_end from responder
+
+macro beat(f,i) {
+  put D f[i]
+  edge REQ -> 1 @request in [15,inf]
+  edge ACK -> 1 @ready in [10,inf]
+  sample D f[i]
+  edge REQ -> 0 @request_end in [15,inf]
+  edge ACK -> 0 @ready_end in [10,inf]
+}
+protocol {
+  repeat i 4 { use beat(cmd,i) }
+  if cmd[3] == 1 {
+    repeat i 4 { use beat(answer,i) }
+  }
+}

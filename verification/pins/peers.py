@@ -299,3 +299,27 @@ async def i2c_external_controller_rate(d,khz):
     for core in range(4):
         got=await fields(d,image_i2c_ns,core)
         assert (got["addr"],got["data"])==(addr,data)
+
+@cocotb.test(timeout_time=3, timeout_unit="ms")
+@cocotb.parametrize(command=["1100","1101"])
+async def clockless_external_responder(d,command):
+    import image_handshake
+    await boot(d,image_handshake,[Core(["initiator"],{"cmd":command})]+[Core([],{}) for _ in range(3)],idle=0)
+    reply="0101" if command[-1]=="1" else ""
+    received=[]
+    for i,b in enumerate(command+reply):
+        await RisingEdge(d.scl)  # REQ
+        await Timer(3107+(7-i)*830,unit="ns")  # independently varying service time
+        d.peer_oe.value=2 if i<4 else 6
+        d.peer_out.value=0 if i<4 else int(b)<<2
+        await Timer(641,unit="ns")
+        received.append(str((int(d.bus.value)>>2)&1))
+        d.peer_out.value=2 if i<4 else 2|(int(b)<<2)
+        await FallingEdge(d.scl)
+        await Timer(2497,unit="ns")
+        d.peer_out.value=0 if i<4 else int(b)<<2
+    await finish(d)
+    assert "".join(received)==command+reply
+    for core in range(4):
+        f=await fields(d,image_handshake,core)
+        assert f["cmd"]==command and (not reply or f["answer"]==reply)

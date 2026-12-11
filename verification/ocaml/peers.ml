@@ -106,3 +106,15 @@ let () =
   let _,replayed=run (replay trace [wire]) in
   check (original="1" && replayed="0") "replay counterexample changed";
   print_endline "One-tick replay counterexample reproduced: observed 1, replayed 0"
+
+(* A source program may sample a supplied ordinary push-pull field without
+   first driving it. The pull-up contradicts its declared value. *)
+let () =
+  let wire={name="D";resolution=PushPull;bias=PullUp} in
+  let p={wires=[wire];decls=[Field{name="f";width=1;owner="sender"}];
+    body=[Sample{wire="D";field="f";idx=Const 0}];constraints=[]} in
+  let s=make_agent ~name:"sender" p (Run_as ["sender"]) ~inputs:["f",[L0]] in
+  ignore(simulate ~wires:[wire] ~agents:[s] ~ticks:1 ());
+  check (s.demoted=["sender"] && field_value s "f"="1" &&
+    List.exists (fun e -> e.outcome=Arbitration_lost) s.events) "push-pull mismatch";
+  print_endline "Single push-pull sample demotes a supplier on valid contradictory biased level"
