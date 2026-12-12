@@ -47,17 +47,33 @@ def data_bits(image, inputs):
             s = inputs[name]
             if len(s) != width:
                 raise ValueError("%s needs %d bits, got %d" % (name, width, len(s)))
+            if any(ch not in ("0", "1") for ch in s):
+                raise ValueError("non-binary input for " + name)
             for i, ch in enumerate(s):
                 if ch == "1":
                     bits |= 1 << (base + i)
     return bits
 
 
-def load_stream(image, cores):
-    """The loader byte stream: program, constants, per-core data and role
-    masks, wire modes, then RUN. Same bytes as the reference toolchain."""
+def load_stream(image, cores, raw=False):
+    """Initialize spare listeners too. raw=True preserves legacy short vectors."""
+    cores = list(cores)
     if len(cores) > NCORES:
         raise ValueError("at most %d cores" % NCORES)
+    if not raw:
+        cores.extend(Core([], {}) for _ in range(NCORES - len(cores)))
+    for values, count, limit in ((image.WORDS, 128, 1 << 26), (image.CONSTS, 8, 65536)):
+        if len(values) > count or any(not 0 <= v < limit for v in values):
+            raise ValueError("invalid loader table")
+    if len(image.WIRES) > 4 or any(mode not in (0, 1, 2) for _, mode in image.WIRES):
+        raise ValueError("invalid wire configuration")
+    if hasattr(image, "BIASES") and (len(image.BIASES) != len(image.WIRES)
+                                     or any(b not in (0, 1, None) for b in image.BIASES)):
+        raise ValueError("invalid wire bias")
+    if any(base < 0 or width < 1 or base + width > 64 for base, width in image.LAYOUT.values()):
+        raise ValueError("invalid field extent")
+    if any(not 0 <= role < 4 for role in image.ROLES.values()):
+        raise ValueError("invalid role id")
     out = []
     for a, w in enumerate(image.WORDS):
         out += [CMD_WORD, a, (w >> 24) & 0xFF, (w >> 16) & 0xFF, (w >> 8) & 0xFF, w & 0xFF]
@@ -92,6 +108,7 @@ class RelWireChip:
         p.wait(3)
 
     def load(self, image, cores):
+        stream = load_stream(image, cores)
         # A frame reset restarts command framing, stops the cores and clears
         # every role mask, so a core left out of this load cannot keep
         # driving for the previous program. STOP after it is belt and braces
@@ -101,11 +118,10 @@ class RelWireChip:
         self.port.set_frame(0)
         self.port.wait(4)
         self.send(CMD_STOP)
-        # A zero-mask core still checks literals. Initialize each spare
-        # observer so its events describe the current image after any reload.
-        configured = list(cores)
-        configured.extend(Core([], {}) for _ in range(NCORES - len(configured)))
-        for b in load_stream(image, configured):
+        if hasattr(self.port, "set_bias"):
+            for i, bias in enumerate(getattr(image, "BIASES", [1] * len(image.WIRES))):
+                self.port.set_bias(i, bias)
+        for b in stream:
             self.send(b)
 
     def status(self):
@@ -147,7 +163,7 @@ def decode(image, d):
 
 class TTBoardPort:
     """Port for the Tiny Tapeout demo board (TT MicroPython SDK).
-    Protocol wires are uio[3:0] (open-drain buses get the RP2's pull-ups);
+    Protocol wires are uio[3:0] with image-selected RP2 pulls;
     the loader strobe and frame are uio[7] and uio[6], driven by the RP2."""
 
     def __init__(self, tt, clock_hz=40_000_000):
@@ -159,6 +175,11 @@ class TTBoardPort:
             getattr(tt.pins, "uio%d" % n).pull = Pin.PULL_UP
         tt.uio_in[7] = 0
         tt.uio_in[6] = 0
+
+    def set_bias(self, index, bias):
+        from machine import Pin
+        pull = {1: Pin.PULL_UP, 0: Pin.PULL_DOWN, None: None}[bias]
+        getattr(self.tt.pins, "uio%d" % index).pull = pull
 
     def set_data(self, byte):
         self.tt.ui_in.value = byte

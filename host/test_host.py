@@ -26,7 +26,7 @@ cores = [
     rw.Core(["target"], {"ack": "0", "ack2": "0"}),
     rw.Core([], {}),
 ]
-ours = rw.load_stream(img, cores)
+ours = rw.load_stream(img, cores, raw=True)
 with open(os.path.join(vec, "load.hex")) as f:
     ref = [int(l, 16) for l in f if l.strip()]
 assert ours == ref, "stream differs at byte %d" % next(i for i, (a, b) in enumerate(zip(ours, ref)) if a != b)

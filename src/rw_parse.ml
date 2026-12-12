@@ -64,7 +64,7 @@ let lex src =
 
 type st = {
   mutable toks : ptok list;
-  consts : (string, int) Hashtbl.t;
+  consts : (string, int * int * bool) Hashtbl.t;
   consts_ns : (string, int) Hashtbl.t;  (* constants written with a time unit *)
   tick_ns : int;
   macros : (string, string list * ptok list) Hashtbl.t;
@@ -75,7 +75,7 @@ type st = {
   (* round time literals down, not up: while parsing a window's maximum, so a
      deadline is never later than written *)
   mutable down : bool;
-  consts_down : (string, int) Hashtbl.t;  (* each constant rounded down *)
+
 }
 
 let cur st = match st.toks with x :: _ -> x | [] -> { t = Eof; line = 0 }
@@ -120,12 +120,32 @@ let arith st op a b =
   if abs r >= big then err st "number too large";
   r
 
-let rec expr st =
+(* Evaluate both endpoints together. A subtraction reverses the polarity
+   of its right operand. Unitless arithmetic retains integer division. *)
+let combine st op (l,h,u) (a,b,v) =
+  let f = arith st op in
+  match op with
+  | `Add -> f l a, f h b, u || v
+  | `Sub -> f l b, f h a, u || v
+  | `Mul ->
+      let corners = [f l a; f l b; f h a; f h b] in
+      List.fold_left min max_int corners, List.fold_left max min_int corners, u || v
+  | `Div ->
+      if v then err st "time-valued divisor is ambiguous";
+      if not u then let n = f l a in n,n,false
+      else begin
+        if a <= 0 then err st "time divisor must be positive";
+        let low = f l a and high = f h a in
+        low - (if l mod a < 0 then 1 else 0),
+        high + (if h mod a > 0 then 1 else 0), true
+      end
+
+let rec bounds st =
   let v = ref (term st) in
   let rec loop () =
     match peek st with
-    | Sym "+" -> ignore (next st); v := arith st `Add !v (term st); loop ()
-    | Sym "-" -> ignore (next st); v := arith st `Sub !v (term st); loop ()
+    | Sym "+" -> ignore (next st); v := combine st `Add !v (term st); loop ()
+    | Sym "-" -> ignore (next st); v := combine st `Sub !v (term st); loop ()
     | _ -> ()
   in
   loop (); !v
@@ -134,8 +154,8 @@ and term st =
   let v = ref (atom st) in
   let rec loop () =
     match peek st with
-    | Sym "*" -> ignore (next st); v := arith st `Mul !v (atom st); loop ()
-    | Sym "/" -> ignore (next st); v := arith st `Div !v (atom st); loop ()
+    | Sym "*" -> ignore (next st); v := combine st `Mul !v (atom st); loop ()
+    | Sym "/" -> ignore (next st); v := combine st `Div !v (atom st); loop ()
     | _ -> ()
   in
   loop (); !v
@@ -147,14 +167,14 @@ and atom st =
   | Int n -> (
       ignore (next st);
       match unit_ns st n with
-      | Some v -> if st.down then v / st.tick_ns else (v + st.tick_ns - 1) / st.tick_ns
-      | None -> if n >= Relwire.max_finite then err st "number too large" else n)
-  | Id "inf" -> ignore (next st); Relwire.inf
+      | Some v -> v / st.tick_ns, v / st.tick_ns + (if v mod st.tick_ns = 0 then 0 else 1), true
+      | None -> if n >= Relwire.max_finite then err st "number too large" else (n,n,false))
+  | Id "inf" -> ignore (next st); (Relwire.inf,Relwire.inf,false)
   | Id x -> (
-      match Hashtbl.find_opt (if st.down then st.consts_down else st.consts) x with
+      match Hashtbl.find_opt st.consts x with
       | Some v -> ignore (next st); v
       | None -> err st ("unknown constant " ^ x))
-  | Sym "(" -> ignore (next st); let v = expr st in expect st ")"; v
+  | Sym "(" -> ignore (next st); let v = bounds st in expect st ")"; v
   | t -> err st (Printf.sprintf "expected a number, found '%s'" (show t))
 
 and unit_ns st n =
@@ -165,10 +185,15 @@ and unit_ns st n =
   | Id "ms" -> ignore (next st); Some (n * 1_000_000)
   | _ -> None
 
+let expr st =
+  let lo,hi,_ = bounds st in if st.down then lo else hi
+
 (* The requirement in ns, when the expression is one literal or constant
    written with a time unit. *)
 let spec_of st =
   match st.toks with
+  | { t = Int _; _ } :: { t = Id _; _ } :: {t=Sym ("+"|"-"|"*"|"/");_} :: _ -> None
+  | { t = Int n; _ } :: { t = Id "ms"; _ } :: _ -> Some (n * 1_000_000)
   | { t = Int n; _ } :: { t = Id "ns"; _ } :: _ -> Some n
   | { t = Int n; _ } :: { t = Id "us"; _ } :: _ -> Some (n * 1000)
   | { t = Id x; _ } :: rest when Hashtbl.mem st.consts_ns x -> (
@@ -359,14 +384,11 @@ let top st =
       ignore (next st);
       let x = ident st in
       expect st "=";
-      (match spec_of st with Some v -> Hashtbl.replace st.consts_ns x v | None -> ());
-      (* evaluated twice: rounded up (minimums, delays) and down (maximums) *)
-      let save = st.toks in
-      st.down <- true;
-      let lo = Fun.protect ~finally:(fun () -> st.down <- false) (fun () -> expr st) in
-      st.toks <- save;
-      Hashtbl.replace st.consts_down x lo;
-      Hashtbl.replace st.consts x (expr st)
+      let spec = spec_of st in
+      let value = bounds st in
+      Hashtbl.remove st.consts_ns x;
+      Option.iter (Hashtbl.replace st.consts_ns x) spec;
+      Hashtbl.replace st.consts x value
   | Id "wire" ->
       ignore (next st);
       let name = ident st in
@@ -470,7 +492,7 @@ let top st =
 let program_of_string ?(tick_ns = 20) src =
   if tick_ns <= 0 then raise (Parse_error (0, Printf.sprintf "tick of %d ns: it must be positive" tick_ns));
   let st = { toks = lex src; consts = Hashtbl.create 8; consts_ns = Hashtbl.create 8; tick_ns;
-             down = false; consts_down = Hashtbl.create 8;
+             down = false;
              macros = Hashtbl.create 8;
              wires = []; decls = []; body = None; constraints = [] } in
   while peek st <> Eof do top st done;

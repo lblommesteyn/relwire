@@ -32,3 +32,11 @@ RELWIRE_PHASE_SWEEP=1 COCOTB_TEST_FILTER=board_i2c_phase verification/fpga/simul
 The DUT receives a 40 ns clock. The fixed-tick programs and their peers run at half the corresponding 50 MHz protocol rates. The physical-time I²C image uses 440 ns ticks and the UART 9,600-baud receiver uses 236 ticks per bit. The external peers for those cases keep their absolute rates. The phase sweep moves START by 40 ns per case, covering one full logical tick at a fixed subcycle phase. The 400 kHz input uses 1.5 µs low and 1.0 µs high. No analog edge or metastability model is applied.
 
 The simulator uses Yosys ECP5 LUT, carry, RAM, mux and register models, generic tri-state buffers, and a local functional model of the one unregistered unsigned MULT18X18D. The model rejects unsupported signed or cascaded input modes. The board wrapper's bidirectional pins connect to weak biases and independent external drivers. Output-release assertions also inspect the mapped enable net. The separate nextpnr static timing result covers routed delays. This simulation evaluates the synthesized logic before placement and routing.
+
+## Independent capture check
+
+Run the external 100 kHz write above after each cold start and reload. Export one transaction per CSV with header `time_ns,scl,sda`, integer nanoseconds and binary levels. Include idle before START, every transition and the final STOP. Resolve simultaneous edges at a higher capture rate before decoding. Save the raw waveform, board revision, bitstream hash, pull values, requested rate and all four core readbacks. The loader helper prints configured cores. Read spare listeners with chip.fields before the next load. Repeat at 400 kHz and record any stretching and errors separately.
+
+Run `python3 verification/fpga/decode_i2c.py capture.csv`. The decoder checks address byte A6, payload 5D, ACKs and STOP and reports shortest observed clock period. It does not certify setup/hold or analog margins. Its `--self-test` uses synthetic data exclusively. No physical transfer is included here.
+
+A separate SPI abort experiment needs an external enable gate between target MISO and a shared bus. The audit guard is simulation-only. Confirm release on an isolated target before connecting other drivers. The current board bitstream contains neither the guard nor the status capture monitor.

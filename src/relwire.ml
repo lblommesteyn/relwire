@@ -291,9 +291,11 @@ let specialize prog assignment =
           if i = count then (acc, sampled)
           else
             let out, sampled = go ((var, i) :: env) sampled body in
-            loop (i + 1) (acc @ out) sampled
+            if out = [] then (acc,sampled)
+            else loop (i + 1) (List.rev_append out acc) sampled
         in
-        let out, sampled = loop 0 [] sampled in
+        let rev_out, sampled = loop 0 [] sampled in
+        let out = List.rev rev_out in
         if outer then looped := false;
         ((if outer && out <> [] then [ INop ] else []) @ out, sampled)
     | If_run { wire; n; set; body } ->
@@ -591,8 +593,10 @@ type raw = tick:int -> (string * drive) list
 
 type trace = (int * (string * level) list) list
 
-let simulate ~(wires : wire_spec list) ~(agents : agent list)
-    ?(raw : raw list = []) ~ticks () : trace =
+type value_trace = (int * (string * value) list) list
+
+let simulate_values ~(wires : wire_spec list) ~(agents : agent list)
+    ?(raw : raw list = []) ~ticks () : value_trace =
   let hist = Array.make ticks (Hashtbl.create 1) in
   (* snaps.(i).(t): agent i's drives at the end of tick t *)
   let snaps = List.map (fun _ -> Array.make ticks []) agents in
@@ -625,26 +629,37 @@ let simulate ~(wires : wire_spec list) ~(agents : agent list)
         step a ~tick ~now:(at (tick - a.in_sync)) ~prev:(at (tick - a.in_sync - 1));
         snap.(tick) <- Hashtbl.fold (fun w d acc -> (w, d) :: acc) a.drives [])
       agents snaps;
-    trace :=
-      ( tick,
-        List.filter_map
-          (fun s -> match Hashtbl.find cur s.name with V l -> Some (s.name, l) | _ -> None)
-          wires )
-      :: !trace
+    trace := (tick,List.map (fun w -> w.name,Hashtbl.find cur w.name) wires) :: !trace
   done;
   List.rev !trace
 
-(* Replay a recorded trace by driving dominant levels back onto the bus. *)
-let replay (trace : trace) wires : raw =
+(* The original binary API is intentionally lossy on invalid samples. *)
+let simulate ~wires ~agents ?raw ~ticks () : trace =
+  simulate_values ~wires ~agents ?raw ~ticks ()
+  |> List.map (fun (t,xs) -> t,List.filter_map
+       (function w,V b -> Some (w,b) | _ -> None) xs)
+
+(* External stimuli for passive playback. Encode a recessive bit by
+   release only if this bias actually produces that bit. *)
+let replay_values (trace : value_trace) wires : raw =
   let tbl = Hashtbl.create 1024 in
   List.iter (fun (t, vs) -> Hashtbl.replace tbl t vs) trace;
   fun ~tick ->
     match Hashtbl.find_opt tbl tick with
     | None -> []
     | Some vs ->
-        List.map
-          (fun (w, lv) -> (w, drive_for (List.find (fun s -> s.name = w) wires) lv))
-          vs
+        List.concat_map (fun (w,v) ->
+          let spec = List.find (fun s -> s.name = w) wires in
+          match v with
+          | V lv ->
+              let d = drive_for spec lv in
+              [w, (if resolve spec [d] = v then d else if lv = L1 then Strong1 else Strong0)]
+          | Float when spec.bias = Floating -> [w, HighZ]
+          | Contention when spec.resolution = PushPull -> [w, Strong0; w, Strong1]
+          | _ -> invalid_arg ("unrealizable trace on " ^ w)) vs
+
+let replay (trace : trace) wires =
+  replay_values (List.map (fun (t,xs) -> t,List.map (fun (w,b) -> w,V b) xs) trace) wires
 
 let field_value a name =
   Array.to_list (Hashtbl.find a.env name)
@@ -824,6 +839,9 @@ let event_time ev anchor (klo, khi) =
   | KTimer t -> (add anchor { lo = max klo t; hi = Some (max khi t) }, true)
 
 let certify ?(io = ideal_io) ?issue prog assignment =
+  if issue <> None && issue <> Some 1 then invalid_arg "certify supports only unlimited or single issue";
+  if List.exists (fun x -> x < 0 || x >= max_finite) [io.sync;io.out;io.skew;io.jitter] then
+    invalid_arg "invalid I/O delay";
   let evs, entry = schedule_entry ~io prog assignment in
   let pk = put_k ~entry evs ~issue in
   List.map
@@ -875,7 +893,7 @@ let certify ?(io = ideal_io) ?issue prog assignment =
 (* Reaction hazards under single issue: an observed edge whose earliest
    legal time comes before the core can reach the wait instruction. *)
 let reaction_hazards ?(io = ideal_io) ?(issue = 1) prog assignment =
-  ignore issue;
+  if issue <> 1 then invalid_arg "reaction_hazards requires single issue";
   let evs, entry = schedule_entry ~io prog assignment in
   let worst = Array.make (Array.length evs) 0 in
   (* from the start: instruction j runs at tick j, so the event at the end of
@@ -898,7 +916,7 @@ let reaction_hazards ?(io = ideal_io) ?(issue = 1) prog assignment =
   |> List.filter_map Fun.id
 
 let print_certificate ?(tick_ns = 20) title lines =
-  let ns t = float_of_int (t * tick_ns) in
+  let ns t = float_of_int t *. float_of_int tick_ns in
   Printf.printf "%s\n  %-9s %10s %22s %10s  %s\n" title "constraint" "spec" "guaranteed" "margin" "";
   List.iter
     (fun l ->

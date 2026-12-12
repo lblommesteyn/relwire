@@ -1,0 +1,7 @@
+wire D push_pull pull_up
+field x[1] from tx
+protocol {
+ after a 0
+ after b 1
+}
+constraint "gap": a -> b >= 40ns - 1ns

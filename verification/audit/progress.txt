@@ -1,0 +1,3 @@
+idle=1 tx_pc=1 observer_pc=0 hazards=0 after 128 ticks
+idle=0 tx_pc=1 observer_pc=1 hazards=0 after 128 ticks
+Four compiler prefixes and 32 ordinary branch executions matched Lean fragment

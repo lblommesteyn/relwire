@@ -21,7 +21,11 @@ dune exec relwirec -- examples/i2c_ns.rw --tick-ns "$tick_ns" --emit-image "$out
 sed "s/const bit  = 100/const bit  = $uart_ticks/" examples/uart.rw > "$out/uart9600.rw"
 dune exec relwirec -- "$out/uart9600.rw" --emit-image "$out/image_uart9600.py"
 dune exec relwirec -- verification/programs/handshake.rw --emit-image "$out/image_handshake.py"
-export PYTHONPATH="$out:$root/host:$root/verification/pins"
+if [[ "${RELWIRE_TESTS:-}" == challenge ]]; then
+  for name in transient push; do dune exec relwirec -- "verification/audit/$name.rw" --emit-image "$out/image_$name.py"; done
+fi
+if [[ "${RELWIRE_TESTS:-}" == edge ]]; then dune exec relwirec -- verification/audit/same.rw --emit-image "$out/image_same.py"; fi
+export PYTHONPATH="$out:$root/host:$root/verification/pins:$root/verification/audit"
 sources="$root/hw/rpm_top.v ${RELWIRE_CORE:-$root/hw/rpm_core.v}"
 flags=""
 if [[ -n "${RELWIRE_ECP5:-}" ]]; then
@@ -33,5 +37,5 @@ elif [[ -n "${RELWIRE_NETLIST:-}" ]]; then
   flags="-DHARDENED -DFUNCTIONAL -DUNIT_DELAY=\#0"
 fi
 cd "$out"
-make -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb COCOTB_TEST_MODULES=peers COMPILE_ARGS="$flags" VERILOG_SOURCES="$root/verification/pins/tb.v $sources"
+make -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb COCOTB_TEST_MODULES="${RELWIRE_TESTS:-peers}" COMPILE_ARGS="$flags" VERILOG_SOURCES="$root/verification/pins/tb.v $root/verification/audit/status_capture.v $root/verification/audit/spi_guard.v $sources"
 python -m cocotb_tools.check_results results.xml

@@ -1,0 +1,36 @@
+precheck_reports.zip 55da4842ad06aae0a6cdbe1376c72e399646abcace59d8b0b712767f4243a801
+gatelevel_test_results.zip 46c16f8590bd648e39a69464c354bf170c31e0efb01bb66953d55be07d8d5f12
+gds_render.zip 22d8b395cf3eab41d718a1384e782ac11b5ca0eb9570538be208dfdb23d4f37d
+GDS_logs.zip 049dcfb2e01c142e7dbb5d9519eb057fde2199187a5e050187d4805f9f43f12f
+tt_submission.zip 1339c55ef1c11104c322a1202904a74b1f8b7ccc52a0ac528f8696991d673ac5
+{'app': 'Tiny Tapeout main 9d13ff3e', 'repo': 'https://github.com/lblommesteyn/tt-relwire', 'commit': 'b8bb4526eef351071c095b69c10cd730b22d5c89', 'workflow_url': 'https://github.com/lblommesteyn/tt-relwire/actions/runs/43632048010'}
+netlist a34f5a9ead6f2d1a4aeec63f5fed7c5a4b5fc8d544aa78e6ac1ed581820c7f28
+%Warning-WIDTHEXPAND: rpm_core.v:346:37: Operator ADD expects 8 bits on the RHS, but RHS's SEL generates 5 bits.
+%Warning-WIDTHEXPAND: rpm_core.v:349:25: Operator ADD expects 10 bits on the LHS, but LHS's VARREF 'pc' generates 8 bits.
+%Warning-WIDTHTRUNC: rpm_core.v:349:17: Operator TASKREF 'goto' expects 8 bits on the Function Argument, but Function Argument's ADD generates 10 bits.
+%Warning-WIDTHTRUNC: tt_um_relwire.v:226:28: Operator ASSIGNW expects 2 bits on the Assign RHS, but Assign RHS's MODDIV generates 32 or 4 bits.
+%Warning-WIDTHTRUNC: tt_um_relwire.v:227:27: Operator ASSIGNW expects 2 bits on the Assign RHS, but Assign RHS's MODDIV generates 32 or 4 bits.
+%Warning-WIDTHTRUNC: tt_um_relwire.v:228:26: Operator ASSIGNW expects 2 bits on the Assign RHS, but Assign RHS's MODDIV generates 32 or 4 bits.
+%Warning-WIDTHTRUNC: tt_um_relwire.v:229:27: Operator ASSIGNW expects 2 bits on the Assign RHS, but Assign RHS's MODDIV generates 32 or 4 bits.
+%Warning-WIDTHEXPAND: tt_um_relwire.v:277:34: Operator EQ expects 32 bits on the LHS, but LHS's VARREF 'park_core' generates 2 bits.
+%Warning-UNUSEDSIGNAL: tt_um_relwire.v:40:22: Bits of signal are not used: 'uio_in'[5:4]
+%Warning-UNUSEDPARAM: tt_um_relwire.v:50:14: Parameter is not used: 'CAPTURE'
+%Warning-UNUSEDSIGNAL: tt_um_relwire.v:76:34: Signal is not used: 'a4'
+%Warning-UNUSEDSIGNAL: tt_um_relwire.v:87:13: Bits of signal are not used: 'sram_waddr'[7]
+%Warning-UNUSEDSIGNAL: tt_um_relwire.v:237:14: Signal is not used: 'ev_addr'
+%Warning-UNUSEDSIGNAL: rpm_core.v:119:15: Signal is not used: 'k_hi'
+%Warning-UNUSEDSIGNAL: rpm_core.v:119:26: Signal is not used: 'k_lo'
+%Warning-UNUSEDSIGNAL: rpm_core.v:120:15: Signal is not used: 'tg_nom'
+%Warning-UNUSEDSIGNAL: rpm_core.v:120:28: Signal is not used: 'tg_min'
+%Warning-UNUSEDSIGNAL: rpm_core.v:120:41: Signal is not used: 'tg_max'
+nom_fast_1p32V_m40C 308 limit ['8'] loads [(10, 2), (11, 2), (12, 6), (13, 8), (14, 28), (15, 86), (16, 117), (17, 52), (18, 7)]
+leaf 308 worst ('clkbuf_leaf_12_clk/X', '8', '18')
+nom_slow_1p08V_125C 308 limit ['8'] loads [(10, 2), (11, 2), (12, 6), (13, 8), (14, 28), (15, 86), (16, 117), (17, 52), (18, 7)]
+leaf 308 worst ('clkbuf_leaf_12_clk/X', '8', '18')
+nom_typ_1p20V_25C 308 limit ['8'] loads [(10, 2), (11, 2), (12, 6), (13, 8), (14, 28), (15, 86), (16, 117), (17, 52), (18, 7)]
+leaf 308 worst ('clkbuf_leaf_12_clk/X', '8', '18')
+DRT-0349 7 log occurrences, example LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer Cont
+GRT-0281 2 log occurrences, example Net clk has a large fanout of 4601 terminals.
+ODB-0220 1 log occurrences, example WARNING (LEFPARS-2008): NOWIREEXTENSIONATPIN statement is obsolete in version 5.6 or later.
+ORD-0039 10 log occurrences, example .openroad ignored with -python
+RSZ-0065 1 log occurrences, example max wire length less than 4688u increases wire delays.

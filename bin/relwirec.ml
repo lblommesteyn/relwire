@@ -78,6 +78,14 @@ let () =
         Printf.eprintf "%s:%d: %s\n" path line msg; exit 1
     | Failure msg -> Printf.eprintf "%s: %s\n" path msg; exit 1
   in
+  (* Suppliers can accept stable levels. Observers require transitions. *)
+  (match prog.body with
+   | Edge {wire;level;max_after;_} :: _ ->
+       let spec = List.find (fun w -> w.name = wire) prog.wires in
+       if resolve spec [] = V level then
+         Printf.eprintf "warning: first edge on %s requests its idle level; observers may %s without a transition\n"
+           wire (if max_after = inf then "wait forever" else "time out")
+   | _ -> ());
   let declared = Rw_parse.roles prog in
   let check_role r =
     if not (List.mem r declared) then begin
@@ -90,8 +98,9 @@ let () =
   (match !image with
    | None -> ()
    | Some f ->
+       let image = Hw.image_py ~source:(Filename.basename path) prog in
        let oc = open_out_bin f in
-       output_string oc (Hw.image_py ~source:(Filename.basename path) prog);
+       output_string oc image;
        close_out oc;
        Printf.printf "wrote %s (%d words)
 " f (Array.length (Hw.compile prog).Hw.words);
@@ -109,7 +118,9 @@ let () =
    | Some r ->
        check_role r;
        if prog.constraints = [] then (Printf.eprintf "%s: no constraints to certify\n" path; exit 1);
-       let lines = certify ~io:!io ?issue:!issue prog (Run_as [ r ]) in
+       let lines =
+         try certify ~io:!io ?issue:!issue prog (Run_as [ r ])
+         with Invalid_argument msg -> Printf.eprintf "%s\n" msg; exit 1 in
        let hz = match !issue with
          | Some k -> reaction_hazards ~issue:k prog (Run_as [ r ]) | None -> [] in
        List.iter

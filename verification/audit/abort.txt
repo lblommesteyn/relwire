@@ -1,0 +1,9 @@
+completed clocks=0 cut=37 model_oe=true PIO_oe=1 wait_pc=5
+completed clocks=1 cut=89 model_oe=true PIO_oe=1 wait_pc=5
+completed clocks=2 cut=141 model_oe=true PIO_oe=1 wait_pc=5
+completed clocks=3 cut=193 model_oe=true PIO_oe=1 wait_pc=5
+completed clocks=4 cut=245 model_oe=true PIO_oe=1 wait_pc=5
+completed clocks=5 cut=297 model_oe=true PIO_oe=1 wait_pc=5
+completed clocks=6 cut=349 model_oe=true PIO_oe=1 wait_pc=5
+completed clocks=7 cut=401 model_oe=true PIO_oe=1 wait_pc=5
+completed clocks=8 cut=500 model_oe=false PIO_oe=0 wait_pc=1

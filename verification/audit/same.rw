@@ -1,0 +1,3 @@
+wire D push_pull pull_up
+time start from tx
+protocol { edge D -> 1 @start in [1,inf] }

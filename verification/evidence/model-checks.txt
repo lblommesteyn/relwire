@@ -1,4 +1,5 @@
 72 UART frames and 6 full-duplex SPI mode-0 transactions passed
 3700 high and low intervals checked under nonideal I/O
-One-tick replay counterexample reproduced: observed 1, replayed 0
+Opposite-bias replay preserved 1
 Single push-pull sample demotes a supplier on valid contradictory biased level
+1089 full-value replay cases passed

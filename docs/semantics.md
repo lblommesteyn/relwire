@@ -68,10 +68,10 @@ to the branch, and `if_run W n` tests only the history of samples on `W`.
 `specialize` rejects anything else.
 
 **Lemma 1 (same branch).** If all agents' bindings of every sampled bit agree,
-all agents take the same side of every branch.
+agents with equal successful samples and matching histories take the same branch.
 
-Branches test only sampled bits or wire history, and every agent samples the
-same wire at the same program point, so the tested values are equal. Without
+Branches test only sampled bits or wire history, and agreement requires each agent to observe the
+same valid value at the corresponding program point. Without
 the rule an owner could branch on a bit it supplies but has not sent, and its
 machine would silently diverge from everyone else's.
 
@@ -80,8 +80,8 @@ machine would silently diverge from everyone else's.
 A supplied value can be contradicted by the wire. What transfers is exactly
 **what the wire contradicted**:
 
-* **A data bit** (`sample` reads something other than the supplied bit, on a
-  dominant wire): the wire is now carrying another agent's message. Any further
+* **A data bit** (`sample` reads something other than the supplied bit, on any
+  wire with a valid resolved level, including an idle biased push-pull wire): the core treats this as loss of authorship. Any further
   bit we supply would be spliced into someone else's message, so the agent
   loses authorship of the *message*: its whole role is demoted to observed for
   the rest of the run, it releases every wire, and it binds the bit to what
@@ -103,47 +103,28 @@ symbol. The third case was found by the randomized checker (section 8): the
 first implementation let the "winner" of a Manchester collision report success
 while every other node failed to decode the cell.
 
-## 6. The consistency claim
+## 6. Conditional projection consistency
 
-Run agents `A_1 ... A_k`, with role assignments `rho_1 ... rho_k`, on one bus.
-Assume the environment is the agents themselves (no outside driver), and for
-each value at most one *distinct* supplied version reaches the wire (true for
-one supplier per role; with several suppliers of one role, the dominant wire
-picks one).
+Successful ordinary samples of the same resolved bit bind the same value.
+A branch on that bit agrees if every participant reaches it with the same
+last successful write. Run branches additionally require the same history
+suffix. Checked literals can retain their expected value after a discrepancy.
+Contention and floating signals do not bind ordinary fields.
 
-**Claim (projection consistency).** Every agent finishes; at every `sample`
-all agents bind the same bit, namely the resolved wire value; all take the
-same branches; an observer's bindings equal the bits the surviving supplier
-sent; and the recorded bus trace, replayed into a fresh observer, decodes the
-same. For data edges that collide, the weaker property holds: no divergence is
-silent (every transmitter in the collision reports it) and agents that finish
-without any reported fault agree.
+Progress requires separate evidence. Even a closed bus with one owner can
+stall. On an idle pull-up, a first edge to 1 lets the owner match the level
+without creating a transition. An observer with an infinite deadline waits
+forever. See [the reproducer](../verification/audit/same.rw). The CLI warns
+about this direct initial case. Establish the opposite idle level or drive
+a preamble before the edge. Every required transition must occur, be visible
+at the intended aperture, and arrive while each receiver can process it.
+A finite deadline can bound waiting but may produce a fault.
 
-**Proof sketch** (induction over the instruction stream). Invariant: all agents
-are at the same statement of the unrolled program (up to waiting), and their
-bindings of all sampled bits agree.
-
-* `put`: only owners drive; observers release. The resolved wire value is the
-  surviving supplier's bit (one supplier) or the dominant bit (several).
-* `sample`: everyone reads the same resolved value at the same anchor-relative
-  time. Observers bind it. A supplier whose bit matches keeps its binding,
-  which equals the wire. A supplier whose bit differs binds the wire value and
-  is demoted (section 5). In all cases the bindings agree, so the invariant is
-  preserved.
-* `edge`, `after`: they move the anchor. Every agent anchors on the same
-  transition (or the same timer mark from that anchor), so they stay aligned;
-  a stretched edge only delays everyone together.
-* `toggle`: either a transition occurs and everyone binds its level (as for
-  `sample`), or none occurs and every transmitter reports a collision.
-* Branches: Lemma 1.
-
-Observers' bindings equal the supplier's bits because, absent a lost
-arbitration, the wire carries exactly the supplied bits. Replay decodes the
-same because an observer's behaviour is a function of the trace alone.
-
-What the sketch leaves informal: timing (that every agent reaches each wait
-before its edge can legally occur). That is the separate **reaction-hazard**
-check under single issue (`reaction_hazards`), and the timing certificate.
+For synchronized dominant-low arbitration with valid ordinary samples,
+the losing role releases and no longer supplies, so the winning message
+continues. The [proofs](../verification/PROOFS.md) cover selected fragments.
+Neither global termination nor unconditional branch agreement follows from
+the source syntax alone.
 
 ## 7. Timing
 
@@ -153,7 +134,13 @@ Two issue models share the semantics above.
 * **Single issue** (the chip): every instruction, including loop setup and the
   final halt, costs one tick.
 
-`certify` computes, for each constraint, bus-time bounds over every
+Only unlimited and single issue are supported for certification. Time literals
+produce outward-rounded tick intervals. Subtraction reverses the right
+operand bounds. Divide physical durations by positive unitless integers.
+Unitless expressions retain integer division. Compound specifications are
+displayed as conservative tick requirements converted to ns.
+
+For executions satisfying the scheduling and peer assumptions, `certify` computes, for each constraint, bus-time bounds over every
 control-flow path (branches give a DAG), from the wire resolution (dominant
 edges are exact, recessive ones may be held back by a peer), the io model
 (synchronizer, output delay, skew, jitter) and the issue model.
@@ -197,3 +184,14 @@ not usually go:
 * The environment is assumed to be the agents themselves. An arbitrary
   external device is only *checked* against the program by an observer, not
   constrained by it.
+
+## Passive capture
+
+Use `simulate_values` and `replay_values` for resolved levels, floating wires
+and contention. Replay assumes the same wire specifications and fresh passive
+listeners. It reconstructs the resolved signal, not the individual drivers.
+The binary `simulate` view omits invalid samples. Its `replay` can reproduce
+recorded bits even with unconventional bias, but cannot recover omitted faults.
+Simultaneously opposed push-pull drives produce contention, distinct from
+a valid contradictory sample. Physical floating inputs cannot be inferred
+from a digital pad reading.

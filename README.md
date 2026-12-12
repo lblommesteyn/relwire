@@ -30,10 +30,11 @@ When the wire contradicts a core, ownership moves at run time, and only then:
 * transmitters whose **data edges collide** (Manchester) all report it, and
   nobody adopts a value from the destroyed symbol.
 
-The language has no way to ask which role it is running as, and it only allows
-branches on bits every role has already seen, so the projections cannot
-silently diverge. [docs/semantics.md](docs/semantics.md) states the
-consistency claim and sketches why it holds.
+Branches can test fields sampled on every path. Agreement requires successful
+observations of the same values. An observer can wait indefinitely even on
+a closed bus when a requested edge already equals the idle level.
+See the [conditional semantics](docs/semantics.md) and
+[adversarial audit](AUDIT_FINDINGS.md).
 
 ## Try it
 
