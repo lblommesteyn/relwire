@@ -80,8 +80,8 @@ machine would silently diverge from everyone else's.
 A supplied value can be contradicted by the wire. What transfers is exactly
 **what the wire contradicted**:
 
-* **A data bit** (`sample` reads something other than the supplied bit, on a
-  dominant wire): the wire is now carrying another agent's message. Any further
+* **A data bit** (`sample` reads something other than the supplied bit, on any
+  wire with a valid resolved level, including an idle biased push-pull wire): the wire is now carrying another agent's message. Any further
   bit we supply would be spliced into someone else's message, so the agent
   loses authorship of the *message*: its whole role is demoted to observed for
   the rest of the run, it releases every wire, and it binds the bit to what
@@ -197,3 +197,14 @@ not usually go:
 * The environment is assumed to be the agents themselves. An arbitrary
   external device is only *checked* against the program by an observer, not
   constrained by it.
+
+## Passive capture
+
+Use `simulate_values` and `replay_values` for resolved levels, floating wires
+and contention. Replay assumes the same wire specifications and fresh passive
+listeners. It reconstructs the resolved signal, not the individual drivers.
+The binary `simulate` view omits invalid samples. Its `replay` can reproduce
+recorded bits even with unconventional bias, but cannot recover omitted faults.
+Simultaneously opposed push-pull drives produce contention, distinct from
+a valid contradictory sample. Physical floating inputs cannot be inferred
+from a digital pad reading.

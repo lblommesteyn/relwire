@@ -90,9 +90,9 @@ let () =
   let n=List.init 100 timing |> List.fold_left (+) 0 in
   Printf.printf "%d high and low intervals checked under nonideal I/O\n" n
 
-(* One valid sampled level disappears during replay. A raw external peer
+(* Regression for a level lost during replay. A raw external peer
    actively drives high on dominant-low with a pull-down. The trace records
-   the high level but replay releases high, letting the pull-down win. *)
+   the high level, so playback must override the pull-down. *)
 let () =
   let wire={name="D";resolution=DominantLow;bias=PullDown} in
   let p={wires=[wire];decls=[Field{name="f";width=1;owner="tx"}];
@@ -104,8 +104,8 @@ let () =
   in
   let trace,original=run (fun ~tick:_ -> ["D",Strong1]) in
   let _,replayed=run (replay trace [wire]) in
-  check (original="1" && replayed="0") "replay counterexample changed";
-  print_endline "One-tick replay counterexample reproduced: observed 1, replayed 0"
+  check (original="1" && replayed="1") "replay lost recessive level";
+  print_endline "Opposite-bias replay preserved 1"
 
 (* A source program may sample a supplied ordinary push-pull field without
    first driving it. The pull-up contradicts its declared value. *)
@@ -118,3 +118,18 @@ let () =
   check (s.demoted=["sender"] && field_value s "f"="1" &&
     List.exists (fun e -> e.outcome=Arbitration_lost) s.events) "push-pull mismatch";
   print_endline "Single push-pull sample demotes a supplier on valid contradictory biased level"
+
+let () =
+  let count=ref 0 in
+  List.iter (fun resolution -> List.iter (fun bias ->
+    let wires=[{name="D";resolution;bias}] in
+    let choices=[Strong0;Strong1;HighZ] in
+    let rec gen n = if n=0 then [[]] else
+      List.concat_map (fun l -> List.map (fun x -> x::l) choices) (gen (n-1)) in
+    for n=0 to 4 do List.iter (fun ds ->
+      let run f=simulate_values ~wires ~agents:[] ~raw:[f] ~ticks:1 () in
+      let tr=run (fun ~tick:_ -> List.map (fun d -> "D",d) ds) in
+      check (run (replay_values tr wires)=tr) "value replay"; incr count
+    ) (gen n) done
+  ) [PullUp;PullDown;Floating]) [PushPull;DominantLow;DominantHigh];
+  Printf.printf "%d full-value replay cases passed\n" !count

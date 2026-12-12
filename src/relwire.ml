@@ -591,8 +591,10 @@ type raw = tick:int -> (string * drive) list
 
 type trace = (int * (string * level) list) list
 
-let simulate ~(wires : wire_spec list) ~(agents : agent list)
-    ?(raw : raw list = []) ~ticks () : trace =
+type value_trace = (int * (string * value) list) list
+
+let simulate_values ~(wires : wire_spec list) ~(agents : agent list)
+    ?(raw : raw list = []) ~ticks () : value_trace =
   let hist = Array.make ticks (Hashtbl.create 1) in
   (* snaps.(i).(t): agent i's drives at the end of tick t *)
   let snaps = List.map (fun _ -> Array.make ticks []) agents in
@@ -625,26 +627,37 @@ let simulate ~(wires : wire_spec list) ~(agents : agent list)
         step a ~tick ~now:(at (tick - a.in_sync)) ~prev:(at (tick - a.in_sync - 1));
         snap.(tick) <- Hashtbl.fold (fun w d acc -> (w, d) :: acc) a.drives [])
       agents snaps;
-    trace :=
-      ( tick,
-        List.filter_map
-          (fun s -> match Hashtbl.find cur s.name with V l -> Some (s.name, l) | _ -> None)
-          wires )
-      :: !trace
+    trace := (tick,List.map (fun w -> w.name,Hashtbl.find cur w.name) wires) :: !trace
   done;
   List.rev !trace
 
-(* Replay a recorded trace by driving dominant levels back onto the bus. *)
-let replay (trace : trace) wires : raw =
+(* The original binary API is intentionally lossy on invalid samples. *)
+let simulate ~wires ~agents ?raw ~ticks () : trace =
+  simulate_values ~wires ~agents ?raw ~ticks ()
+  |> List.map (fun (t,xs) -> t,List.filter_map
+       (function w,V b -> Some (w,b) | _ -> None) xs)
+
+(* External stimuli for passive playback. Encode a recessive bit by
+   release only if this bias actually produces that bit. *)
+let replay_values (trace : value_trace) wires : raw =
   let tbl = Hashtbl.create 1024 in
   List.iter (fun (t, vs) -> Hashtbl.replace tbl t vs) trace;
   fun ~tick ->
     match Hashtbl.find_opt tbl tick with
     | None -> []
     | Some vs ->
-        List.map
-          (fun (w, lv) -> (w, drive_for (List.find (fun s -> s.name = w) wires) lv))
-          vs
+        List.concat_map (fun (w,v) ->
+          let spec = List.find (fun s -> s.name = w) wires in
+          match v with
+          | V lv ->
+              let d = drive_for spec lv in
+              [w, (if resolve spec [d] = v then d else if lv = L1 then Strong1 else Strong0)]
+          | Float when spec.bias = Floating -> [w, HighZ]
+          | Contention when spec.resolution = PushPull -> [w, Strong0; w, Strong1]
+          | _ -> invalid_arg ("unrealizable trace on " ^ w)) vs
+
+let replay (trace : trace) wires =
+  replay_values (List.map (fun (t,xs) -> t,List.map (fun (w,b) -> w,V b) xs) trace) wires
 
 let field_value a name =
   Array.to_list (Hashtbl.find a.env name)
