@@ -20,3 +20,21 @@ for v in ("2","x","0?",""):
         continue
     raise AssertionError(v)
 print("Five listener counts, five image bounds and four malformed inputs passed before port I/O")
+
+class Capture:
+    def __init__(self): self.bias=[]
+    def set_bias(self, i, b): self.bias.append((i,b))
+    def ignore(self, _): pass
+    set_frame=set_data=set_strobe=wait=ignore
+
+import runpy, subprocess, tempfile
+from pathlib import Path
+with tempfile.TemporaryDirectory() as tmp:
+    path=Path(tmp)/"spi.py"
+    subprocess.run(["dune","exec","relwirec","--","examples/spi.rw","--emit-image",path],
+                   check=True,stdout=subprocess.DEVNULL)
+    spi=SimpleNamespace(**runpy.run_path(str(path)))
+    port=Capture()
+    RelWireChip(port).load(spi,[])
+    assert port.bias==[(0,1),(1,0),(2,None),(3,None)]
+    print("SPI bias metadata and mock port agree on all four wires")

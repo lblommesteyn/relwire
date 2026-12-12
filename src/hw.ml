@@ -337,6 +337,10 @@ let image_py ?(source = "") prog =
             Printf.sprintf "(\"%s\", %d)" s.name
               (match s.resolution with PushPull -> 0 | DominantLow -> 1 | DominantHigh -> 2))
           prog.wires));
+  (* Bias is a board property. It has no bit in CMD_WIRE. *)
+  pr "BIASES = [%s]  # idle 1, idle 0, or no pull\n"
+    (String.concat ", " (List.map (fun s ->
+       match s.bias with PullUp -> "1" | PullDown -> "0" | Floating -> "None") prog.wires));
   let width name =
     List.find_map
       (function (Field { name = n; width; _ } | Crc { name = n; width; _ }) when n = name -> Some width
