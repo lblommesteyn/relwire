@@ -16,7 +16,7 @@ mkdir -p sim_build
 /usr/bin/iverilog -o sim_build/sim.vvp -s tb -g2012 -f sim_build/cmds.f  /home/luke/relwire-competition/relwire/verification/pins/tb.v /home/luke/relwire-competition/relwire/hw/rpm_top.v /home/luke/relwire-competition/relwire/hw/rpm_core.v
 rm -f results.xml
 COCOTB_TEST_MODULES=peers COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
-         /usr/bin/vvp -M /home/luke/relwire-competition/tools/cocotb/lib/python3.11/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/sim.vvp   
+         /usr/bin/vvp -M /home/luke/relwire-competition/tools/cocotb/lib/python3.11/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/sim.vvp
      -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:93   in _embed_init_python              Using Python 3.11.9 interpreter at /home/luke/relwire-competition/tools/cocotb/bin/python
      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
      0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)

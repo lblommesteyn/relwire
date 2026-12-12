@@ -36,7 +36,7 @@ Warning 11 [redundant-case]: this match case is unused.
   [PASS] no mismatches or violations, all finished
 7. timing certificate for the controller
   I2C Fast-mode @ 50 MHz, role controller
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tHD;STA        600ns            620ns              +20ns  PASS (1)
   tLOW          1300ns           1320ns..inf         +20ns  PASS (19)
   tHIGH          600ns            620ns              +20ns  PASS (18)
@@ -82,7 +82,7 @@ Warning 11 [redundant-case]: this match case is unused.
   [PASS] tSU;DAT on the bus 65 >= certified 65
   [PASS] tHD;DAT on the bus 4 >= certified 4
   I2C Fast-mode, controller, io sync=2 out=1 skew=1 jitter=1
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tHD;STA        600ns            660ns..700         +60ns  PASS (1)
   tLOW          1300ns           1380ns..inf         +80ns  PASS (19)
   tHIGH          600ns            680ns              +80ns  PASS (18)
@@ -141,45 +141,45 @@ Warning 11 [redundant-case]: this match case is unused.
   [PASS] USB token: a corrupted address bit is a CRC error (Mismatch on crc5)
 15e. timing certificates for the protocols added as programs (220 ns tick, single issue)
   jtag.rw, role probe
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tCKH          2200ns           2420ns             +220ns  PASS (23)
   tCKL          2200ns           2420ns             +220ns  PASS (22)
   PASS
   [PASS] jtag.rw: every constraint holds on every path (2)
   [PASS] jtag.rw: no reaction hazards in any role
   onewire.rw, role master
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tRSTL       480000ns         480260ns..inf        +260ns  PASS (1)
   tSLOT        60000ns          75240ns           +15240ns  PASS (16)
   PASS
   [PASS] onewire.rw: every constraint holds on every path (2)
   [PASS] onewire.rw: no reaction hazards in any role
   ps2.rw, role device
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tCKL         40000ns          40260ns..inf        +260ns  PASS (11)
   tCKH         40000ns          40260ns             +260ns  PASS (10)
   PASS
   [PASS] ps2.rw: every constraint holds on every path (2)
   [PASS] ps2.rw: no reaction hazards in any role
   ps2_host.rw, role host
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tINH        100000ns         100320ns             +320ns  PASS (1)
   PASS
   ps2_host.rw, role device
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tCKL         40000ns          40260ns..inf        +260ns  PASS (11)
   tCKH         40000ns          40260ns             +260ns  PASS (11)
   PASS
   [PASS] ps2_host.rw: every constraint holds on every path (3)
   [PASS] ps2_host.rw: no reaction hazards in any role
   modbus.rw, role master
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   bit          52360ns          52360ns..104940       +0ns  PASS (39)
   PASS
   [PASS] modbus.rw: every constraint holds on every path (1)
   [PASS] modbus.rw: no reaction hazards in any role
   usb_token.rw, role host
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tCKH          2200ns           2420ns             +220ns  PASS (23)
   tCKL          2200ns           2420ns             +220ns  PASS (24)
   PASS
@@ -192,7 +192,7 @@ Warning 11 [redundant-case]: this match case is unused.
   [PASS] read: controller receives rdata from the target, NACKs it
 17. certificates over branching programs
   i2c_rw.rw, role controller (both R/W arms)
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tHD;STA        600ns            620ns              +20ns  PASS (1)
   tLOW          1300ns           1320ns..inf         +20ns  PASS (29)
   tHIGH          600ns            620ns              +20ns  PASS (27)
@@ -204,7 +204,7 @@ Warning 11 [redundant-case]: this match case is unused.
   [PASS] same tLOW/tHIGH guarantee as the write-only program
   [PASS] the read arm's data comes from the target: tSU;DAT assumes peer
   can.rw, role tx (stuffed and unstuffed paths)
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   bit           2000ns           2000ns               +0ns  PASS (135)
   tSEG1         1500ns           1500ns               +0ns  PASS (135)
   tSEG2          500ns            500ns               +0ns  PASS (94)
@@ -214,7 +214,7 @@ Warning 11 [redundant-case]: this match case is unused.
 18. single issue (one instruction per tick): certificate vs simulation
   [PASS] single-issue transaction decodes cleanly
   I2C Fast-mode, controller, single issue
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tHD;STA        600ns            620ns              +20ns  PASS (1)
   tLOW          1300ns           1320ns..inf         +20ns  PASS (19)
   tHIGH          600ns            620ns              +20ns  PASS (18)
@@ -234,7 +234,7 @@ Warning 11 [redundant-case]: this match case is unused.
   [PASS] i2c_ns.rw at 20 ns: every spec rounds to the same ticks as i2c.rw
   [PASS] i2c_ns.rw at 20 ns: same shape as i2c.rw (statement for statement)
   i2c_ns.rw on the chip: 220 ns tick (50 MHz), single issue
-  constraint       spec             guaranteed     margin  
+  constraint       spec             guaranteed     margin
   tHD;STA        600ns            880ns             +280ns  PASS (1)
   tLOW          1300ns           1540ns..inf        +240ns  PASS (19)
   tHIGH          600ns           1100ns             +500ns  PASS (18)
