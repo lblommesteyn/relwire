@@ -60,7 +60,28 @@ let role_mask prog = function
 let compile prog =
   if List.length prog.wires > 4 then
     failwith (Printf.sprintf "%d wires: the chip has 4" (List.length prog.wires));
-  List.iter (fun (r, _) -> ignore (specialize prog (Run_as [ r ]))) (role_ids prog);
+  validate prog;
+  (* Check the word budget before materializing the expanded lint machine.
+     The outer repeat emits one LOOP, inner repeats emit count copies. *)
+  let rec words nested body =
+    List.fold_left (fun size stmt ->
+      let extra = match stmt with
+        | Repeat {count=0;_} -> 0
+        | Repeat {count;body;_} ->
+            if not nested && count > 255 then failwith "loop too large";
+            let n = words true body in
+            if n = 0 then 0 else if nested then min 128 count * n else 1+n
+        | If_run {body;_} -> 1 + words nested body
+        | If_bit {then_;else_;_} ->
+            let e = words nested else_ in
+            1 + words nested then_ + e + (if e=0 then 0 else 1)
+        | _ -> 1 in
+      if size + extra >= 128 then failwith "program larger than 128 instructions";
+      size + extra) 0 body
+  in
+  ignore (words false prog.body);
+  (* An empty owner set used to bypass all specialization checks. *)
+  ignore (specialize prog Observe_all);
   let rid = role_ids prog in
   let own_of role = Some (List.assoc role rid) in
   let lay = layout prog in
@@ -120,7 +141,7 @@ let compile prog =
   let k v = const_seq [ v ] in
   let w = wire_index prog in
   let hdr op owner wire lvl =
-    let o = match owner with Some r -> (r lsl 24) lor (1 lsl 19) | None -> 0 | _ -> 0 in
+    let o = match owner with Some r -> (r lsl 24) lor (1 lsl 19) | None -> 0 in
     o lor (op lsl 20) lor (wire lsl 17) lor (Bool.to_int lvl lsl 16)
   in
   (* env: unrolled loop variables; lv: the name bound to the hardware loop's
@@ -169,6 +190,7 @@ let compile prog =
         let b = go ~hw:true env (Some var) body in
         if count > 255 || List.length b > 255 then failwith "loop too large";
         if b = [] then [] else (hdr 9 None 0 false lor (count lsl 8) lor List.length b) :: b
+    | Repeat {body;_} when words true body = 0 -> []
     | Repeat { var; count; body } ->
         let lv = if lv = Some var then None else lv in
         List.concat (List.init count (fun i -> go ~hw ((var, i) :: env) lv body))

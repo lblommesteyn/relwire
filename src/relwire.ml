@@ -291,9 +291,11 @@ let specialize prog assignment =
           if i = count then (acc, sampled)
           else
             let out, sampled = go ((var, i) :: env) sampled body in
-            loop (i + 1) (acc @ out) sampled
+            if out = [] then (acc,sampled)
+            else loop (i + 1) (List.rev_append out acc) sampled
         in
-        let out, sampled = loop 0 [] sampled in
+        let rev_out, sampled = loop 0 [] sampled in
+        let out = List.rev rev_out in
         if outer then looped := false;
         ((if outer && out <> [] then [ INop ] else []) @ out, sampled)
     | If_run { wire; n; set; body } ->

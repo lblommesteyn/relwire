@@ -28,3 +28,25 @@ let () =
   assert (timer "60ns / 2" = 2 && timer "3 / 2" = 1);
   let p=Rw_parse.program_of_string "wire W push_pull pull_up time t from tx protocol { edge W -> 0 @t in [0,40ns - 1ns] }" in
   match p.body with [Edge {max_after;_}] -> assert (max_after=1) | _ -> assert false
+
+let () =
+  let accepts text =
+    try ignore(Hw.compile (Rw_parse.program_of_string text)); true
+    with Failure _ -> false in
+  let check b s = if accepts s <> b then failwith s in
+  check false "protocol { after delay 0 - 1 }";
+  check true "protocol { after delay 0 }";
+  let block text="protocol { "^text^" }" in
+  let repeat n body=Printf.sprintf "repeat i %d { %s }" n body in
+  for i=0 to 132 do
+    check (i<=127) (block (String.concat " " (List.init i (fun _ -> "after x 1"))));
+    check (i<=126) (block (repeat 1 (repeat i "after x 1")));
+    check (i>=1 && i<=64) (Printf.sprintf "field x[%d] from tx protocol { }" i)
+  done;
+  for i=250 to 260 do check (i<=255) (block (repeat i "after x 1")) done;
+  for i=0 to 10 do
+    check (i<=8) (block (String.concat " " (List.init i (Printf.sprintf "after x %d"))))
+  done;
+  check false (block (repeat 1 (repeat 1000000000 "after t 1")));
+  check true (block (repeat 1 (repeat 1000000000 "")));
+  print_endline "425 roleless, word, memory, repeat and constant limit checks passed"

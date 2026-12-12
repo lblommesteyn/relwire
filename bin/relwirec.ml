@@ -90,8 +90,9 @@ let () =
   (match !image with
    | None -> ()
    | Some f ->
+       let image = Hw.image_py ~source:(Filename.basename path) prog in
        let oc = open_out_bin f in
-       output_string oc (Hw.image_py ~source:(Filename.basename path) prog);
+       output_string oc image;
        close_out oc;
        Printf.printf "wrote %s (%d words)
 " f (Array.length (Hw.compile prog).Hw.words);
