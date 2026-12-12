@@ -1,0 +1,15 @@
+examples/uart.rw 20 13 words and loader metadata agree excluding BIASES
+examples/spi.rw 20 10 words and loader metadata agree excluding BIASES
+examples/i2c.rw 20 25 words and loader metadata agree excluding BIASES
+verification/programs/poll_reply.rw 20 22 words and loader metadata agree excluding BIASES
+verification/programs/spi1.rw 20 10 words and loader metadata agree excluding BIASES
+verification/programs/spi2.rw 20 10 words and loader metadata agree excluding BIASES
+verification/programs/spi3.rw 20 10 words and loader metadata agree excluding BIASES
+verification/programs/uart7e1.rw 20 17 words and loader metadata agree excluding BIASES
+verification/programs/handshake.rw 20 16 words and loader metadata agree excluding BIASES
+verification/audit/transient.rw 20 3 words and loader metadata agree excluding BIASES
+verification/audit/push.rw 20 4 words and loader metadata agree excluding BIASES
+baud 220 13 words and loader metadata agree excluding BIASES
+examples/i2c_ns.rw 220 25 words and loader metadata agree excluding BIASES
+baud 440 13 words and loader metadata agree excluding BIASES
+examples/i2c_ns.rw 440 25 words and loader metadata agree excluding BIASES
