@@ -36,5 +36,5 @@ elif [[ -n "${RELWIRE_NETLIST:-}" ]]; then
   flags="-DHARDENED -DFUNCTIONAL -DUNIT_DELAY=\#0"
 fi
 cd "$out"
-make -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb COCOTB_TEST_MODULES="${RELWIRE_TESTS:-peers}" COMPILE_ARGS="$flags" VERILOG_SOURCES="$root/verification/pins/tb.v $root/verification/audit/status_capture.v $sources"
+make -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb COCOTB_TEST_MODULES="${RELWIRE_TESTS:-peers}" COMPILE_ARGS="$flags" VERILOG_SOURCES="$root/verification/pins/tb.v $root/verification/audit/status_capture.v $root/verification/audit/spi_guard.v $sources"
 python -m cocotb_tools.check_results results.xml

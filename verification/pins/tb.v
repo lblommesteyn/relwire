@@ -6,6 +6,9 @@ module tb;
   wire [7:0] oe, pad, status;
   wire [3:0] bus;
   wire [7:0] captured;
+  reg arm=0;
+  wire guarded;
+  spi_guard guard(clk, rst_n, bus[0], arm, oe[3], guarded);
   status_capture monitor(clk, rst_n, frame, status, captured);
   for (genvar i=0;i<4;i=i+1) begin
     assign (weak0, weak1) bus[i]=idle[i];
