@@ -1,0 +1,9 @@
+'Check.lower_correct' depends on axioms: [propext, Quot.sound]
+'Check.projection' depends on axioms: [propext, Quot.sound]
+'Check.timer_exact' depends on axioms: [propext, Quot.sound]
+'Check.subtraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Check.certified' depends on axioms: [propext, Quot.sound]
+'Check.arbitrary_bias' does not depend on any axioms
+SAT proof finished - no model found: SUCCESS!
+SAT proof finished - model found: FAIL!
+SAT proof finished - model found: FAIL!
