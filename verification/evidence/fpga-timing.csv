@@ -1,0 +1,113 @@
+case,requested_MHz,period_ps,actual_MHz,result
+can_crc_arbitration,25.000,40000,25.000000,PASS cycles=88937
+can_crc_arbitration,36.480,27412,36.480374,PASS cycles=88937
+can_crc_arbitration,40.000,25000,40.000000,PASS cycles=88937
+can_crc_arbitration,50.000,20000,50.000000,PASS cycles=88937
+can_crc_arbitration,60.000,16666,60.002400,PASS cycles=88937
+can_crc_arbitration,70.000,14286,69.998600,PASS cycles=88937
+can_crc_arbitration,71.000,14084,71.002556,PASS cycles=88937
+can_crc_arbitration,72.000,13888,72.004608,PASS cycles=88937
+can_crc_arbitration,73.000,13698,73.003358,PASS cycles=88937
+can_crc_arbitration,74.000,13514,73.997336,PASS cycles=88937
+can_crc_arbitration,74.008,13512,74.008289,PASS cycles=88937
+can_crc_arbitration,74.020,13510,74.019245,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.040,13506,74.041167,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.060,13502,74.063102,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.080,13498,74.085050,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.100,13496,74.096028,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.120,13492,74.117996,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.140,13488,74.139976,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.160,13484,74.161970,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.180,13480,74.183976,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.200,13478,74.194984,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.400,13440,74.404762,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.600,13404,74.604596,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,74.800,13368,74.805506,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,75.000,13334,74.996250,FAIL cycle=23263 status=8a/8a pins=0000/0001
+can_crc_arbitration,80.000,12500,80.000000,FAIL cycle=23263 status=8a/8a pins=0000/0001
+crc_branch,25.000,40000,25.000000,PASS cycles=1267
+crc_branch,36.000,27778,35.999712,PASS cycles=1267
+crc_branch,40.000,25000,40.000000,PASS cycles=1267
+crc_branch,45.000,22222,45.000450,PASS cycles=1267
+crc_branch,50.000,20000,50.000000,PASS cycles=1267
+crc_branch,55.000,18182,54.999450,PASS cycles=1267
+crc_branch,60.000,16666,60.002400,PASS cycles=1267
+crc_branch,70.000,14286,69.998600,PASS cycles=1267
+crc_branch,80.000,12500,80.000000,PASS cycles=1267
+crc_branch,90.000,11112,89.992801,PASS cycles=1267
+crc_branch,100.000,10000,100.000000,FAIL cycle=128 status=ba/88 pins=0001/0001
+crc_branch,120.000,8334,119.990401,FAIL cycle=86 status=be/88 pins=0001/0001
+crc_into_itself,25.000,40000,25.000000,PASS cycles=1267
+crc_into_itself,70.000,14286,69.998600,PASS cycles=1267
+i2c_arbitration,25.000,40000,25.000000,PASS cycles=22937
+i2c_arbitration,36.480,27412,36.480374,PASS cycles=22937
+i2c_arbitration,40.000,25000,40.000000,PASS cycles=22937
+i2c_arbitration,50.000,20000,50.000000,PASS cycles=22937
+i2c_arbitration,60.000,16666,60.002400,PASS cycles=22937
+i2c_arbitration,70.000,14286,69.998600,PASS cycles=22937
+i2c_arbitration,80.000,12500,80.000000,PASS cycles=22937
+i2c_arbitration,90.000,11112,89.992801,FAIL cycle=2616 status=8a/8a pins=0000/0010
+i2c_arbitration,100.000,10000,100.000000,FAIL cycle=2616 status=8a/8a pins=0000/0010
+i2c_arbitration,120.000,8334,119.990401,FAIL cycle=129 status=ac/8a pins=0001/0001
+i2c_read_branch,25.000,40000,25.000000,PASS cycles=33937
+i2c_read_branch,70.000,14286,69.998600,PASS cycles=33937
+jtag,25.000,40000,25.000000,PASS cycles=14137
+jtag,70.000,14286,69.998600,PASS cycles=14137
+manchester32,25.000,40000,25.000000,PASS cycles=40537
+manchester32,70.000,14286,69.998600,PASS cycles=40537
+onewire_no_device,25.000,40000,25.000000,PASS cycles=44937
+onewire_no_device,70.000,14286,69.998600,PASS cycles=44937
+ps2_host,25.000,40000,25.000000,PASS cycles=77937
+ps2_host,70.000,14286,69.998600,PASS cycles=77937
+push_pull_contention,25.000,40000,25.000000,PASS cycles=1267
+push_pull_contention,70.000,14286,69.998600,PASS cycles=1267
+spi_full_duplex,25.000,40000,25.000000,PASS cycles=9737
+spi_full_duplex,36.000,27778,35.999712,PASS cycles=9737
+spi_full_duplex,40.000,25000,40.000000,PASS cycles=9737
+spi_full_duplex,45.000,22222,45.000450,PASS cycles=9737
+spi_full_duplex,50.000,20000,50.000000,PASS cycles=9737
+spi_full_duplex,55.000,18182,54.999450,PASS cycles=9737
+spi_full_duplex,60.000,16666,60.002400,PASS cycles=9737
+spi_full_duplex,70.000,14286,69.998600,PASS cycles=9737
+spi_full_duplex,71.000,14084,71.002556,PASS cycles=9737
+spi_full_duplex,72.000,13888,72.004608,PASS cycles=9737
+spi_full_duplex,73.000,13698,73.003358,PASS cycles=9737
+spi_full_duplex,74.000,13514,73.997336,PASS cycles=9737
+spi_full_duplex,74.100,13496,74.096028,PASS cycles=9737
+spi_full_duplex,74.200,13478,74.194984,PASS cycles=9737
+spi_full_duplex,74.300,13458,74.305246,PASS cycles=9737
+spi_full_duplex,74.400,13440,74.404762,PASS cycles=9737
+spi_full_duplex,74.500,13422,74.504545,PASS cycles=9737
+spi_full_duplex,74.510,13422,74.504545,PASS cycles=9737
+spi_full_duplex,74.520,13420,74.515648,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.530,13418,74.526755,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.540,13416,74.537865,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.550,13414,74.548979,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.560,13412,74.560095,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.570,13410,74.571216,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.580,13408,74.582339,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.590,13406,74.593466,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.600,13404,74.604596,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.700,13386,74.704916,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.800,13368,74.805506,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,74.900,13352,74.895147,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,75.000,13334,74.996250,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,76.000,13158,75.999392,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,77.000,12988,76.994148,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,78.000,12820,78.003120,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,79.000,12658,79.001422,FAIL cycle=1868 status=88/88 pins=0000/1000
+spi_full_duplex,80.000,12500,80.000000,FAIL cycle=1868 status=88/88 pins=0000/1000
+uart,25.000,40000,25.000000,PASS cycles=14137
+uart,36.000,27778,35.999712,PASS cycles=14137
+uart,40.000,25000,40.000000,PASS cycles=14137
+uart,45.000,22222,45.000450,PASS cycles=14137
+uart,50.000,20000,50.000000,PASS cycles=14137
+uart,55.000,18182,54.999450,PASS cycles=14137
+uart,60.000,16666,60.002400,PASS cycles=14137
+uart,70.000,14286,69.998600,PASS cycles=14137
+uart,80.000,12500,80.000000,PASS cycles=14137
+uart,90.000,11112,89.992801,PASS cycles=14137
+uart,100.000,10000,100.000000,FAIL cycle=3441 status=88/88 pins=0000/0001
+uart,120.000,8334,119.990401,FAIL cycle=129 status=ac/88 pins=0000/0000
+usb_token,25.000,40000,25.000000,PASS cycles=14137
+usb_token,70.000,14286,69.998600,PASS cycles=14137

@@ -1,0 +1,154 @@
+SPI vs 40000 ps after reset
+Period 27412 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 27398 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 25000 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 22222 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 20000 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 18182 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 16666 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 15384 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_8 reference=0 probe=1
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 14286 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_8 reference=0 probe=1
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 13422 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_8 reference=0 probe=1
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 13420 ps
+FAIL cycle=1868 status=88/88 pins=0000/1000
+First divergence at rising edge 1233 (zero based from power up)
+chip.core[1].u.dmem_TRELLIS_FF_Q_52 reference=1 probe=0
+Period 19800 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 19600 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 19400 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 19200 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 19000 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 18800 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 18600 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 18400 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18200 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18580 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18560 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18540 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18520 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18500 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18480 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18460 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18440 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18420 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18598 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 18596 ps
+PASS cycles=9737
+Matched 11627 common samples after skipping 20
+Period 18594 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18592 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18590 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18588 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18586 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18584 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+Period 18582 ps
+PASS cycles=9737
+First divergence at rising edge 2333 (zero based from power up)
+chip.core[0].u.run_len_TRELLIS_FF_Q_5 reference=1 probe=0
+CAN adjacent periods
+Period 13514 ps
+PASS cycles=88937
+Period 13512 ps
+PASS cycles=88937
+Period 13510 ps
+FAIL cycle=23263 status=8a/8a pins=0000/0001
+CAN 13514 vs 13512 ps
+Matched 95597 common samples after skipping 20
+CAN 13512 vs 13510 ps
+First divergence at rising edge 5769 (zero based from power up)
+chip.core[1].u.dmem_TRELLIS_FF_Q_48 reference=1 probe=0
