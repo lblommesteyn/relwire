@@ -39,3 +39,7 @@ Use the tt_submission artifact from [the frozen physical run](https://github.com
 Set PDK_ROOT to the directory containing ihp-sg13cmos5l. In a fresh tapeout checkout copy the extracted tt_submission/tt_um_relwire.v to test/gate_level_netlist.v. Run `(cd test && make GATES=yes && python -m cocotb_tools.check_results results.xml)`. For gate-vs-RTL pin comparison follow .github/workflows/gds.yaml in the tapeout checkout, using test/gl_pins/cases.txt. The PC run reused one compiled simulation per design across all 13 cases and performed a byte-for-byte compare of each pins.txt.
 
 To run all 20 new package-pin cases on the archived design, activate the same cocotb environment and set PDK_ROOT as above. Set RELWIRE_NETLIST to the absolute path of the extracted tt_um_relwire.v gate netlist. From the RelWire source root run `verification/pins/run.sh`. Unset RELWIRE_NETLIST for RTL tests, internal waveform capture and mutation testing. The gate harness excludes hierarchical RTL probes and uses only external I/O.
+
+## One-command regression
+
+Run `verification/check.sh` in the prepared environment to build the source, run the original Dune suite, compare conformance and model results against the committed records, check all nine Yosys properties, exercise the deliberate rejection, and run the 20 RTL cases plus the mutations. The tapeout, hardened-netlist, board and comparative PIO procedures above require their separate dependencies.
