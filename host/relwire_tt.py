@@ -47,17 +47,30 @@ def data_bits(image, inputs):
             s = inputs[name]
             if len(s) != width:
                 raise ValueError("%s needs %d bits, got %d" % (name, width, len(s)))
+            if any(ch not in ("0", "1") for ch in s):
+                raise ValueError("non-binary input for " + name)
             for i, ch in enumerate(s):
                 if ch == "1":
                     bits |= 1 << (base + i)
     return bits
 
 
-def load_stream(image, cores):
-    """The loader byte stream: program, constants, per-core data and role
-    masks, wire modes, then RUN. Same bytes as the reference toolchain."""
+def load_stream(image, cores, raw=False):
+    """Initialize spare listeners too. raw=True preserves legacy short vectors."""
+    cores = list(cores)
     if len(cores) > NCORES:
         raise ValueError("at most %d cores" % NCORES)
+    if not raw:
+        cores.extend(Core([], {}) for _ in range(NCORES - len(cores)))
+    for values, count, limit in ((image.WORDS, 128, 1 << 26), (image.CONSTS, 8, 65536)):
+        if len(values) > count or any(not 0 <= v < limit for v in values):
+            raise ValueError("invalid loader table")
+    if len(image.WIRES) > 4 or any(mode not in (0, 1, 2) for _, mode in image.WIRES):
+        raise ValueError("invalid wire configuration")
+    if any(base < 0 or width < 1 or base + width > 64 for base, width in image.LAYOUT.values()):
+        raise ValueError("invalid field extent")
+    if any(not 0 <= role < 4 for role in image.ROLES.values()):
+        raise ValueError("invalid role id")
     out = []
     for a, w in enumerate(image.WORDS):
         out += [CMD_WORD, a, (w >> 24) & 0xFF, (w >> 16) & 0xFF, (w >> 8) & 0xFF, w & 0xFF]
@@ -92,6 +105,7 @@ class RelWireChip:
         p.wait(3)
 
     def load(self, image, cores):
+        stream = load_stream(image, cores)
         # A frame reset restarts command framing, stops the cores and clears
         # every role mask, so a core left out of this load cannot keep
         # driving for the previous program. STOP after it is belt and braces
@@ -101,11 +115,7 @@ class RelWireChip:
         self.port.set_frame(0)
         self.port.wait(4)
         self.send(CMD_STOP)
-        # A zero-mask core still checks literals. Initialize each spare
-        # observer so its events describe the current image after any reload.
-        configured = list(cores)
-        configured.extend(Core([], {}) for _ in range(NCORES - len(configured)))
-        for b in load_stream(image, configured):
+        for b in stream:
             self.send(b)
 
     def status(self):

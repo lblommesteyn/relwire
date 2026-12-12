@@ -24,7 +24,7 @@ async def send(d, b):
     d.stb.value = 0
     await ClockCycles(d.clk, 3, rising=False)
 
-async def boot(d, img, cores, idle=15, host_api=False):
+async def boot(d, img, cores, idle=15, host_api=False, raw=False):
     cocotb.start_soon(Clock(d.clk, 20 * SCALE, unit="ns").start())
     d.rst_n.value = 0
     d.idle.value = idle
@@ -50,7 +50,7 @@ async def boot(d, img, cores, idle=15, host_api=False):
             else:
                 signal.value = value
     else:
-        for b in load_stream(img, cores):
+        for b in load_stream(img, cores, raw=raw):
             await send(d, b)
 
 async def fields(d, img, core):
@@ -237,7 +237,7 @@ async def spi_external_target(d, mode):
 @cocotb.parametrize(fault=["clean","parity","stop","omitted_cores","host_load"])
 async def uart7e1_external_tx(d, fault):
     import image_7e1
-    await boot(d,image_7e1,[Core([], {}) for _ in range(1 if fault in ("omitted_cores","host_load") else 4)], host_api=fault=="host_load")
+    await boot(d,image_7e1,[Core([], {}) for _ in range(1 if fault in ("omitted_cores","host_load") else 4)], host_api=fault=="host_load", raw=fault=="omitted_cores")
     # A pin-level status monitor must see the transient mismatch even when
     # a later event overwrites last_code.
     observed=[]
