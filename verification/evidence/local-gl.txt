@@ -1,0 +1,13 @@
+i2c_arbitration: 22032 matching trace lines
+i2c_read_branch: 33032 matching trace lines
+spi_full_duplex: 8832 matching trace lines
+uart: 13232 matching trace lines
+manchester32: 39632 matching trace lines
+can_crc_arbitration: 88032 matching trace lines
+jtag: 13232 matching trace lines
+onewire_no_device: 44032 matching trace lines
+ps2_host: 77032 matching trace lines
+usb_token: 13232 matching trace lines
+push_pull_contention: 362 matching trace lines
+crc_branch: 362 matching trace lines
+crc_into_itself: 362 matching trace lines

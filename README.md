@@ -2,6 +2,8 @@
 
 **One protocol program. One binary. Every role.**
 
+[Competition evidence, formal proofs and reproducible experiments](COMPETITION_STATUS.md)
+
 ```
                     examples/i2c.rw  ->  relwirec  ->  one 25-word binary
                                                           |

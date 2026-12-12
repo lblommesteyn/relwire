@@ -1,0 +1,16 @@
+1089
+96
+256
+'RelWire.round_success' depends on axioms: [propext, Quot.sound]
+'RelWire.synchronized' does not depend on any axioms
+'RelWire.branch_agreement' depends on axioms: [propext]
+'RelWire.branch_on_shared_suffix' depends on axioms: [propext]
+'RelWire.persistent_surrender' depends on axioms: [propext, Quot.sound]
+'RelWire.last_transmitted' depends on axioms: [propext, Quot.sound]
+'RelWire.reconstruct' depends on axioms: [propext]
+'RelWire.replay_valid_trace' depends on axioms: [propext, Quot.sound]
+'RelWire.replay_append' depends on axioms: [propext, Quot.sound]
+'RelWire.suppressed_edge' depends on axioms: [propext]
+'RelWire.stretch_wait' depends on axioms: [propext]
+'Arbitration.winning_message' depends on axioms: [propext, Classical.choice, Quot.sound]
+224

@@ -1,0 +1,3 @@
+(executables
+ (names resolution sampling peers contest edges)
+ (libraries relwire_lib))

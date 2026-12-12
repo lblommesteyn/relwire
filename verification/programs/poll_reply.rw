@@ -1,0 +1,31 @@
+# Experimental wired-AND poll/reply. The lowest transaction ID wins.
+# A request bit selects a target reply. CRC-4 covers the ID, request
+# and optional reply in transmission order. A target may stretch CLK.
+wire CLK dominant_low pull_up
+wire D dominant_low pull_up
+time start, low, high from initiator
+field id[4] from initiator
+field request[1] from initiator
+field reply[4] from target
+crc check[4] poly 0x3 from initiator
+
+macro covered(f,i) {
+  put D f[i]
+  edge CLK -> 1 @high in [30,inf]
+  sample D f[i] into check
+  edge CLK -> 0 @low in [20,inf]
+}
+protocol {
+  edge CLK -> 0 @start in [15,inf]
+  repeat i 4 { use covered(id,i) }
+  use covered(request,0)
+  if request[0] == 1 {
+    repeat i 4 { use covered(reply,i) }
+  }
+  repeat i 4 {
+    put D check[i]
+    edge CLK -> 1 @high in [30,inf]
+    sample D check[i] into check
+    edge CLK -> 0 @low in [20,inf]
+  }
+}

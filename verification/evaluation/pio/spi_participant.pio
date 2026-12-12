@@ -1,0 +1,21 @@
+; SPI mode 0: GP2 CS, GP3 clock, GP0 MOSI, GP1 MISO.
+; IN base GP0, OUT base GP1, shift left, autopush threshold 16.
+; Feed one left-justified transmit byte per frame. Keep GP1 an input
+; for the observer and supply a dummy TX word. The same PIO program
+; captures both directions in either mode. Configure SET base GP1 (one pin),
+; and force GP1 output-enable low using GPIO OEOVER for an observer. Host preloads FIFO before CS.
+.program spi_participant
+.wrap_target
+    pull block
+    wait 0 gpio 2
+    set pindirs, 1
+    set x, 7
+bitloop:
+    out pins, 1
+    wait 1 gpio 3
+    in pins, 2
+    wait 0 gpio 3
+    jmp x-- bitloop
+    set pindirs, 0
+    wait 1 gpio 2
+.wrap

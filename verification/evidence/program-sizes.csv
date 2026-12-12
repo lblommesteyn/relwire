@@ -1,0 +1,17 @@
+target,source,program,source_lines,words,word_bits,instruction_bits
+PIO,uart_rx.pio,uart_rx_mini,6,4,16,64
+PIO,uart_rx.pio,uart_rx,13,9,16,144
+PIO,uart_tx.pio,uart_tx,7,4,16,64
+PIO,spi.pio,spi_cpha0,4,2,16,32
+PIO,spi.pio,spi_cpha1,5,3,16,48
+PIO,spi.pio,spi_cpha0_cs,15,9,16,144
+PIO,spi.pio,spi_cpha1_cs,15,9,16,144
+PIO,i2c.pio,i2c,27,18,16,288
+PIO,i2c.pio,set_scl_sda,6,4,16,64
+RelWire,uart.rw,uart,22,13,26,338
+RelWire,spi.rw,spi,20,10,26,260
+RelWire,i2c.rw,i2c,38,25,26,650
+RelWire,spi1.rw,spi1,19,10,26,260
+RelWire,spi2.rw,spi2,19,10,26,260
+RelWire,spi3.rw,spi3,19,10,26,260
+RelWire,poll_reply.rw,poll_reply,27,22,26,572

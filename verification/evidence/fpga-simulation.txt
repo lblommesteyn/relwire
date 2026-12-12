@@ -1,0 +1,44 @@
+ECP5 functional simulation, board clock 25 MHz
+Synthesis JSON SHA-256 e5f78c77f9af0bb4692deaa044a2e5dd21b000785ae5bde66383391ad6885a13
+Yosys 0.33, Icarus Verilog 13.0, cocotb 2.0.1
+
+fpga-sim
+** peers.uart_external_tx                         PASS      555540.00           8.26      67239.60  **
+** peers.uart_external_rx                         PASS      520960.00           8.99      57917.01  **
+** peers.spi_external_controller                  PASS      377780.00           5.82      64858.35  **
+** peers.i2c_external_target                      PASS      996980.00          16.85      59172.79  **
+** peers.arbitrate_poll_reply                     PASS      494380.00           8.40      58877.82  **
+** peers.external_wins_arbitration                PASS     1409100.00          24.51      57497.32  **
+** peers.spi_external_target/mode=0               PASS      321700.00           5.21      61789.29  **
+** peers.spi_external_target/mode=1               PASS      321700.00           6.24      51515.28  **
+** peers.spi_external_target/mode=2               PASS      321700.00           5.32      60523.45  **
+** peers.spi_external_target/mode=3               PASS      321700.00           5.33      60395.63  **
+** peers.uart7e1_external_tx/fault=0              PASS      710260.00          10.82      65640.11  **
+** peers.uart7e1_external_tx/fault=1              PASS      710260.00          12.11      58654.87  **
+** peers.uart7e1_external_tx/fault=2              PASS      710260.00          10.78      65870.20  **
+** peers.uart7e1_external_tx/fault=3              PASS      672460.00          10.16      66171.31  **
+** peers.uart7e1_external_tx/fault=4              PASS      699820.00          10.09      69340.90  **
+** peers.uart_standard_baud                       PASS     1191620.00          17.57      67813.11  **
+** peers.i2c_external_controller_rate/khz=100     PASS      398180.00           6.41      62113.02  **
+** peers.i2c_external_controller_rate/khz=400     PASS      255700.00           4.32      59233.84  **
+** peers.clockless_external_responder/command=0   PASS      322500.00           4.64      69490.38  **
+** peers.clockless_external_responder/command=1   PASS      440420.00           7.78      56594.13  **
+** TESTS=20 PASS=20 FAIL=0 SKIP=0                         11753020.02         189.65      61973.58  **
+
+phase-fpga
+** peers.board_i2c_phase/slot=0     PASS      255700.00           4.59      55740.48  **
+** peers.board_i2c_phase/slot=1     PASS      255740.00           4.53      56404.94  **
+** peers.board_i2c_phase/slot=2     PASS      255780.00           4.43      57682.73  **
+** peers.board_i2c_phase/slot=3     PASS      255820.00           4.65      55037.98  **
+** peers.board_i2c_phase/slot=4     PASS      255860.00           4.66      54933.30  **
+** peers.board_i2c_phase/slot=5     PASS      255900.00           4.61      55500.43  **
+** peers.board_i2c_phase/slot=6     PASS      255940.00           5.85      43727.29  **
+** peers.board_i2c_phase/slot=7     PASS      255980.00           4.39      58360.69  **
+** peers.board_i2c_phase/slot=8     PASS      256020.00           4.73      54155.51  **
+** peers.board_i2c_phase/slot=9     PASS      256060.00           4.55      56295.03  **
+** peers.board_i2c_phase/slot=10    PASS      256100.00           4.67      54897.42  **
+** TESTS=11 PASS=11 FAIL=0 SKIP=0            2814900.01          51.68      54471.39  **
+
+fpga-400
+** peers.i2c_external_controller_rate/khz=400   PASS      255700.00           4.65      54960.38  **
+** TESTS=1 PASS=1 FAIL=0 SKIP=0                           255700.00           4.67      54786.92  **

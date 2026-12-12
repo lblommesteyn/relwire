@@ -101,7 +101,11 @@ class RelWireChip:
         self.port.set_frame(0)
         self.port.wait(4)
         self.send(CMD_STOP)
-        for b in load_stream(image, cores):
+        # A zero-mask core still checks literals. Initialize each spare
+        # observer so its events describe the current image after any reload.
+        configured = list(cores)
+        configured.extend(Core([], {}) for _ in range(NCORES - len(configured)))
+        for b in load_stream(image, configured):
             self.send(b)
 
     def status(self):

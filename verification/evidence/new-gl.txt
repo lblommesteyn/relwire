@@ -1,0 +1,21 @@
+** peers.uart_external_tx                         PASS      277770.00          15.06      18441.40  **
+** peers.uart_external_rx                         PASS      260480.00          14.95      17425.93  **
+** peers.spi_external_controller                  PASS      188890.00          10.40      18166.33  **
+** peers.i2c_external_target                      PASS      498490.00          28.09      17744.28  **
+** peers.arbitrate_poll_reply                     PASS      247190.00          13.06      18933.13  **
+** peers.external_wins_arbitration                PASS      704550.00          38.76      18178.66  **
+** peers.spi_external_target/mode=0               PASS      160850.00           8.76      18371.40  **
+** peers.spi_external_target/mode=1               PASS      160850.00           9.56      16832.88  **
+** peers.spi_external_target/mode=2               PASS      160850.00           8.58      18756.23  **
+** peers.spi_external_target/mode=3               PASS      160850.00           8.60      18703.21  **
+** peers.uart7e1_external_tx/fault=0              PASS      355130.00          20.03      17727.84  **
+** peers.uart7e1_external_tx/fault=1              PASS      355130.00          19.20      18491.54  **
+** peers.uart7e1_external_tx/fault=2              PASS      355130.00          19.94      17807.45  **
+** peers.uart7e1_external_tx/fault=3              PASS      336230.00          19.11      17591.27  **
+** peers.uart7e1_external_tx/fault=4              PASS      349910.00          19.14      18285.82  **
+** peers.uart_standard_baud                       PASS     1120790.00          61.20      18312.34  **
+** peers.i2c_external_controller_rate/khz=100     PASS      299950.00          16.30      18398.95  **
+** peers.i2c_external_controller_rate/khz=400     PASS      157450.00           8.13      19378.37  **
+** peers.clockless_external_responder/command=0   PASS      161250.00           8.12      19870.47  **
+** peers.clockless_external_responder/command=1   PASS      220210.00          11.22      19622.94  **
+** TESTS=20 PASS=20 FAIL=0 SKIP=0                          6531950.02         358.23      18234.15  **

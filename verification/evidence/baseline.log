@@ -1,0 +1,375 @@
+File "src/hw.ml", line 123, characters 79-80:
+123 |     let o = match owner with Some r -> (r lsl 24) lor (1 lsl 19) | None -> 0 | _ -> 0 in
+                                                                                     ^
+Warning 11 [redundant-case]: this match case is unused.
+File "src/hw.ml", line 123, characters 79-80:
+123 |     let o = match owner with Some r -> (r lsl 24) lor (1 lsl 19) | None -> 0 | _ -> 0 in
+                                                                                     ^
+Warning 11 [redundant-case]: this match case is unused.
+1. two controllers collide
+  [PASS] A loses exactly once, at addr[3]
+  [PASS] B never loses
+  [PASS] A now holds B's address
+  [PASS] observer decodes B's address
+  [PASS] everyone sees ACK=0
+  [PASS] no timing violations
+  [PASS] all agents finished
+2. passive decode of the recorded capture
+  [PASS] replay decodes B's address
+  [PASS] replay decodes ACK=0
+  [PASS] replay clean and finished
+3. target stretches SCL before ACK
+  [PASS] controller's SCL rise was bound by the peer
+  [PASS] no data lost, ACK still read
+  [PASS] observer decodes address and ACK
+  [PASS] no timing violations
+  [PASS] all agents finished
+4. single controller, ideal target (baseline)
+  [PASS] target observes the address
+  [PASS] controller reads ACK
+  [PASS] only Match outcomes
+5. collision with roles swapped
+  [PASS] now B loses at addr[3] and A never loses
+6. full write transaction (START addr ACK data ACK STOP)
+  [PASS] observer decodes addr, data, both ACKs
+  [PASS] target receives data
+  [PASS] no mismatches or violations, all finished
+7. timing certificate for the controller
+  I2C Fast-mode @ 50 MHz, role controller
+  constraint       spec             guaranteed     margin
+  tHD;STA        600ns            620ns              +20ns  PASS (1)
+  tLOW          1300ns           1320ns..inf         +20ns  PASS (19)
+  tHIGH          600ns            620ns              +20ns  PASS (18)
+  tSU;DAT        100ns           1300ns..inf       +1200ns  PASS assumes peer (19)
+  tHD;DAT          0ns             20ns              +20ns  PASS assumes peer (19)
+  tSU;STO        600ns            620ns..inf         +20ns  PASS (1)
+  PASS
+  [PASS] certificate passes
+  [PASS] START and STOP constraints have exactly one instance each
+  [PASS] tHIGH is exact: falls are dominant, nobody can delay them
+  [PASS] tLOW measured 66 ticks = certified 66
+  [PASS] tHIGH measured 31 ticks = certified 31
+  [PASS] tHD;STA measured 31 ticks = certified 31
+  [PASS] tSU;STO measured 31 ticks = certified 31
+  [PASS] tSU;DAT measured 65 >= certified 65
+8. mutated captures (record, edit, replay)
+  [PASS] SCL rise 400 ns early is flagged Early_edge
+  [PASS] SDA high before STOP is flagged Mismatch on stop_lo
+9. push-pull contention and missed deadlines
+  [PASS] two push-pull drivers disagreeing -> Bad_wire
+  [PASS] silent bus with 20-tick window -> Deadline_missed
+10. UART: same frame program as transmitter, receiver, sniffer
+  [PASS] receiver decodes the byte
+  [PASS] no mismatches, both finished
+  [PASS] receiver clock +/-3% still decodes
+  [PASS] receiver clock +8% fails visibly (wrong data or Mismatch)
+  [PASS] line held low through stop bit -> framing Mismatch on stop_hi
+11. SPI mode 0: full duplex, one program
+  [PASS] target receives MOSI, controller receives MISO
+  [PASS] sniffer sees both directions
+  [PASS] no violations, all finished
+12. Manchester: per-bit resync
+  [PASS] 32-bit frame decodes
+  [PASS] receiver clock off by 8% and 15% still decodes 32 bits
+  [PASS] receiver clock off by 40% fails visibly
+  [PASS] glitch inside the blanking window is ignored
+13. io model: 2-cycle synchronizer, 1-cycle output delay
+  [PASS] transaction still decodes with io delays on both ends
+  [PASS] tLOW on the bus 69 ticks = certified 69
+  [PASS] tHIGH on the bus 34 ticks = certified 34
+  [PASS] tHD;STA on the bus 34 ticks = certified 34
+  [PASS] tSU;STO on the bus 34 ticks = certified 34
+  [PASS] tSU;DAT on the bus 65 >= certified 65
+  [PASS] tHD;DAT on the bus 4 >= certified 4
+  I2C Fast-mode, controller, io sync=2 out=1 skew=1 jitter=1
+  constraint       spec             guaranteed     margin
+  tHD;STA        600ns            660ns..700         +60ns  PASS (1)
+  tLOW          1300ns           1380ns..inf         +80ns  PASS (19)
+  tHIGH          600ns            680ns              +80ns  PASS (18)
+  tSU;DAT        100ns           1280ns..inf       +1180ns  PASS assumes peer (19)
+  tHD;DAT          0ns             60ns..100         +60ns  PASS assumes peer (19)
+  tSU;STO        600ns            660ns..inf         +60ns  PASS (1)
+  PASS
+14. .rw sources parse to exactly the OCaml-built programs
+  [PASS] i2c.rw = I2c.write_transaction
+  [PASS] uart.rw = Uart.frame
+  [PASS] spi.rw = Spi.exchange
+  [PASS] manchester.rw = Manchester.frame 32
+  [PASS] undeclared field is a parse error with its line
+  [PASS] there is no syntax for asking the mode
+15. CAN: bit stuffing as a branch on shared wire history
+  [PASS] transmitter inserts 6 stuff bits, reference stuffer says 6
+  [PASS] receiver and observer de-stuff: id, data, CRC decode
+  [PASS] transmitter sees the ACK; no mismatches; all finished
+  [PASS] A loses arbitration at id[6], B never loses
+  [PASS] loser and observer decode B's frame, and its CRC checks
+  [PASS] stuffing stays in lockstep across the collision (no Mismatch anywhere)
+  [PASS] a flipped stuff bit is reported as a stuff error (Mismatch on stuff)
+15b. CAN with the CRC computed by every agent: nobody is given the checksum
+  [PASS] the wire carries the same frame as with a host-computed CRC, tick for tick
+  [PASS] receiver and observer bind the CRC the reference computes
+  [PASS] no mismatches; all finished
+  [PASS] the loser of arbitration checks the winner's CRC with its own register
+  [PASS] a corrupted data bit is caught by the CRC (Mismatch on crc15, none on stuff)
+15c. protocols added as programs only: JTAG, 1-Wire, PS/2
+  [PASS] JTAG: the probe reads what the target shifts out, the target what the probe shifts in
+  [PASS] JTAG: TMS walks the TAP as written (no mismatch); all finished
+  [PASS] 1-Wire: write slots carry the command to the device, read slots its byte to the master
+  [PASS] 1-Wire: presence inside its window, no faults, all finished
+  [PASS] 1-Wire: with no device on the wire, the master reports the missed presence
+  [PASS] PS/2: the host reads the byte and an odd parity nobody was given
+  [PASS] PS/2: a corrupted data bit is a parity error (Mismatch on par)
+  [PASS] PS/2 host to device: the device reads the command and an odd parity nobody was given
+  [PASS] PS/2 host to device: clock ownership passes to the device; it ACKs; all finished
+  [PASS] PS/2 host to device: with no device, the host reports the clock that never came
+15d. checksums that start at all ones or are sent complemented
+  [PASS] CRC-5/USB (ones, complemented, LSB first): the wire carries 0x19
+  [PASS] CRC-7/MMC: the wire carries 0x75
+  [PASS] CRC-8/MAXIM, 1-Wire (LSB first): the wire carries 0xa1
+  [PASS] CRC-15/CAN: the wire carries 0x59e
+  [PASS] CRC-16/XMODEM: the wire carries 0x31c3
+  [PASS] CRC-16/ARC (LSB first): the wire carries 0xbb3d
+  [PASS] CRC-16/IBM-3740 (ones): the wire carries 0x29b1
+  [PASS] CRC-16/GENIBUS (ones, complemented): the wire carries 0xd64e
+  [PASS] CRC-16/MODBUS (ones, LSB first): the wire carries 0x4b37
+  [PASS] CRC-16/USB (ones, complemented, LSB first): the wire carries 0xb4c8
+  [PASS] CRC-16/X-25, HDLC (ones, complemented, LSB first): the wire carries 0x906e
+  [PASS] Modbus RTU: 11 07 goes out with CRC 4C 22, which nobody was given
+  [PASS] Modbus RTU: another frame agrees with the right-shifting reference (0xA001)
+  [PASS] USB token: address 0x15, endpoint 0xE carry CRC-5 10111
+  [PASS] USB token: another token agrees with the right-shifting reference (0x14)
+  [PASS] USB token: a corrupted address bit is a CRC error (Mismatch on crc5)
+15e. timing certificates for the protocols added as programs (220 ns tick, single issue)
+  jtag.rw, role probe
+  constraint       spec             guaranteed     margin
+  tCKH          2200ns           2420ns             +220ns  PASS (23)
+  tCKL          2200ns           2420ns             +220ns  PASS (22)
+  PASS
+  [PASS] jtag.rw: every constraint holds on every path (2)
+  [PASS] jtag.rw: no reaction hazards in any role
+  onewire.rw, role master
+  constraint       spec             guaranteed     margin
+  tRSTL       480000ns         480260ns..inf        +260ns  PASS (1)
+  tSLOT        60000ns          75240ns           +15240ns  PASS (16)
+  PASS
+  [PASS] onewire.rw: every constraint holds on every path (2)
+  [PASS] onewire.rw: no reaction hazards in any role
+  ps2.rw, role device
+  constraint       spec             guaranteed     margin
+  tCKL         40000ns          40260ns..inf        +260ns  PASS (11)
+  tCKH         40000ns          40260ns             +260ns  PASS (10)
+  PASS
+  [PASS] ps2.rw: every constraint holds on every path (2)
+  [PASS] ps2.rw: no reaction hazards in any role
+  ps2_host.rw, role host
+  constraint       spec             guaranteed     margin
+  tINH        100000ns         100320ns             +320ns  PASS (1)
+  PASS
+  ps2_host.rw, role device
+  constraint       spec             guaranteed     margin
+  tCKL         40000ns          40260ns..inf        +260ns  PASS (11)
+  tCKH         40000ns          40260ns             +260ns  PASS (11)
+  PASS
+  [PASS] ps2_host.rw: every constraint holds on every path (3)
+  [PASS] ps2_host.rw: no reaction hazards in any role
+  modbus.rw, role master
+  constraint       spec             guaranteed     margin
+  bit          52360ns          52360ns..104940       +0ns  PASS (39)
+  PASS
+  [PASS] modbus.rw: every constraint holds on every path (1)
+  [PASS] modbus.rw: no reaction hazards in any role
+  usb_token.rw, role host
+  constraint       spec             guaranteed     margin
+  tCKH          2200ns           2420ns             +220ns  PASS (23)
+  tCKL          2200ns           2420ns             +220ns  PASS (24)
+  PASS
+  [PASS] usb_token.rw: every constraint holds on every path (2)
+  [PASS] usb_token.rw: no reaction hazards in any role
+16. branch lint and I2C read-or-write
+  [PASS] branching on a bit nobody has sampled yet is rejected
+  [PASS] can.rw = Can.frame
+  [PASS] write: target receives wdata, read branch untouched
+  [PASS] read: controller receives rdata from the target, NACKs it
+17. certificates over branching programs
+  i2c_rw.rw, role controller (both R/W arms)
+  constraint       spec             guaranteed     margin
+  tHD;STA        600ns            620ns              +20ns  PASS (1)
+  tLOW          1300ns           1320ns..inf         +20ns  PASS (29)
+  tHIGH          600ns            620ns              +20ns  PASS (27)
+  tSU;DAT        100ns           1300ns..inf       +1200ns  PASS assumes peer (28)
+  tHD;DAT          0ns             20ns              +20ns  PASS assumes peer (29)
+  tSU;STO        600ns            620ns..inf         +20ns  PASS (1)
+  PASS
+  [PASS] read-or-write passes on both arms
+  [PASS] same tLOW/tHIGH guarantee as the write-only program
+  [PASS] the read arm's data comes from the target: tSU;DAT assumes peer
+  can.rw, role tx (stuffed and unstuffed paths)
+  constraint       spec             guaranteed     margin
+  bit           2000ns           2000ns               +0ns  PASS (135)
+  tSEG1         1500ns           1500ns               +0ns  PASS (135)
+  tSEG2          500ns            500ns               +0ns  PASS (94)
+  PASS
+  [PASS] CAN bit timing exact on every path: bit = 100, seg1 = 75, seg2 = 25
+  [PASS] and a 101-tick bit requirement fails
+18. single issue (one instruction per tick): certificate vs simulation
+  [PASS] single-issue transaction decodes cleanly
+  I2C Fast-mode, controller, single issue
+  constraint       spec             guaranteed     margin
+  tHD;STA        600ns            620ns              +20ns  PASS (1)
+  tLOW          1300ns           1320ns..inf         +20ns  PASS (19)
+  tHIGH          600ns            620ns              +20ns  PASS (18)
+  tSU;DAT        100ns           1260ns..inf       +1160ns  PASS assumes peer (19)
+  tHD;DAT          0ns             40ns..60          +40ns  PASS assumes peer (19)
+  tSU;STO        600ns            620ns..inf         +20ns  PASS (1)
+  PASS
+  [PASS] tLOW simulated 66 = certified 66
+  [PASS] tHIGH simulated 31 = certified 31
+  [PASS] tHD;STA simulated 31 = certified 31
+  [PASS] tSU;STO simulated 31 = certified 31
+  [PASS] tSU;DAT simulated 63 >= certified 63
+  [PASS] tHD;DAT simulated 2 >= certified 2
+  [PASS] no reaction hazards in any example, any role
+  [PASS] SPI at 1-tick half period: target cannot keep up (16 hazards)
+19. physical units: one source, any tick length
+  [PASS] i2c_ns.rw at 20 ns: every spec rounds to the same ticks as i2c.rw
+  [PASS] i2c_ns.rw at 20 ns: same shape as i2c.rw (statement for statement)
+  i2c_ns.rw on the chip: 220 ns tick (50 MHz), single issue
+  constraint       spec             guaranteed     margin
+  tHD;STA        600ns            880ns             +280ns  PASS (1)
+  tLOW          1300ns           1540ns..inf        +240ns  PASS (19)
+  tHIGH          600ns           1100ns             +500ns  PASS (18)
+  tSU;DAT        100ns            880ns..inf        +780ns  PASS assumes peer (19)
+  tHD;DAT          0ns            440ns..660        +440ns  PASS assumes peer (19)
+  tSU;STO        600ns            880ns..inf        +280ns  PASS (1)
+  fSCL          2500ns           2640ns..inf        +140ns  PASS (18)
+  PASS
+  [PASS] Fast-mode spec, including fSCL <= 400 kHz, holds at the chip's tick, in real nanoseconds
+  [PASS] and driving only the 600 ns minimum high time would be too fast: the certificate catches it
+  [PASS] and no reaction hazards on the chip
+20. ownership transfers at the granularity the wire contradicted
+  [PASS] message: after losing, the controller supplies nothing (no Match after the loss)
+  [PASS] event: after a stretch, the controller still drives the next SCL fall itself
+  [PASS] event: and keeps its data role (no demotion, ACK still read)
+  [PASS] symbol: both Manchester transmitters report a Collision at the first differing bit
+  [PASS] symbol: neither claims an arbitration win or loss
+21. audit regressions (independent of model/RTL agreement)
+  [PASS] a checksum bit's sender and its observer both hold the wire's level
+  [PASS] so a branch on it takes the same path in both: same pc, no mismatch
+  [PASS] and every bound bit agrees across the two roles
+  [PASS] a branch on a literal is refused (its owner and observers can disagree)
+  [PASS] a 70000-tick delay is refused by the compiler (was 65535)
+  [PASS] a 70000-tick deadline is refused (it would have read as unbounded)
+  [PASS] inf still compiles to the unbounded sentinel
+  [PASS] 65534 ticks, the largest finite value, still compiles
+  [PASS] [1, 1000000] is finite in the model (not inf)
+  [PASS] and refused by the compiler, rather than becoming the unbounded sentinel
+  [PASS] [1, 500000+500000] likewise
+  [PASS] a finite time literal of 2 ms at a 1 ns tick is finite, and refused by the compiler
+  [PASS] arithmetic on inf is a parse error (inf+1, inf-1, 2*inf)
+  [PASS] after inf is refused (a delay is finite)
+  [PASS] repeat i { repeat i { repeat j } }: one LOOP, the inner two unrolled
+  [PASS] a tick of 0 ns is refused
+  [PASS] a fifth wire is refused (the chip has four)
+  [PASS] x[1] of a 1-bit field is refused (it would address the next field)
+  [PASS] a loop index past the field's width is refused
+  [PASS] a name declared twice is refused
+  [PASS] an empty window [5, 2] is refused
+  [PASS] repeat i 0 compiles to nothing but HALT, and specializes to nothing
+  [PASS] an edge at tick 6 for a window [2, 5] is a missed deadline
+  [PASS] and one at tick 5 is on time
+  [PASS] three samples before an edge whose window opens at 1: a reaction hazard
+  [PASS] and none when the window opens at 3, when the core gets there
+22. third review regressions
+  W->Z: simulated 8 ticks, certificate guarantees 8
+  [PASS] the certificate's bound is the simulated separation (8), not 11
+  [PASS] so the 10-tick requirement FAILS, as it does in the model and the RTL
+  [PASS] three samples and a put before an edge whose window opens at 1: a reaction hazard
+  [PASS] 4294967296 * 4294967296 is refused (it would wrap to 0)
+  [PASS] the number max_int is refused (it would read as inf)
+  [PASS] a literal too large for an integer is a parse error, not a crash
+  [PASS] if_run W 0 is refused (no samples is no test)
+  [PASS] at 220 ns a 500 ns minimum rounds up to 3 ticks, a 1500 ns maximum down to 6 (2 + 4)
+  [PASS] and a written 500 ns deadline is 2 ticks (440 ns), so an edge at 660 ns is late
+ALL PASS
+certificate fuzz: 100 seeds x 2 program families x 2 issue models x 3 roles: 4278 certificate lines, 1896 with measured pairs, 7666 pairs inside the guarantee, 1070 lines tight (measured minimum = certified lower bound)
+ALL PASS
+RTL (tt_um_relwire: 4 cores, single issue, synchronized pins, shared SRAM, programmed over pins) vs single-issue reference model
+  [PASS] i2c_arbitration: 2000 ticks, 42 events, one 12-instr binary: bus, events, data memory agree
+  [PASS] i2c_write: 2500 ticks, 59 events, one 25-instr binary: bus, events, data memory agree
+  [PASS] i2c_read_branch: 3000 ticks, 59 events, one 36-instr binary: bus, events, data memory agree
+  [PASS] spi_full_duplex: 800 ticks, 34 events, one 10-instr binary: bus, events, data memory agree
+  [PASS] uart: 1200 ticks, 13 events, one 13-instr binary: bus, events, data memory agree
+  [PASS] manchester32: 3600 ticks, 34 events, one 8-instr binary: bus, events, data memory agree
+  [PASS] can_stuffing: 8000 ticks, 66 events, one 94-instr binary: bus, events, data memory agree
+  [PASS] can_arbitration: 8000 ticks, 67 events, one 94-instr binary: bus, events, data memory agree
+  [PASS] can_crc: 8000 ticks, 68 events, one 94-instr binary: bus, events, data memory agree
+  [PASS] can_crc_arbitration: 8000 ticks, 67 events, one 94-instr binary: bus, events, data memory agree
+  [PASS] jtag: 1200 ticks, 100 events, one 79-instr binary: bus, events, data memory agree
+  [PASS] onewire: 9500 ticks, 36 events, one 21-instr binary: bus, events, data memory agree
+  [PASS] onewire_no_device: 4000 ticks, 6 events, one 21-instr binary: bus, events, data memory agree
+  [PASS] ps2: 4800 ticks, 36 events, one 19-instr binary: bus, events, data memory agree
+  [PASS] ps2_host: 7000 ticks, 42 events, one 27-instr binary: bus, events, data memory agree
+  [PASS] modbus: 12000 ticks, 48 events, one 77-instr binary: bus, events, data memory agree
+  [PASS] usb_token: 1200 ticks, 72 events, one 22-instr binary: bus, events, data memory agree
+  [PASS] zero_repeat: 50 ticks, 3 events, one 5-instr binary: bus, events, data memory agree
+  [PASS] shadowed_loop: 100 ticks, 4 events, one 8-instr binary: bus, events, data memory agree
+  [PASS] shadowed_then_nested: 200 ticks, 8 events, one 14-instr binary: bus, events, data memory agree
+  [PASS] wait_past_wrap: 65560 ticks, 3 events, one 5-instr binary: bus, events, data memory agree
+  [PASS] crc_into_itself: 30 ticks, 1 events, one 5-instr binary: bus, events, data memory agree
+  [PASS] push_pull_contention: 30 ticks, 4 events, one 4-instr binary: bus, events, data memory agree
+  [PASS] crc_branch: 30 ticks, 4 events, one 9-instr binary: bus, events, data memory agree
+random programs through the RTL
+  [PASS] rand01: 4000 ticks, 28 events, one 40-instr binary: bus, events, data memory agree
+  [PASS] rand01_arb: 4000 ticks, 21 events, one 40-instr binary: bus, events, data memory agree
+  [PASS] rand02: 4000 ticks, 22 events, one 36-instr binary: bus, events, data memory agree
+  [PASS] rand02_arb: 4000 ticks, 38 events, one 36-instr binary: bus, events, data memory agree
+  [PASS] rand03: 4000 ticks, 40 events, one 22-instr binary: bus, events, data memory agree
+  [PASS] rand03_arb: 4000 ticks, 62 events, one 22-instr binary: bus, events, data memory agree
+  [PASS] rand04: 4000 ticks, 4 events, one 6-instr binary: bus, events, data memory agree
+  [PASS] rand04_arb: 4000 ticks, 8 events, one 6-instr binary: bus, events, data memory agree
+  [PASS] rand05: 4000 ticks, 4 events, one 6-instr binary: bus, events, data memory agree
+  [PASS] rand05_arb: 4000 ticks, 7 events, one 6-instr binary: bus, events, data memory agree
+  [PASS] rand06: 4000 ticks, 13 events, one 18-instr binary: bus, events, data memory agree
+  [PASS] rand06_arb: 4000 ticks, 27 events, one 18-instr binary: bus, events, data memory agree
+  [PASS] rand07: 4000 ticks, 13 events, one 21-instr binary: bus, events, data memory agree
+  [PASS] rand07_arb: 4000 ticks, 25 events, one 21-instr binary: bus, events, data memory agree
+  [PASS] rand08: 4000 ticks, 16 events, one 22-instr binary: bus, events, data memory agree
+  [PASS] rand08_arb: 4000 ticks, 26 events, one 22-instr binary: bus, events, data memory agree
+  [PASS] rand09: 4000 ticks, 13 events, one 40-instr binary: bus, events, data memory agree
+  [PASS] rand09_arb: 4000 ticks, 26 events, one 40-instr binary: bus, events, data memory agree
+  [PASS] rand10: 4000 ticks, 4 events, one 6-instr binary: bus, events, data memory agree
+  [PASS] rand10_arb: 4000 ticks, 7 events, one 6-instr binary: bus, events, data memory agree
+  [PASS] rand11: 4000 ticks, 10 events, one 25-instr binary: bus, events, data memory agree
+  [PASS] rand11_arb: 4000 ticks, 20 events, one 25-instr binary: bus, events, data memory agree
+  [PASS] rand12: 4000 ticks, 31 events, one 29-instr binary: bus, events, data memory agree
+  [PASS] rand12_arb: 4000 ticks, 40 events, one 29-instr binary: bus, events, data memory agree
+  [PASS] rand13: 4000 ticks, 40 events, one 58-instr binary: bus, events, data memory agree
+  [PASS] rand13_arb: 4000 ticks, 37 events, one 58-instr binary: bus, events, data memory agree
+  [PASS] rand14: 4000 ticks, 28 events, one 30-instr binary: bus, events, data memory agree
+  [PASS] rand14_arb: 4000 ticks, 43 events, one 30-instr binary: bus, events, data memory agree
+  [PASS] rand15: 4000 ticks, 16 events, one 23-instr binary: bus, events, data memory agree
+  [PASS] rand15_arb: 4000 ticks, 29 events, one 23-instr binary: bus, events, data memory agree
+  [PASS] tog01: 3000 ticks, 7 events, one 12-instr binary: bus, events, data memory agree
+  [PASS] tog01_coll: 3000 ticks, 12 events, one 12-instr binary: bus, events, data memory agree
+  [PASS] tog02: 3000 ticks, 9 events, one 16-instr binary: bus, events, data memory agree
+  [PASS] tog02_coll: 3000 ticks, 16 events, one 16-instr binary: bus, events, data memory agree
+  [PASS] tog03: 3000 ticks, 9 events, one 16-instr binary: bus, events, data memory agree
+  [PASS] tog03_coll: 3000 ticks, 30 events, one 16-instr binary: bus, events, data memory agree
+  [PASS] tog04: 3000 ticks, 13 events, one 16-instr binary: bus, events, data memory agree
+  [PASS] tog04_coll: 3000 ticks, 42 events, one 16-instr binary: bus, events, data memory agree
+  [PASS] tog05: 3000 ticks, 4 events, one 8-instr binary: bus, events, data memory agree
+  [PASS] tog05_coll: 3000 ticks, 12 events, one 8-instr binary: bus, events, data memory agree
+  [PASS] tog06: 3000 ticks, 3 events, one 8-instr binary: bus, events, data memory agree
+  [PASS] tog06_coll: 3000 ticks, 8 events, one 8-instr binary: bus, events, data memory agree
+  [PASS] tog07: 3000 ticks, 8 events, one 16-instr binary: bus, events, data memory agree
+  [PASS] tog07_coll: 3000 ticks, 19 events, one 16-instr binary: bus, events, data memory agree
+  [PASS] tog08: 3000 ticks, 11 events, one 12-instr binary: bus, events, data memory agree
+  [PASS] tog08_coll: 3000 ticks, 17 events, one 12-instr binary: bus, events, data memory agree
+  46 random programs on the RTL, 0 skipped (larger than 128 words)
+ALL PASS
+projection fuzz: 100 seeds x 2 program families x 4 configurations = 800 runs, 164 with a lost arbitration or collision
+ALL PASS
+wrote ../evidence/i2c_image.py (25 words)
+wrote ../evidence/i2c_ref.py (25 words)
+loader stream: 294 bytes, identical to the reference toolchain
+decode: all 3 cores read back addr, data and both ACKs

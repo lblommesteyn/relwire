@@ -1,0 +1,20 @@
+# Full-duplex SPI mode 2, one active-low selection and eight clocks.
+wire CS push_pull pull_up
+wire SCLK push_pull pull_up
+wire MOSI push_pull floating
+wire MISO push_pull floating
+field mosi[8] from controller
+field miso[8] from target
+time select, deselect, leading, trailing from controller
+protocol {
+  edge CS -> 0 @select in [10,inf]
+  repeat i 8 {
+    put MOSI mosi[i]
+    put MISO miso[i]
+    edge SCLK -> 0 @leading in [25,inf]
+    sample MOSI mosi[i]
+    sample MISO miso[i]
+    edge SCLK -> 1 @trailing in [25,inf]
+  }
+  edge CS -> 1 @deselect in [25,inf]
+}

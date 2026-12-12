@@ -1,0 +1,3 @@
+read_verilog -sv verification/fpga/top.v hw/rpm_top.v hw/rpm_core.v
+synth_ecp5 -top relwire_fpga -json relwire-ecp5.json
+stat

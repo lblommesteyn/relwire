@@ -1,0 +1,10 @@
+                                                         ** test.test_i2c_three_roles_one_binary       PASS      727250.00           1.90     382205.31  **
+                                                         ** test.test_symmetry_cores_swap              PASS      727250.00           1.85     392747.24  **
+                                                         ** test.test_symmetry_cores_cycle             PASS      727250.00           1.91     380906.16  **
+                                                         ** test.test_symmetry_wires_swap              PASS      727250.00           1.84     394416.35  **
+                                                         ** test.test_symmetry_wires_cycle             PASS      727250.00           1.84     394385.55  **
+                                                         ** test.test_symmetry_roles_swap              PASS      727250.00           1.81     402062.52  **
+                                                         ** test.test_symmetry_roles_cycle             PASS      727250.00           1.81     402239.92  **
+                                                         ** test.test_usb_token_crc5_nobody_is_given   PASS      328010.00           0.82     399043.66  **
+                                                         ** test.test_reload_drops_old_roles           PASS      797670.00           2.36     338258.87  **
+                                                         ** TESTS=9 PASS=9 FAIL=0 SKIP=0                        6216430.01          16.15     384834.18  **
