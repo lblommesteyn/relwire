@@ -68,10 +68,10 @@ to the branch, and `if_run W n` tests only the history of samples on `W`.
 `specialize` rejects anything else.
 
 **Lemma 1 (same branch).** If all agents' bindings of every sampled bit agree,
-all agents take the same side of every branch.
+agents with equal successful samples and matching histories take the same branch.
 
-Branches test only sampled bits or wire history, and every agent samples the
-same wire at the same program point, so the tested values are equal. Without
+Branches test only sampled bits or wire history, and agreement requires each agent to observe the
+same valid value at the corresponding program point. Without
 the rule an owner could branch on a bit it supplies but has not sent, and its
 machine would silently diverge from everyone else's.
 
@@ -81,7 +81,7 @@ A supplied value can be contradicted by the wire. What transfers is exactly
 **what the wire contradicted**:
 
 * **A data bit** (`sample` reads something other than the supplied bit, on any
-  wire with a valid resolved level, including an idle biased push-pull wire): the wire is now carrying another agent's message. Any further
+  wire with a valid resolved level, including an idle biased push-pull wire): the core treats this as loss of authorship. Any further
   bit we supply would be spliced into someone else's message, so the agent
   loses authorship of the *message*: its whole role is demoted to observed for
   the rest of the run, it releases every wire, and it binds the bit to what

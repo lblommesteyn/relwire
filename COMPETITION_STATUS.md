@@ -6,7 +6,7 @@
 
 | Repository | Frozen revision | Evidence |
 |---|---|---|
-| relwire | 0d56622002c39fc98340c1bf284b31394532d250 | Source CI entry points reproduced on lukespc under Ubuntu 24.04. Frozen compiler and hardware used for all new programs. |
+| relwire | 0d56622002c39fc98340c1bf284b31394532d250 | Source CI entry points reproduced on lukespc under Ubuntu 24.04. Historical verification baseline. The audit branch changes compiler and host software only, with verification models kept separate. |
 | tt-relwire | b8bb4526eef351071c095b69c10cd730b22d5c89 | 8×4 CMOS5L. Nine RTL cocotb tests passed. All 13 local gate-level traces matched. Historical GDS, gl_test, gl_pins and precheck succeeded. [Run 43632048010](https://github.com/lblommesteyn/tt-relwire/actions/runs/43632048010) |
 
 Both repositories have local competition/baseline-dec11 tags and separate competition/verification-dec11 development branches. The tapeout's SOURCE_REV points to source 935aee98541b23b53cc3e6140998188297d5d7f9. The current top and core match the exported tapeout files byte for byte, and the current source tapeout config matches the tapeout repo. SOURCE_REV alone does not pin the subsequent physical-config edits. The GitHub repository description mentions 6×4 while the manifest specifies 8×4.
@@ -24,13 +24,25 @@ The preserved physical archive is under ~/relwire-competition/evidence/signoff. 
 - ULX3S 85F bitstream built and routed. The [25 MHz mapped simulation](verification/evidence/fpga-simulation.txt) passed 20/20 peer cases and 11/11 I²C START positions at 400 kHz. Post-route estimate 36.49 MHz against 25 MHz. Bitstream and full logs on the PC under ~/relwire-competition/evidence.
 - [Post-route delay simulation](verification/fpga/timing/README.md) passed 13/13 pin vectors at 25 MHz. SPI register divergence appeared at 53.781 MHz and the lowest sampled pin failure was CAN at 74.019 MHz. Keep the 25 MHz target. The custom model omits setup and hold checks.
 
-## Open issues and next work, ranked by impact
+## Adversarial audit from 6be47a7
 
-1. Capture and independently decode a physical external-device run. The Windows device inventory did not identify a connected ULX3S, Pico or Tiny Tapeout board. Required parts and reproducible test wiring are in the FPGA guide.
-2. Review the high-level host fix for unused-core initialization and decide how to preserve transient fault reports. The clean-frame reproducer, post-fix control and parity/stop controls are committed. Keep the tapeout baseline pinned during any fix.
-3. Specify legal external drives and trace encoding for replay. The one-tick opposite-bias counterexample affects an admitted simulator configuration. Distinguish malformed and floating wire histories if faithful replay of those cases is required.
-4. Extend the mechanized proof from event-level wire semantics to instruction scheduling, compiler lowering and checked/CRC field semantics. Arbitrary programs with unbounded peer waits have no progress guarantee.
-5. Extend the comparison with on-device PIO results, broader feature matching and physical timing sweeps. Engineering time, analog behavior and PIO die area remain unmeasured.
-6. Review the package for external publication and registration. Competition deadline January 18, 2027 at 11:59 p.m. AoE. [Competition requirements](https://blog.janestreet.com/protocol-emulator-asic-competition/)
+[Ranked findings](AUDIT_FINDINGS.md) · [clean-checkout procedure](verification/audit/README.md) · [results and versions](verification/audit/results.txt) · [proof boundaries](verification/PROOFS.md)
 
-Codex authored and executed the new verification, board and evaluation work. The report identifies source, simulation, formal, post-route and historical physical-flow evidence separately.
+Experimental branch competition/adversarial-audit. The source and companion RTL files compare byte for byte. No tapeout changes. The previous section describes the earlier package. Audit results below supersede its software limitations where explicitly checked.
+
+- Falsified a physical time subtraction certificate and a two-issue certificate. Fixed interval rounding and rejected unsupported issue widths. The bounded subtraction oracle went from 570 false passes to zero across 3,320 cases. Rejected a negative timer emitted by an ownerless program. Passed 425 resource and validation checks.
+- A supplier can match an idle level while an observer waits indefinitely. Model and RTL/gate controls reproduce the difference. Updated the public contract and added a warning. Progress and full compiler refinement remain unproved.
+- Repaired biased passive replay and checked 1,089 full-value combinations. Added board bias metadata, initialized spare listeners by default and retained explicit legacy streams. Push-pull valid mismatch now has a documented regression. A separate synchronous monitor retained the overwritten status in simulation. Polling on the frozen chip can still miss it.
+- Checked 48 generated arbitration contests with every core read back at both RTL and gates, plus nine UART phase and fault combinations, 24 malformed loader prefixes, push-pull release, status overwrite and edge controls. A generated SPI abort exposed retained MISO on RelWire and the independent assembled PIO peer. A separate enable guard and reload control passed in RTL and gate simulation.
+- Added restricted Lean lowering, projection, replay and timer lemmas, and proved the RTL loss and observer induction obligations with two expected negative controls. These assume digital reset semantics and stable role assignment for observer safety. They do not prove arbitrary protocol agreement.
+- Clean builds regenerated all 13 archived inputs. Repeated the 353,406-line pin comparison, nine companion tests and 20 peer cases at both RTL and gate level. Verified five historical ZIP digests, the embedded tapeout revision and two PDK blob IDs. Recreated the FPGA bitstream and SDF byte for byte. Mapped tests passed 20/20 plus 11/11 phase cases. No new physical ASIC hardening or connected-device test was performed.
+
+## Remaining work ranked by competition impact
+
+1. Review all 308 over-limit clock leaf buffers, skipped enclosure rules and the annotation filter with the physical-design owner. Obtain signoff disposition or rerun a separate layout with tighter clustering. Preserve the current artifact hashes.
+2. Validate SPI isolation and transient capture on hardware before sharing a bus. Both experimental circuits are outside the bitstream. For external I²C use the [board procedure](verification/fpga/HARDWARE.md), ULX3S 85F, two Picos, pull-ups and an analyzer. The CSV decoder has synthetic tests only.
+3. Extend refinement across branch schedules, loops, faults, checked fields, CRC and asynchronous sampling. Require explicit peer progress and timing assumptions. Expand the first-edge warning beyond direct initial statements.
+4. Audit the SDK pull interface on a physical board and review the raw-mode compatibility change. Decide whether a future revision needs a persistent hardware event interface.
+5. Obtain independent review, approve any publication and check competition registration. The earlier package records January 18, 2027 at 11:59 p.m. AoE. [Competition requirements](https://blog.janestreet.com/protocol-emulator-asic-competition/)
+
+Codex authored and executed the experimental audit over SSH on the PC. Test evidence, formal assumptions, negative controls and historical signoff evidence are identified separately.

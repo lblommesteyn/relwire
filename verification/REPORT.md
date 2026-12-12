@@ -1,5 +1,7 @@
 # RelWire programs the interaction
 
+**Audit update.** See [ranked findings](../AUDIT_FINDINGS.md) for corrected timing and projection claims, SPI aborts, transient fault capture and physical warning dispositions. The original results below describe the baseline experiments.
+
 A RelWire program describes who supplies each field, when each wire may change, and which received bits govern the next step. A controller, target and passive observer can execute the same instruction image. Each of the four cores has its own program counter, data memory, checksum state and role mask. The hardware resolves the cores' drive requests and samples the resulting wire. A contender that loses ownership binds its data to the winning level and releases its outputs. A peer that holds a released clock delays the edge without taking the sender's data role.
 
 ## A 22-word experiment
