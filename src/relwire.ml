@@ -824,6 +824,9 @@ let event_time ev anchor (klo, khi) =
   | KTimer t -> (add anchor { lo = max klo t; hi = Some (max khi t) }, true)
 
 let certify ?(io = ideal_io) ?issue prog assignment =
+  if issue <> None && issue <> Some 1 then invalid_arg "certify supports only unlimited or single issue";
+  if List.exists (fun x -> x < 0 || x >= max_finite) [io.sync;io.out;io.skew;io.jitter] then
+    invalid_arg "invalid I/O delay";
   let evs, entry = schedule_entry ~io prog assignment in
   let pk = put_k ~entry evs ~issue in
   List.map
@@ -875,7 +878,7 @@ let certify ?(io = ideal_io) ?issue prog assignment =
 (* Reaction hazards under single issue: an observed edge whose earliest
    legal time comes before the core can reach the wait instruction. *)
 let reaction_hazards ?(io = ideal_io) ?(issue = 1) prog assignment =
-  ignore issue;
+  if issue <> 1 then invalid_arg "reaction_hazards requires single issue";
   let evs, entry = schedule_entry ~io prog assignment in
   let worst = Array.make (Array.length evs) 0 in
   (* from the start: instruction j runs at tick j, so the event at the end of
@@ -898,7 +901,7 @@ let reaction_hazards ?(io = ideal_io) ?(issue = 1) prog assignment =
   |> List.filter_map Fun.id
 
 let print_certificate ?(tick_ns = 20) title lines =
-  let ns t = float_of_int (t * tick_ns) in
+  let ns t = float_of_int t *. float_of_int tick_ns in
   Printf.printf "%s\n  %-9s %10s %22s %10s  %s\n" title "constraint" "spec" "guaranteed" "margin" "";
   List.iter
     (fun l ->

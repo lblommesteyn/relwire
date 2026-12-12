@@ -1,0 +1,3 @@
+issue=2 gap=0 ticks required=1 pass=true
+issue=1 gap=20ns required=39ns pass=true
+bounded subtraction pairs=3320 false passes=570

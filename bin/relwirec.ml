@@ -109,7 +109,9 @@ let () =
    | Some r ->
        check_role r;
        if prog.constraints = [] then (Printf.eprintf "%s: no constraints to certify\n" path; exit 1);
-       let lines = certify ~io:!io ?issue:!issue prog (Run_as [ r ]) in
+       let lines =
+         try certify ~io:!io ?issue:!issue prog (Run_as [ r ])
+         with Invalid_argument msg -> Printf.eprintf "%s\n" msg; exit 1 in
        let hz = match !issue with
          | Some k -> reaction_hazards ~issue:k prog (Run_as [ r ]) | None -> [] in
        List.iter
