@@ -78,6 +78,14 @@ let () =
         Printf.eprintf "%s:%d: %s\n" path line msg; exit 1
     | Failure msg -> Printf.eprintf "%s: %s\n" path msg; exit 1
   in
+  (* Suppliers can accept stable levels. Observers require transitions. *)
+  (match prog.body with
+   | Edge {wire;level;max_after;_} :: _ ->
+       let spec = List.find (fun w -> w.name = wire) prog.wires in
+       if resolve spec [] = V level then
+         Printf.eprintf "warning: first edge on %s requests its idle level; observers may %s without a transition\n"
+           wire (if max_after = inf then "wait forever" else "time out")
+   | _ -> ());
   let declared = Rw_parse.roles prog in
   let check_role r =
     if not (List.mem r declared) then begin

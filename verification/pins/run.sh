@@ -24,6 +24,7 @@ dune exec relwirec -- verification/programs/handshake.rw --emit-image "$out/imag
 if [[ "${RELWIRE_TESTS:-}" == challenge ]]; then
   for name in transient push; do dune exec relwirec -- "verification/audit/$name.rw" --emit-image "$out/image_$name.py"; done
 fi
+if [[ "${RELWIRE_TESTS:-}" == edge ]]; then dune exec relwirec -- verification/audit/same.rw --emit-image "$out/image_same.py"; fi
 export PYTHONPATH="$out:$root/host:$root/verification/pins:$root/verification/audit"
 sources="$root/hw/rpm_top.v ${RELWIRE_CORE:-$root/hw/rpm_core.v}"
 flags=""
