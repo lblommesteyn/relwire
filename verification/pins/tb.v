@@ -5,6 +5,8 @@ module tb;
   reg [3:0] peer_oe=0, peer_out=0, idle=15;
   wire [7:0] oe, pad, status;
   wire [3:0] bus;
+  wire [7:0] captured;
+  status_capture monitor(clk, rst_n, frame, status, captured);
   for (genvar i=0;i<4;i=i+1) begin
     assign (weak0, weak1) bus[i]=idle[i];
     assign bus[i]=peer_oe[i]?peer_out[i]:1'bz;

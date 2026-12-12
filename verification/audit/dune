@@ -1,1 +1,1 @@
-(executables (names bounds) (libraries relwire_lib))
+(executables (names bounds generate) (libraries relwire_lib))

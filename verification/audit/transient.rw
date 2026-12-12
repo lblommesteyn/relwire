@@ -1,0 +1,7 @@
+wire D push_pull pull_up
+lit low = 0 from peer
+lit high = 1 from tx
+protocol {
+ sample D low[0]
+ sample D high[0]
+}
