@@ -16,6 +16,13 @@ sed "s/const bit  = 100/const bit  = 474/" examples/uart.rw > "$out/uart9600.rw"
 dune exec relwirec -- "$out/uart9600.rw" --emit-image "$out/image_uart9600.py"
 dune exec relwirec -- verification/programs/handshake.rw --emit-image "$out/image_handshake.py"
 export PYTHONPATH="$out:$root/host:$root/verification/pins"
+sources="$root/hw/rpm_top.v ${RELWIRE_CORE:-$root/hw/rpm_core.v}"
+flags=""
+if [[ -n "${RELWIRE_NETLIST:-}" ]]; then
+  lib="${PDK_ROOT:?set PDK_ROOT}/ihp-sg13cmos5l/libs.ref/sg13cmos5l_stdcell/verilog"
+  sources="$RELWIRE_NETLIST $lib/sg13cmos5l_stdcell.v $lib/sg13cmos5l_udp.v"
+  flags="-DHARDENED -DFUNCTIONAL -DUNIT_DELAY=\#0"
+fi
 cd "$out"
-make -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb COCOTB_TEST_MODULES=peers VERILOG_SOURCES="$root/verification/pins/tb.v $root/hw/rpm_top.v ${RELWIRE_CORE:-$root/hw/rpm_core.v}"
+make -f "$(cocotb-config --makefiles)/Makefile.sim" SIM=icarus TOPLEVEL_LANG=verilog TOPLEVEL=tb COCOTB_TEST_MODULES=peers COMPILE_ARGS="$flags" VERILOG_SOURCES="$root/verification/pins/tb.v $sources"
 python -m cocotb_tools.check_results results.xml
