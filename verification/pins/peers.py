@@ -1,4 +1,5 @@
 """Independent serial peers use only package pins and wall-clock time."""
+import os
 import cocotb
 from cocotb.clock import Clock
 from cocotb.triggers import ClockCycles, FallingEdge, RisingEdge, Timer
@@ -6,6 +7,13 @@ import image_i2c
 import image_spi
 import image_uart
 from relwire_tt import Core, RelWireChip, decode, load_stream
+
+# Scale fixed-tick programs with the input clock. Physical-rate tests below
+# use absolute times and separately compiled board-specific constants.
+SCALE = 2 if os.environ.get("RELWIRE_ECP5") else 1
+
+def tick_delay(ns, unit="ns"):
+    return Timer(ns * SCALE, unit=unit)
 
 async def send(d, b):
     await FallingEdge(d.clk)
@@ -17,7 +25,7 @@ async def send(d, b):
     await ClockCycles(d.clk, 3, rising=False)
 
 async def boot(d, img, cores, idle=15, host_api=False):
-    cocotb.start_soon(Clock(d.clk, 20, unit="ns").start())
+    cocotb.start_soon(Clock(d.clk, 20 * SCALE, unit="ns").start())
     d.rst_n.value = 0
     d.idle.value = idle
     d.peer_oe.value = 0
@@ -55,19 +63,19 @@ async def fields(d, img, core):
     return decode(img, value)
 
 async def finish(d):
-    await Timer(20000, unit="ns")
+    await tick_delay(20000, unit="ns")
     assert int(d.status.value) & 64, "cores failed to halt"
     await send(d, 7)
 
 @cocotb.test(timeout_time=3, timeout_unit="ms")
 async def uart_external_tx(d):
     await boot(d, image_uart, [Core([], {})])
-    await Timer(8003, unit="ns")
+    await tick_delay(8003, unit="ns")
     bits = "01100101"
     d.peer_oe.value = 1
     for i,b in enumerate("0"+bits+"1"):
         d.peer_out.value = int(b)
-        await Timer(21780 + [0,37,-23][i%3], unit="ns")
+        await tick_delay(21780 + [0,37,-23][i%3], unit="ns")
     await finish(d)
     assert (await fields(d, image_uart, 0))["data"] == bits
 
@@ -76,29 +84,29 @@ async def uart_external_rx(d):
     bits = "01100101"
     await boot(d, image_uart, [Core(["tx"], {"data": bits})])
     await FallingEdge(d.scl)
-    await Timer(11000, unit="ns")
+    await tick_delay(11000, unit="ns")
     samples = []
     for _ in range(10):
         samples.append(str(d.scl.value))
-        await Timer(22000, unit="ns")
+        await tick_delay(22000, unit="ns")
     assert "".join(samples) == "0"+bits+"1"
 
 @cocotb.test(timeout_time=3, timeout_unit="ms")
 async def spi_external_controller(d):
     mosi, miso = "01101001", "11000101"
     await boot(d, image_spi, [Core(["target"], {"miso":miso}), Core([], {})], idle=13)
-    await Timer(8403, unit="ns")
+    await tick_delay(8403, unit="ns")
     d.peer_oe.value = 7
     seen = []
     for b in mosi:
         d.peer_out.value = int(b)<<2
-        await Timer(7003, unit="ns")
+        await tick_delay(7003, unit="ns")
         d.peer_out.value = int(b)<<2 | 2
-        await Timer(113, unit="ns")
+        await tick_delay(113, unit="ns")
         seen.append(str((int(d.bus.value)>>3)&1))
-        await Timer(6903, unit="ns")
+        await tick_delay(6903, unit="ns")
     d.peer_out.value = 0
-    await Timer(7100, unit="ns")
+    await tick_delay(7100, unit="ns")
     d.peer_out.value = 1
     await finish(d)
     assert "".join(seen)==miso
@@ -115,7 +123,7 @@ async def i2c_external_target(d):
     await FallingEdge(d.scl)
     d.peer_out.value=0
     d.peer_oe.value=1
-    await Timer(22003, unit="ns")
+    await tick_delay(22003, unit="ns")
     assert int(d.scl.value)==0 and int(d.oe.value)&1==0
     d.peer_oe.value=0
     seen=[]
@@ -173,20 +181,20 @@ async def external_wins_arbitration(d):
     for i,b in enumerate(wanted+"1"+data+"1"):
         low_sda=2 if b=="0" else 0
         d.peer_oe.value=1|low_sda
-        await Timer(22003,unit="ns")
+        await tick_delay(22003,unit="ns")
         d.peer_oe.value=low_sda
-        await Timer(5000,unit="ns")
+        await tick_delay(5000,unit="ns")
         assert int(d.scl.value)==1
         assert int(d.sda.value)==(0 if i in (8,17) else int(b))
         if i>0 and i not in (8,17):
             assert int(d.oe.value)&3==0, "loser drove after surrender"
-        await Timer(5000,unit="ns")
+        await tick_delay(5000,unit="ns")
     d.peer_oe.value=1
-    await Timer(2000,unit="ns")
+    await tick_delay(2000,unit="ns")
     d.peer_oe.value=3
-    await Timer(20000,unit="ns")
+    await tick_delay(20000,unit="ns")
     d.peer_oe.value=2
-    await Timer(10000,unit="ns")
+    await tick_delay(10000,unit="ns")
     d.peer_oe.value=0
     await finish(d)
     for core in range(3):
@@ -238,13 +246,13 @@ async def uart7e1_external_tx(d, fault):
             await FallingEdge(d.clk)
             observed.append((int(d.status.value)>>3)&7)
     monitor_task=cocotb.start_soon(monitor())
-    await Timer(8003, unit="ns")
+    await tick_delay(8003, unit="ns")
     bits="1010100"
     parity=(bits.count("1")%2)^(fault=="parity")
     d.peer_oe.value=1
     for b in "0"+bits+str(parity)+str(int(fault!="stop")):
         d.peer_out.value=int(b)
-        await Timer(22013,unit="ns")
+        await tick_delay(22013,unit="ns")
     d.peer_out.value=1
     await monitor_task
     assert (7 in observed)==(fault in ("parity","stop","omitted_cores"))
@@ -267,10 +275,13 @@ async def uart_standard_baud(d):
 @cocotb.test(timeout_time=2, timeout_unit="ms")
 @cocotb.parametrize(khz=[100,400])
 async def i2c_external_controller_rate(d,khz):
+    await drive_i2c_write(d, khz, 6505)
+
+async def drive_i2c_write(d, khz, start_ns):
     import image_i2c_ns
     cores=[Core(["target"],{"ack":"0","ack2":"0"})]+[Core([], {}) for _ in range(3)]
     await boot(d,image_i2c_ns,cores)
-    await Timer(6505,unit="ns")
+    await Timer(start_ns,unit="ns")
     low,high=(5500,4500) if khz==100 else (1500,1000)
     d.peer_out.value=0
     d.peer_oe.value=2
@@ -309,17 +320,24 @@ async def clockless_external_responder(d,command):
     received=[]
     for i,b in enumerate(command+reply):
         await RisingEdge(d.scl)  # REQ
-        await Timer(3107+(7-i)*830,unit="ns")  # independently varying service time
+        await tick_delay(3107+(7-i)*830,unit="ns")  # independently varying service time
         d.peer_oe.value=2 if i<4 else 6
         d.peer_out.value=0 if i<4 else int(b)<<2
-        await Timer(641,unit="ns")
+        await tick_delay(641,unit="ns")
         received.append(str((int(d.bus.value)>>2)&1))
         d.peer_out.value=2 if i<4 else 2|(int(b)<<2)
         await FallingEdge(d.scl)
-        await Timer(2497,unit="ns")
+        await tick_delay(2497,unit="ns")
         d.peer_out.value=0 if i<4 else int(b)<<2
     await finish(d)
     assert "".join(received)==command+reply
     for core in range(4):
         f=await fields(d,image_handshake,core)
         assert f["cmd"]==command and (not reply or f["answer"]==reply)
+
+# Cover all 11 clock slots of an FPGA tick at a fixed subcycle offset.
+if SCALE == 2 and os.environ.get("RELWIRE_PHASE_SWEEP") == "1":
+    @cocotb.test(timeout_time=2, timeout_unit="ms")
+    @cocotb.parametrize(slot=list(range(11)))
+    async def board_i2c_phase(d, slot):
+        await drive_i2c_write(d, 400, 6505 + 40 * slot)

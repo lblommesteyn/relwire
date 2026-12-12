@@ -13,3 +13,22 @@ from machine import Pin, I2C
 bus = I2C(0, scl=Pin(5), sda=Pin(4), freq=100_000)
 assert bus.writeto(0x53, bytes([0x5d])) == 1
 ```
+
+## Digital FPGA simulation
+
+A physical board is optional for the mapped functional tests. Use the environment in [REPRODUCE.md](../REPRODUCE.md) and the ECP5 cell library distributed with Yosys 0.33. Run from the source root.
+
+```sh
+verification/fpga/simulate.sh
+```
+
+The script synthesizes the actual board wrapper, reimports its ECP5 JSON, emits a Verilog netlist and runs the independent cocotb peers in Icarus. To reuse the precise synthesis input to nextpnr, pass the JSON produced by build.sh. To check 400 kHz START alignment, run the second command.
+
+```sh
+verification/fpga/simulate.sh build/fpga/relwire-ecp5.json
+RELWIRE_PHASE_SWEEP=1 COCOTB_TEST_FILTER=board_i2c_phase verification/fpga/simulate.sh build/fpga/relwire-ecp5.json
+```
+
+The DUT receives a 40 ns clock. The fixed-tick programs and their peers run at half the corresponding 50 MHz protocol rates. The physical-time I²C image uses 440 ns ticks and the UART 9,600-baud receiver uses 236 ticks per bit. The external peers for those cases keep their absolute rates. The phase sweep moves START by 40 ns per case, covering one full logical tick at a fixed subcycle phase. The 400 kHz input uses 1.5 µs low and 1.0 µs high. No analog edge or metastability model is applied.
+
+The simulator uses Yosys ECP5 LUT, carry, RAM, mux and register models, generic tri-state buffers, and a local functional model of the one unregistered unsigned MULT18X18D. The model rejects unsupported signed or cascaded input modes. The board wrapper's bidirectional pins connect to weak biases and independent external drivers. Output-release assertions also inspect the mapped enable net. The separate nextpnr static timing result covers routed delays. This simulation evaluates the synthesized logic before placement and routing.

@@ -21,7 +21,7 @@ The preserved physical archive is under ~/relwire-competition/evidence/signoff. 
 - One unbounded RTL safety invariant, eight local RTL transition properties and three detected RTL mutations.
 - New 22-word poll/reply image combines ownership transfer, bit-dependent branching, bidirectional data, shared CRC and passive observation. A second clockless request/acknowledge protocol passes both branches against an external responder. Frozen-language SPI and UART variants also run. The private-bit pulse-duration attempt is a recorded compile-time rejection.
 - Compiled PIO baseline and raw counts for nine PIO programs in the three protocol families. Added shared roles cost zero extra RelWire instruction words. PIO uses fewer bits for several endpoint programs. The mode-0 three-role comparison uses 320 PIO instruction bits versus 260 for RelWire, with host and data storage excluded.
-- ULX3S 85F bitstream built and routed. Post-route estimate 36.49 MHz against 25 MHz. Bitstream and full logs on the PC under ~/relwire-competition/evidence.
+- ULX3S 85F bitstream built and routed. The [25 MHz mapped simulation](verification/evidence/fpga-simulation.txt) passed 20/20 peer cases and 11/11 I²C START positions at 400 kHz. Post-route estimate 36.49 MHz against 25 MHz. Bitstream and full logs on the PC under ~/relwire-competition/evidence.
 
 ## Open issues and next work, ranked by impact
 

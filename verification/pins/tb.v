@@ -8,10 +8,18 @@ module tb;
   for (genvar i=0;i<4;i=i+1) begin
     assign (weak0, weak1) bus[i]=idle[i];
     assign bus[i]=peer_oe[i]?peer_out[i]:1'bz;
+`ifndef ECP5
     assign bus[i]=oe[i]?pad[i]:1'bz;
+`endif
   end
+`ifdef ECP5
+  relwire_fpga dut(.clk(clk), .reset_n(rst_n), .strobe(stb), .frame(frame),
+      .data(data), .status(status), .pins(bus));
+  assign oe = dut.enable;
+`else
   tt_um_relwire dut(.clk(clk),.rst_n(rst_n),.ena(1'b1),.ui_in(data),
     .uo_out(status),.uio_in({stb,frame,2'b00,bus}),.uio_out(pad),.uio_oe(oe));
+`endif
   wire scl=bus[0], sda=bus[1];
 `ifndef HARDENED
   integer trace_fd;
