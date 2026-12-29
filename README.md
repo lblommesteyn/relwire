@@ -310,9 +310,11 @@ Current result (CI on [tt-relwire](https://github.com/lblommesteyn/tt-relwire/ac
 * Timing certificates assume an ideal pin interface unless given `--io`
   (synchronizer, output delay, skew, jitter); they are not a guarantee for pad
   delay, pull-up rise time or metastability, none of which has been measured.
-* Nothing has run against a physical device. Independent UART, SPI, I2C, SWD and MDIO
-  peers pass in simulation on the RTL (`verification/pins`), and an FPGA image
-  is built and simulated, but no board has been connected.
+* There is no silicon, and no FPGA board has been connected. The RTL, running in a
+  simulator, has read and written the I2C hardware of an Arduino Uno over real
+  wires, far below real speed ([host/uno](host/uno/README.md)). Independent UART,
+  SPI, I2C, SWD and MDIO peers pass in simulation (`verification/pins`), and an
+  FPGA image is built and simulated.
 * The program memory, as flip-flops, dominates area and hold buffering.
 * One checksum per program, at most 16 bits: no CRC-32, and no USB data
   packet next to its token (two polynomials).

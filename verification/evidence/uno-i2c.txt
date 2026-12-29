@@ -1,0 +1,197 @@
+# host/uno/run.py on an Arduino Uno R3, December 29, 2026. RTL: hw/rpm_top.v, hw/rpm_core.v.
+
+
+######## --write 9A --reply C5
+wiring check passed
+
+== write 9A to 0x53  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾__________‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾‾__________|____‾
+           00-----00000-----0000000000-----------00000----------0000000000----------00000------00000-----00000-
+  | wire moved more than once in the column (try --columns 1893), - nobody drives
+  core 0 controller addr=10100110 ack=0 wdata=10011010 wack=0
+  core 1 sniffer    addr=10100110 ack=0 wdata=10011010 wack=0
+  core 2 sniffer    addr=10100110 ack=0 wdata=10011010 wack=0
+  core 3 sniffer    addr=10100110 ack=0 wdata=10011010 wack=0
+  Arduino Wire library: received 9A, 0 read request(s); SDA held low by the Uno for 190 ticks
+  PASS
+
+== read from 0x53, which holds C5  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾‾‾‾‾‾_______________‾‾‾‾‾_____‾‾‾‾‾‾‾‾‾‾‾_____‾
+           00-----00000-----0000000000-------------------------------------------------------------------00000-
+  - nobody drives
+  core 0 controller addr=10100111 ack=0 rdata=11000101
+  core 1 sniffer    addr=10100111 ack=0 rdata=11000101
+  core 2 sniffer    addr=10100111 ack=0 rdata=11000101
+  core 3 sniffer    addr=10100111 ack=0 rdata=11000101
+  Arduino Wire library: received nothing, 1 read request(s); SDA held low by the Uno for 485 ticks
+  PASS
+
+== write to 0x43, where nobody is  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾____________________‾‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾‾_____‾‾‾‾‾_____‾
+           00-----00000000000000000000-----------00000----------0000000000----------00000------00000-----00000-
+  - nobody drives
+  core 0 controller addr=10000110 ack=1 wack=1
+  core 1 sniffer    addr=10000110 ack=1 wack=1
+  core 2 sniffer    addr=10000110 ack=1 wack=1
+  core 3 sniffer    addr=10000110 ack=1 wack=1
+  Arduino Wire library: received nothing, 0 read request(s); SDA held low by the Uno for 0 ticks
+  PASS
+
+
+######## --write 00 --reply FF
+wiring check passed
+
+== write 00 to 0x53  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾__________|_____________________________________________|____‾
+           00-----00000-----0000000000-----------00000-----00000000000000000000000000000000000000000-----00000-
+  | wire moved more than once in the column (try --columns 1893), - nobody drives
+  core 0 controller addr=10100110 ack=0 wdata=00000000 wack=0
+  core 1 sniffer    addr=10100110 ack=0 wdata=00000000 wack=0
+  core 2 sniffer    addr=10100110 ack=0 wdata=00000000 wack=0
+  core 3 sniffer    addr=10100110 ack=0 wdata=00000000 wack=0
+  Arduino Wire library: received 00, 0 read request(s); SDA held low by the Uno for 190 ticks
+  PASS
+
+== read from 0x53, which holds FF  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾_____‾
+           00-----00000-----0000000000-------------------------------------------------------------------00000-
+  - nobody drives
+  core 0 controller addr=10100111 ack=0 rdata=11111111
+  core 1 sniffer    addr=10100111 ack=0 rdata=11111111
+  core 2 sniffer    addr=10100111 ack=0 rdata=11111111
+  core 3 sniffer    addr=10100111 ack=0 rdata=11111111
+  Arduino Wire library: received nothing, 1 read request(s); SDA held low by the Uno for 97 ticks
+  PASS
+
+== write to 0x43, where nobody is  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾____________________‾‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾_________________________________________‾‾‾‾‾_____‾
+           00-----00000000000000000000-----------00000-----00000000000000000000000000000000000000000-----00000-
+  - nobody drives
+  core 0 controller addr=10000110 ack=1 wack=1
+  core 1 sniffer    addr=10000110 ack=1 wack=1
+  core 2 sniffer    addr=10000110 ack=1 wack=1
+  core 3 sniffer    addr=10000110 ack=1 wack=1
+  Arduino Wire library: received nothing, 0 read request(s); SDA held low by the Uno for 0 ticks
+  PASS
+
+
+######## --write FF --reply 00
+wiring check passed
+
+== write FF to 0x53  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾_____|____‾
+           00-----00000-----0000000000-----------00000---------------------------------------------------00000-
+  | wire moved more than once in the column (try --columns 1893), - nobody drives
+  core 0 controller addr=10100110 ack=0 wdata=11111111 wack=0
+  core 1 sniffer    addr=10100110 ack=0 wdata=11111111 wack=0
+  core 2 sniffer    addr=10100110 ack=0 wdata=11111111 wack=0
+  core 3 sniffer    addr=10100110 ack=0 wdata=11111111 wack=0
+  Arduino Wire library: received FF, 0 read request(s); SDA held low by the Uno for 192 ticks
+  PASS
+
+== read from 0x53, which holds 00  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾______________________________________________‾‾‾‾‾_____‾
+           00-----00000-----0000000000-------------------------------------------------------------------00000-
+  - nobody drives
+  core 0 controller addr=10100111 ack=0 rdata=00000000
+  core 1 sniffer    addr=10100111 ack=0 rdata=00000000
+  core 2 sniffer    addr=10100111 ack=0 rdata=00000000
+  core 3 sniffer    addr=10100111 ack=0 rdata=00000000
+  Arduino Wire library: received nothing, 1 read request(s); SDA held low by the Uno for 873 ticks
+  PASS
+
+== write to 0x43, where nobody is  (1893 ticks in 7.9 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾____________________‾‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾_____‾
+           00-----00000000000000000000-----------00000---------------------------------------------------00000-
+  - nobody drives
+  core 0 controller addr=10000110 ack=1 wack=1
+  core 1 sniffer    addr=10000110 ack=1 wack=1
+  core 2 sniffer    addr=10000110 ack=1 wack=1
+  core 3 sniffer    addr=10000110 ack=1 wack=1
+  Arduino Wire library: received nothing, 0 read request(s); SDA held low by the Uno for 0 ticks
+  PASS
+
+
+######## --write 3C --reply 81
+wiring check passed
+
+== write 3C to 0x53  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾__________|_________‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾________________|____‾
+           00-----00000-----0000000000-----------00000-----0000000000--------------------00000000000-----00000-
+  | wire moved more than once in the column (try --columns 1893), - nobody drives
+  core 0 controller addr=10100110 ack=0 wdata=00111100 wack=0
+  core 1 sniffer    addr=10100110 ack=0 wdata=00111100 wack=0
+  core 2 sniffer    addr=10100110 ack=0 wdata=00111100 wack=0
+  core 3 sniffer    addr=10100110 ack=0 wdata=00111100 wack=0
+  Arduino Wire library: received 3C, 0 read request(s); SDA held low by the Uno for 190 ticks
+  PASS
+
+== read from 0x53, which holds 81  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾______________________________‾‾‾‾‾‾‾‾‾‾‾_____‾
+           00-----00000-----0000000000-------------------------------------------------------------------00000-
+  - nobody drives
+  core 0 controller addr=10100111 ack=0 rdata=10000001
+  core 1 sniffer    addr=10100111 ack=0 rdata=10000001
+  core 2 sniffer    addr=10100111 ack=0 rdata=10000001
+  core 3 sniffer    addr=10100111 ack=0 rdata=10000001
+  Arduino Wire library: received nothing, 1 read request(s); SDA held low by the Uno for 679 ticks
+  PASS
+
+== write to 0x43, where nobody is  (1893 ticks in 7.8 s)
+
+waveform, 19 tick(s) per column; under each wire, the core driving it
+  SCL      ‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾____‾‾___‾‾___‾‾___‾‾___‾‾___‾‾____‾____‾____‾____‾‾___‾‾___‾‾‾
+           --000--000--000--0000-0000-0000-0000-0000--000--000--000--000--000--0000-0000-0000-0000--000--000---
+  SDA      __‾‾‾‾‾____________________‾‾‾‾‾‾‾‾‾‾‾_____‾‾‾‾‾__________‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾___________‾‾‾‾‾_____‾
+           00-----00000000000000000000-----------00000-----0000000000--------------------00000000000-----00000-
+  - nobody drives
+  core 0 controller addr=10000110 ack=1 wack=1
+  core 1 sniffer    addr=10000110 ack=1 wack=1
+  core 2 sniffer    addr=10000110 ack=1 wack=1
+  core 3 sniffer    addr=10000110 ack=1 wack=1
+  Arduino Wire library: received nothing, 0 read request(s); SDA held low by the Uno for 0 ticks
+  PASS

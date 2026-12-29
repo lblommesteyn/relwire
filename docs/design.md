@@ -139,6 +139,7 @@ it or against something written independently.
 | Do all roles agree on what happened? | Random programs run as every role at once; every sampled bit must match. |
 | Does the RTL match the model? | Bus, events and data compared tick by tick on 23 protocol runs, regressions and random programs. |
 | Does the chip match real protocol rules? | 32 pin-level tests against UART, SPI, I2C, SWD and MDIO peers written in Python that share nothing with the compiler. |
+| Does it work with hardware we did not build? | The RTL, in a simulator that pauses each tick, writes to and reads from an Arduino Uno's I2C peripheral over real wires. This is logic only, not speed. [Try it](../host/uno/README.md) |
 | Is the timing met? | A certificate computes the worst case of every constraint on every path. It is itself tested against measured gaps from random programs. |
 | Does the netlist match the RTL? | Every output pin, every cycle, compared in CI on the hardened netlist. |
 | Does arbitration really pick one message? | Lean 4 proof, for messages of any length under stated assumptions. |
@@ -170,7 +171,8 @@ assumptions: [PROOFS.md](../verification/PROOFS.md).
 ## Limits
 
 * **Nothing has run on silicon or on a physical FPGA board.** An FPGA image is
-  built and simulated after routing.
+  built and simulated after routing. The closest we have is the Arduino test
+  above, which runs the logic slowly over real wires.
 * **It is not fast.** One instruction per 220 ns puts most programs in the tens to
   hundreds of kHz. USB signalling and 10 Mbit Ethernet are out of reach.
 * **It answers outside edges slowly**, about 450 to 700 ns after they arrive. As an
@@ -197,7 +199,7 @@ single-role programs. RelWire wins when you want more than one side.
 AI coding tools helped write and check this project. OpenAI Codex wrote and ran
 the December verification package and audit: the Lean proofs, independent pin
 tests, FPGA wrapper and fault injection. Anthropic's Claude added the SWD
-and MDIO programs and tests, `try.py`, and drafts of this page and the tutorial.
+and MDIO programs and tests, the Arduino test, `try.py`, and drafts of this page and the tutorial.
 
 Generated code was not trusted on its own. The checks above are the reason to
 believe it: independent peers, a separate model, proofs a machine checks, planted
