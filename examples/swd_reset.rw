@@ -1,0 +1,31 @@
+# SWD wake-up: line reset, the JTAG-to-SWD select sequence (0xE79E, LSB first),
+# line reset again, then idle clocks. A SWJ-DP listens to swd.rw after this;
+# the first packet must be a read of DPIDR (apndp 0, rnw 1, a 00, rpar 1).
+# At least 50 ones are a line reset; 56 are sent. Everything is the host's.
+
+const half = 2200ns
+
+wire SWCLK push_pull pull_down
+wire SWDIO push_pull pull_up
+
+field select[16] from host   # 0111100111100111
+lit   one  = 1 from host
+lit   zero = 0 from host
+time  rise, fall from host
+
+macro clock_bit(f, i) {
+  put    SWDIO f[i]
+  edge   SWCLK -> 1 @rise in [half, inf]
+  sample SWDIO f[i]
+  edge   SWCLK -> 0 @fall in [half, inf]
+}
+
+protocol {
+  repeat i 56 { use clock_bit(one, 0) }
+  repeat i 16 { use clock_bit(select, i) }
+  repeat i 56 { use clock_bit(one, 0) }
+  repeat i 8  { use clock_bit(zero, 0) }
+}
+
+constraint "tCKH": rise -> fall >= half
+constraint "tCKL": fall -> rise >= half

@@ -2,8 +2,9 @@
 
 This note states what a RelWire program means, what specialization does, what
 property the projections of one program are claimed to have when they run
-together, and why. It is a proof sketch, not a mechanized proof; the
-randomized checker (`test/fuzz.ml`) is the empirical side of the same claim.
+together, and why. It is a proof sketch. Parts of it are
+[proved in Lean](../verification/PROOFS.md); the randomized checker
+(`test/fuzz.ml`) is the empirical side of the same claim.
 
 ## 1. Programs
 
@@ -177,7 +178,8 @@ not usually go:
 
 ## 10. Limitations
 
-* The consistency claim is argued, not mechanized.
+* The consistency claim is mechanized only for the fragments in
+  [PROOFS.md](../verification/PROOFS.md).
 * Only one level of hardware loop; deeper repeats are unrolled.
 * CAN is modelled with hard synchronization on start of frame only, not
   in-frame resynchronization.

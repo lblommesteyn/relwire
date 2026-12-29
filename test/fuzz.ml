@@ -129,7 +129,9 @@ let run_case ?(gen = Gen.generate) st seed ~issue ~arbitrate =
 let () =
   let n = try int_of_string Sys.argv.(1) with _ -> 100 in  (* dune exec ./test/fuzz.exe 300 for the full run *)
   let losses = ref 0 and cases = ref 0 in
-  for seed = 1 to n do
+  (* a second argument starts at that seed, to split a run over processes *)
+  let first = try int_of_string Sys.argv.(2) with _ -> 1 in
+  for seed = first to n do
     List.iter
       (fun (issue, arbitrate) ->
         let st = Random.State.make [| seed |] in
@@ -146,6 +148,6 @@ let () =
   Printf.printf
     "projection fuzz: %d seeds x 2 program families x 4 configurations = %d runs, %d with a lost arbitration or collision
 "
-    n !cases !losses;
+    (max 0 (n - first + 1)) !cases !losses;
   if !failures > 0 then (Printf.printf "%d FAILED\n" !failures; exit 1)
   else print_endline "ALL PASS"

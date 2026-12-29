@@ -47,25 +47,26 @@ binary, checked against a reference model at RTL): I2C (write, read, and
 read-or-write chosen by the R/W bit; arbitration), SPI (full duplex), UART,
 Manchester, CAN (bit stuffing, arbitration, on-chip CRC-15), JTAG (IR and DR
 scans on all four wires), 1-Wire (reset, presence, write and read slots), PS/2
-in both directions (the clock changes owner mid-frame), Modbus RTU (CRC-16)
-and USB token fields (CRC-5). The last six were added as programs only, with
-no change to the hardware.
+in both directions (the clock changes owner mid-frame), Modbus RTU (CRC-16),
+USB token fields (CRC-5) and SWD (read and write from one binary). JTAG,
+1-Wire, PS/2 and SWD were added as programs only, with no change to the hardware.
 
 **How it is checked.** A reference model in OCaml defines the semantics. The
 RTL is compared with it tick for tick on the bus and bit for bit in data
-memory, over 17 protocol scenarios and randomly generated programs. Timing
+memory, over 21 protocol scenarios and randomly generated programs. Timing
 certificates prove, for each program, that every timing constraint holds on
 every path at the chip's real tick. The cocotb tests below run on the RTL and
 on the routed gate-level netlist, and the netlist is also compared with the
-RTL on every output pin on every cycle for thirteen programs. Six of the cocotb
+RTL on every output pin on every cycle for fifteen programs. Six of the cocotb
 tests are symmetry checks: renaming the cores, the wires or the role ids must
 rename the result and change nothing else (one swap and one 4-cycle, the
 generators of each group of permutations, tested on the I2C configuration).
 Another reloads the chip in the middle of a transaction and checks that no core
 keeps a role from the earlier load.
 
-Source, language reference, compiler and the full test suites:
-https://github.com/lblommesteyn/relwire
+The compiler, language reference, design write-up and full test suites are in
+the `relwire/` folder of this repository. To try a protocol without a board, see
+`relwire/docs/new-protocol.md`.
 
 ## How to test
 

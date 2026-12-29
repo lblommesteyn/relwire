@@ -1,0 +1,29 @@
+# A made-up two-wire protocol, for docs/new-protocol.md: a controller asks a
+# 4-bit question, a device answers with 4 bits, and the device's parity bit
+# covers all eight. Edit it, then run it on the chip's RTL with host/try.py.
+
+const half = 2us
+
+wire CLK  push_pull pull_down
+wire DATA push_pull pull_up
+
+field ask[4]    from controller
+field answer[4] from device
+crc   par[1] poly 1 from device     # x + 1: a running XOR
+time  rise, fall from controller
+
+macro cell(f, i) {
+  put    DATA f[i]                  # the bit's owner drives, everyone else lets go
+  edge   CLK -> 1 @rise in [half, inf]
+  sample DATA f[i] into par         # everyone reads the wire and updates the parity
+  edge   CLK -> 0 @fall in [half, inf]
+}
+
+protocol {
+  repeat i 4 { use cell(ask, i) }
+  repeat i 4 { use cell(answer, i) }
+  use cell(par, 0)
+}
+
+constraint "clock high": rise -> fall >= half
+constraint "clock low":  fall -> rise >= half

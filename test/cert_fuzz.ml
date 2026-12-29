@@ -200,7 +200,9 @@ let run_case ~family st seed ~issue =
 
 let () =
   let n = try int_of_string Sys.argv.(1) with _ -> 100 in
-  for seed = 1 to n do
+  (* a second argument starts at that seed, to split a run over processes *)
+  let first = try int_of_string Sys.argv.(2) with _ -> 1 in
+  for seed = first to n do
     List.iter
       (fun issue ->
         run_case ~family:`Bus (Random.State.make [| seed; 11 |]) seed ~issue;
@@ -209,6 +211,6 @@ let () =
   done;
   Printf.printf
     "certificate fuzz: %d seeds x 2 program families x 2 issue models x 3 roles: %d certificate lines, %d with measured pairs, %d pairs inside the guarantee, %d lines tight (measured minimum = certified lower bound)\n"
-    n !lines_checked !with_pairs !pairs_checked !tight;
+    (max 0 (n - first + 1)) !lines_checked !with_pairs !pairs_checked !tight;
   if !failures > 0 then (Printf.printf "%d FAILED\n" !failures; exit 1)
   else print_endline "ALL PASS"

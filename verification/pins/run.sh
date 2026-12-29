@@ -21,6 +21,7 @@ dune exec relwirec -- examples/i2c_ns.rw --tick-ns "$tick_ns" --emit-image "$out
 sed "s/const bit  = 100/const bit  = $uart_ticks/" examples/uart.rw > "$out/uart9600.rw"
 dune exec relwirec -- "$out/uart9600.rw" --emit-image "$out/image_uart9600.py"
 dune exec relwirec -- verification/programs/handshake.rw --emit-image "$out/image_handshake.py"
+dune exec relwirec -- examples/swd.rw --tick-ns "$tick_ns" --emit-image "$out/image_swd.py"
 if [[ "${RELWIRE_TESTS:-}" == challenge ]]; then
   for name in transient push; do dune exec relwirec -- "verification/audit/$name.rw" --emit-image "$out/image_$name.py"; done
 fi

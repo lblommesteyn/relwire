@@ -67,6 +67,7 @@ module tb_top;
   end
 
   reg [63:0] rb;
+  reg [NC-1:0] done;  // which cores had halted when the run ended (stop clears it)
   initial begin
     if (!$value$plusargs("dir=%s", dir)) dir = ".";
     if (!$value$plusargs("ticks=%d", ticks)) ticks = 1000;
@@ -108,6 +109,7 @@ module tb_top;
     #0.1;
     $fclose(ft);
     $fclose(fe);
+    for (c = 0; c < NC; c = c + 1) done[c] = dut.halted[c];
     send(8'h07);
     // read core 0's data memory back through the pins
     for (i = 0; i < 8; i = i + 1) begin
@@ -120,6 +122,7 @@ module tb_top;
     fd = $fopen({dir, "/dmem_hw.txt"}, "w");
     for (c = 0; c < NC; c = c + 1) $fwrite(fd, "%h %0d\n", dut.dmem[c], dut.halted[c]);
     $fwrite(fd, "readback %h\n", rb);
+    $fwrite(fd, "halted %b\n", done);
     $fclose(fd);
     $finish;
   end

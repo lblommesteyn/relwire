@@ -420,7 +420,7 @@ let () =
      && List.exists (fun e -> e.var = "crc15") (outcomes o6 Mismatch)
      && not (List.exists (fun e -> e.var = "stuff") (outcomes o6 Mismatch)));
 
-  print_endline "15c. protocols added as programs only: JTAG, 1-Wire, PS/2";
+  print_endline "15c. protocols added as programs only: JTAG, 1-Wire, PS/2, SWD";
   let ex220 f = Rw_parse.program_of_file ~tick_ns:220 ("../examples/" ^ f) in
   let jt = ex220 "jtag.rw" in
   let jp = make_agent ~name:"P" jt (Run_as [ "probe" ])
@@ -506,6 +506,53 @@ let () =
   ignore (simulate ~wires:pk.wires ~agents:[ lone_host ] ~ticks:48000 ());
   check "PS/2 host to device: with no device, the host reports the clock that never came"
     (List.exists (fun e -> e.var = "first") (outcomes lone_host Deadline_missed));
+
+  (* SWD: the data field has its own role, so one binary reads and writes;
+     the turnaround bit is owned by a role nobody plays. *)
+  let sw = ex220 "swd.rw" in
+  let word = "11101110001010000000010111010100" in   (* 0x2BA01477, LSB first *)
+  let sw_run ?(ack = "100") ?target ~rnw a rpar =
+    let hr, tr_ = if rnw then ([ "host" ], [ "target"; "source" ])
+      else ([ "host"; "source" ], [ "target" ]) in
+    let data side = if side then [ ("data", bits word) ] else [] in
+    let h = make_agent ~name:"H" sw (Run_as hr)
+        ~inputs:([ ("apndp", bits "0"); ("rnw", bits (if rnw then "1" else "0"));
+                   ("a", bits a); ("rpar", bits rpar) ] @ data (not rnw))
+    and t = make_agent ~name:"T" sw (Run_as tr_) ~inputs:(("ack", bits ack) :: data rnw)
+    and o = observer_of sw "O" in
+    let agents = if target = Some false then [ h; o ] else [ h; t; o ] in
+    let tr = simulate ~wires:sw.wires ~agents ~ticks:1600 () in
+    (h, t, o, tr)
+  in
+  let good x = clean x && outcomes x Mismatch = [] && outcomes x Arbitration_lost = [] && done_ x in
+  let h, t, o, rtr = sw_run ~rnw:true "00" "1" in
+  check "SWD read: the target supplies the word; host and observer read it, all finished"
+    (List.for_all (fun x -> field_value x "data" = word && field_value x "ack" = "100" && good x) [ h; t; o ]);
+  let h, t, o, _ = sw_run ~rnw:false "10" "1" in
+  check "SWD write: same binary, the host supplies the word; target and observer read it"
+    (List.for_all (fun x -> field_value x "data" = word && field_value x "a" = "10" && good x) [ h; t; o ]);
+  List.iter (fun (name, ack) ->
+      List.iter (fun rnw ->
+          let h, _, o, _ = sw_run ~ack ~rnw "00" (if rnw then "1" else "0") in
+          check (Printf.sprintf "SWD %s: %s skips the data phase" (if rnw then "read" else "write") name)
+            (field_value h "ack" = ack && good h && good o
+             && field_value o "data" = String.make 32 '?'))
+        [ true; false ])
+    [ ("WAIT", "010"); ("FAULT", "001") ];
+  let h, _, _, _ = sw_run ~target:false ~rnw:true "00" "1" in
+  check "SWD: with no target the pull-up reads ACK as 111 and the data phase is skipped"
+    (field_value h "ack" = "111" && done_ h && field_value h "data" = String.make 32 '?');
+  let _, owner, _, _ = sw_run ~rnw:true "00" "1" in
+  let at = (List.find (fun e -> e.var = "data" && e.bit = 9) (List.rev owner.events)).tick in
+  let flips =
+    List.map (fun (t, vs) ->
+        if t >= at - 3 && t <= at + 3 then
+          (t, List.map (fun (w, l) -> if w = "SWDIO" then (w, if l = L0 then L1 else L0) else (w, l)) vs)
+        else (t, vs)) rtr in
+  let so = observer_of sw "O" in
+  ignore (simulate ~wires:sw.wires ~agents:[ so ] ~raw:[ replay flips sw.wires ] ~ticks:1600 ());
+  check "SWD: one corrupted data bit is a parity error (Mismatch on par)"
+    (field_value so "data" <> word && List.exists (fun e -> e.var = "par") (outcomes so Mismatch));
 
   print_endline "15d. checksums that start at all ones or are sent complemented";
   (* The reference model against the published check values: the checksum of
@@ -648,7 +695,7 @@ let () =
       check (Printf.sprintf "%s: no reaction hazards in any role" file) (hz = []))
     [ ("jtag.rw", [ "probe" ]); ("onewire.rw", [ "master" ]); ("ps2.rw", [ "device" ]);
       ("ps2_host.rw", [ "host"; "device" ]); ("modbus.rw", [ "master" ]);
-      ("usb_token.rw", [ "host" ]) ];
+      ("usb_token.rw", [ "host" ]); ("swd.rw", [ "host" ]); ("swd_reset.rw", [ "host" ]) ];
 
   print_endline "16. branch lint and I2C read-or-write";
   let early =

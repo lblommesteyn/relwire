@@ -335,6 +335,99 @@ async def clockless_external_responder(d,command):
         f=await fields(d,image_handshake,core)
         assert f["cmd"]==command and (not reply or f["answer"]==reply)
 
+# SWD. SWCLK is pin 0, SWDIO pin 1. The peers are written from the ADIv5 packet
+# format, with the word LSB first; they share nothing with the RelWire program.
+WORD = 0x2BA01477
+WORD_BITS = [(WORD >> i) & 1 for i in range(32)]
+SWD_ACK = {"ok": [1,0,0], "wait": [0,1,0], "fault": [0,0,1]}
+
+@cocotb.test(timeout_time=2, timeout_unit="ms")
+@cocotb.parametrize(rnw=[0,1], ack=["ok","wait","fault"])
+async def swd_external_target(d, rnw, ack):
+    """A target that samples on the rising edge and moves SWDIO just after it."""
+    import image_swd
+    a, rpar = ("00", 1) if rnw else ("10", 1)
+    inputs = {"apndp":"0", "rnw":str(rnw), "a":a, "rpar":str(rpar)}
+    roles = ["host"]
+    if not rnw:
+        roles.append("source")
+        inputs["data"] = "".join(map(str, WORD_BITS))
+    await boot(d, image_swd, [Core(roles, inputs)] + [Core([], {}) for _ in range(3)], idle=14)
+    async def rise():
+        await RisingEdge(d.scl)
+        return int(d.sda.value)
+    async def drive(bit):
+        await Timer(11, unit="ns")
+        assert int(d.oe.value) & 2 == 0, "the chip still drives SWDIO"
+        d.peer_out.value = bit << 1
+        d.peer_oe.value = 2
+    async def release():
+        await Timer(11, unit="ns")
+        d.peer_oe.value = 0
+    request = [await rise() for _ in range(8)]
+    assert request == [1, 0, rnw, int(a[0]), int(a[1]), rpar, 0, 1]
+    assert (request[1] ^ request[2] ^ request[3] ^ request[4]) == request[5]
+    await rise()                         # turnaround
+    out = SWD_ACK[ack] + (WORD_BITS + [sum(WORD_BITS) & 1] if rnw and ack == "ok" else [])
+    for bit in out:
+        await drive(bit)
+        assert await rise() == bit
+    await release()
+    await rise()                         # turnaround back to the host
+    if not rnw and ack == "ok":
+        got = [await rise() for _ in range(33)]
+        assert got[:32] == WORD_BITS and got[32] == sum(WORD_BITS) & 1
+    assert [await rise() for _ in range(8)] == [0] * 8
+    await finish(d)
+    for core in range(4):
+        got = await fields(d, image_swd, core)
+        assert got["ack"] == "".join(map(str, SWD_ACK[ack]))
+        if ack == "ok":
+            assert got["data"] == "".join(map(str, WORD_BITS))
+
+@cocotb.test(timeout_time=2, timeout_unit="ms")
+@cocotb.parametrize(rnw=[0,1])
+async def swd_external_host(d, rnw):
+    """A debug probe at 200 kHz: changes SWDIO as it drops SWCLK, reads before it raises it."""
+    import image_swd
+    target = Core(["target","source"], {"ack":"100","data":"".join(map(str,WORD_BITS))}) if rnw \
+        else Core(["target"], {"ack":"100"})
+    await boot(d, image_swd, [target] + [Core([], {}) for _ in range(3)], idle=14)
+    d.peer_oe.value = 1
+    d.peer_out.value = 0
+    await tick_delay(5003, unit="ns")
+    async def cycle(bit=None):
+        """One clock from SWCLK low. bit None: let SWDIO go and read it."""
+        d.peer_oe.value = 1 if bit is None else 3
+        d.peer_out.value = 0 if bit is None else bit << 1
+        await tick_delay(2500, unit="ns")
+        if bit is not None:
+            assert int(d.oe.value) & 2 == 0, "the chip drives SWDIO against the host"
+        value = int(d.sda.value)
+        d.peer_out.value = 1 | (0 if bit is None else bit << 1)
+        await tick_delay(2500, unit="ns")
+        return value
+    a = [0, 0] if rnw else [1, 0]
+    for bit in [1, 0, rnw] + a + [rnw ^ a[0] ^ a[1], 0, 1]:
+        await cycle(bit)
+    await cycle()
+    assert [await cycle() for _ in range(3)] == [1, 0, 0]
+    parity = sum(WORD_BITS) & 1
+    if rnw:
+        assert [await cycle() for _ in range(33)] == WORD_BITS + [parity]
+        await cycle()
+    else:
+        await cycle()
+        for bit in WORD_BITS + [parity]:
+            await cycle(bit)
+    for _ in range(8):
+        await cycle(0)
+    d.peer_oe.value = 1
+    d.peer_out.value = 0
+    await finish(d)
+    for core in range(4):
+        assert (await fields(d, image_swd, core))["data"] == "".join(map(str, WORD_BITS))
+
 # Cover all 11 clock slots of an FPGA tick at a fixed subcycle offset.
 if SCALE == 2 and os.environ.get("RELWIRE_PHASE_SWEEP") == "1":
     @cocotb.test(timeout_time=2, timeout_unit="ms")

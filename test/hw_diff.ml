@@ -45,7 +45,20 @@ let report what = function
 
 (* [pull]: (wire index, tick) holds that wire low from that tick on, from
    outside the chip (an external device), in the model and on the pins *)
-let scenario ?pull name prog ~ticks (cores : (assignment * (string * string) list) list) =
+(* RELWIRE_SHARD=i/n runs every n-th scenario from the i-th (0-based), so n
+   processes, each with its own RELWIRE_HW_DIR, cover all of them. Unset: all. *)
+let shard, shards =
+  match Sys.getenv_opt "RELWIRE_SHARD" with
+  | Some s -> Scanf.sscanf s "%d/%d" (fun i n -> if i < 0 || i >= n then failwith "bad RELWIRE_SHARD"; (i, n))
+  | None -> (0, 1)
+let seen = ref 0 and ran = ref 0
+
+let rec scenario ?pull name prog ~ticks cores =
+  let mine = !seen mod shards = shard in
+  incr seen;
+  if mine then (incr ran; run_scenario ?pull name prog ~ticks cores)
+
+and run_scenario ?pull name prog ~ticks (cores : (assignment * (string * string) list) list) =
   let dir = Filename.concat root name in
   run (Printf.sprintf "mkdir -p %s" dir);
   let mk () =
@@ -195,6 +208,22 @@ let () =
     [ (Run_as [ "host" ], [ ("pid", "10000111"); ("addr", "1010100"); ("endp", "0111") ]);
       (Run_as [ "device" ], []);
       (Observe_all, []) ];
+  let swd = ex220 "swd.rw" and word = "11101110001010000000010111010100" in
+  let req rnw a rpar = [ ("apndp", "0"); ("rnw", rnw); ("a", a); ("rpar", rpar) ] in
+  scenario "swd_read" swd ~ticks:1600
+    [ (Run_as [ "host" ], req "1" "00" "1");
+      (Run_as [ "target"; "source" ], [ ("ack", "100"); ("data", word) ]);
+      (Observe_all, []) ];
+  scenario "swd_write" swd ~ticks:1600
+    [ (Run_as [ "host"; "source" ], ("data", word) :: req "0" "10" "1");
+      (Run_as [ "target" ], [ ("ack", "100") ]);
+      (Observe_all, []) ];
+  scenario "swd_wait" swd ~ticks:1600
+    [ (Run_as [ "host"; "source" ], ("data", word) :: req "0" "10" "1");
+      (Run_as [ "target" ], [ ("ack", "010") ]);
+      (Observe_all, []) ];
+  scenario "swd_reset" (ex220 "swd_reset.rw") ~ticks:3400
+    [ (Run_as [ "host" ], [ ("select", "0111100111100111") ]); (Observe_all, []) ];
   (* audit regressions: programs where the RTL and the model used to differ,
      or agreed on a wrong execution *)
   let ps = Rw_parse.program_of_string in

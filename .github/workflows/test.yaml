@@ -55,6 +55,11 @@ jobs:
           dune exec relwirec -- examples/i2c.rw --emit-image /tmp/i2c_ref_image.py
           python3 host/test_host.py /tmp/i2c_ref_image.py tt_vectors
 
+      - name: The commands docs/new-protocol.md gives
+        run: |
+          python3 host/try.py examples/tutorial.rw --core controller ask=1010 --core device answer=0110 --core none
+          python3 host/try.py examples/swd.rw --core host apndp=0 rnw=1 a=00 rpar=1 --core target,source ack=100 data=11101110001010000000010111010100 --core none
+
       - name: Upload test vectors
         uses: actions/upload-artifact@v7
         with:

@@ -1,0 +1,101 @@
+# SWD (ARM Serial Wire Debug): one packet, read or write, from one binary.
+#
+# Two wires. The host owns the clock; SWDIO changes hands inside the packet:
+#
+#   read:  request(8) | turnaround | ACK(3) data(32) parity | turnaround | idle(8)
+#   write: request(8) | turnaround | ACK(3) | turnaround | data(32) parity | idle(8)
+#
+# Two roles do the work that would otherwise be special cases:
+#   source  supplies the 32 data bits and their parity. For a write, give it to
+#           the host's core; for a read, to the target's core (or, with a real
+#           target on the wire, to no core).
+#   nobody  owns the turnaround bit. No core plays it, so every core lets go.
+#
+# The request bits are sampled after the rising edge, as a target does. From
+# the turnaround on, bits are sampled in the low phase, before the rising edge,
+# because a real target moves SWDIO right after that edge.
+#
+# WAIT and FAULT skip the data. With no target the pull-up reads ACK as 111,
+# which also skips it. Not covered: overrun-detect mode, which always has a
+# data phase. Send swd_reset.rw first to wake a real target.
+#
+# All fields are LSB first. Request parity is the XOR of the four bits before
+# it and is an input; data parity is the checksum register at degree 1.
+
+const quarter = 1100ns
+const half    = 2200ns     # SWCLK at most about 227 kHz
+
+wire SWCLK push_pull pull_down
+wire SWDIO push_pull pull_up
+
+field apndp[1] from host
+field rnw[1]   from host   # 1 = read
+field a[2]     from host   # register address bits A2, A3
+field rpar[1]  from host   # apndp ^ rnw ^ a[0] ^ a[1]
+field ack[3]   from target # OK = 100, WAIT = 010, FAULT = 001
+field data[32] from source
+crc   par[1] poly 1 from source   # x + 1: a running XOR
+lit   one  = 1 from host
+lit   zero = 0 from host
+lit   free = 1 from nobody
+time  rise, fall from host
+
+macro req(f, i) {
+  put    SWDIO f[i]
+  edge   SWCLK -> 1 @rise in [half, inf]
+  sample SWDIO f[i]
+  edge   SWCLK -> 0 @fall in [half, inf]
+}
+
+# nobody drives and nobody looks: the wire is changing hands
+macro turnaround() {
+  put    SWDIO free[0]
+  edge   SWCLK -> 1 @rise in [half, inf]
+  edge   SWCLK -> 0 @fall in [half, inf]
+}
+
+macro bit(f, i) {
+  put    SWDIO f[i]
+  after  mid quarter
+  sample SWDIO f[i]
+  edge   SWCLK -> 1 @rise in [quarter, inf]
+  edge   SWCLK -> 0 @fall in [half, inf]
+}
+
+macro data_phase() {
+  repeat i 32 {
+    put    SWDIO data[i]
+    after  mid quarter
+    sample SWDIO data[i] into par
+    edge   SWCLK -> 1 @rise in [quarter, inf]
+    edge   SWCLK -> 0 @fall in [half, inf]
+  }
+  use bit(par, 0)
+}
+
+protocol {
+  use req(one, 0)          # start
+  use req(apndp, 0)
+  use req(rnw, 0)
+  use req(a, 0)
+  use req(a, 1)
+  use req(rpar, 0)
+  use req(zero, 0)         # stop
+  use req(one, 0)          # park
+  use turnaround()
+  use bit(ack, 0)
+  use bit(ack, 1)
+  use bit(ack, 2)
+  if rnw[0] == 0 { use turnaround() }
+  if ack[0] == 1 { if ack[1] == 0 { use data_phase() } }
+  if rnw[0] == 1 { use turnaround() }
+  repeat i 8 {             # idle clocks: the target finishes the access
+    put    SWDIO zero[0]
+    edge   SWCLK -> 1 @rise in [half, inf]
+    sample SWDIO zero[0]
+    edge   SWCLK -> 0 @fall in [half, inf]
+  }
+}
+
+constraint "tCKH": rise -> fall >= half
+constraint "tCKL": fall -> rise >= half
