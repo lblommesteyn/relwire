@@ -40,6 +40,13 @@ Set PDK_ROOT to the directory containing ihp-sg13cmos5l. In a fresh tapeout chec
 
 To run all 20 new package-pin cases on the archived design, activate the same cocotb environment and set PDK_ROOT as above. Set RELWIRE_NETLIST to the absolute path of the extracted tt_um_relwire.v gate netlist. From the RelWire source root run `verification/pins/run.sh`. Unset RELWIRE_NETLIST for RTL tests, internal waveform capture and mutation testing. The gate harness excludes hierarchical RTL probes and uses only external I/O.
 
+## Splitting the slow suites
+
+Unset, these run everything, as CI does. To spread a run over processes, build the
+executables, then from `test/` run `RELWIRE_SHARD=i/n RELWIRE_HW_DIR=/some/dir_i ../_build/default/test/hw_diff.exe`
+for each i below n, with a separate directory each. `fuzz.exe LAST FIRST` and
+`cert_fuzz.exe LAST FIRST` run that range of seeds. The full range is 1 to 100.
+
 ## One-command regression
 
-Run `verification/check.sh` in the prepared environment to build the source, run the original Dune suite, compare conformance and model results against the committed records, check all nine Yosys properties, exercise the deliberate rejection, and run the 20 RTL cases plus the mutations. The tapeout, hardened-netlist, board and comparative PIO procedures above require their separate dependencies.
+Run `verification/check.sh` in the prepared environment to build the source, run the original Dune suite, compare conformance and model results against the committed records, check all nine Yosys properties, exercise the deliberate rejection, and run the 28 RTL cases plus the mutations. The tapeout, hardened-netlist, board and comparative PIO procedures above require their separate dependencies.
