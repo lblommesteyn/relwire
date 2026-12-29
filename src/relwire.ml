@@ -197,7 +197,10 @@ let validate prog =
   in
   let rec st = function
     | Edge { time; min_after; max_after; _ } -> window ("edge @" ^ time) min_after max_after
-    | Toggle { time; nominal; min_after; max_after; _ } ->
+    | Toggle { field; time; nominal; min_after; max_after; _ } ->
+        (* the chip toggles to a stored bit; a checksum's bit is in its register *)
+        if List.exists (function Crc { name; _ } -> name = field | _ -> false) prog.decls then
+          failwith (Printf.sprintf "toggle cannot send %s: it is a crc, so use put, and sample to check it" field);
         window ("toggle @" ^ time) min_after max_after;
         if nominal < 0 || nominal >= max_finite then failwith ("toggle @" ^ time ^ ": nominal time out of range")
     | After { time; ticks } ->

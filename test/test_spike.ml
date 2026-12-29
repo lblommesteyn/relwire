@@ -907,6 +907,8 @@ let () =
     (rejects (fun () -> Hw.compile (ps "wire W push_pull pull_down field x[1] from tx field y[1] from tx protocol { put W x[1] }")));
   check "a loop index past the field's width is refused"
     (rejects (fun () -> Hw.compile (ps "wire W push_pull pull_down field x[2] from tx protocol { repeat i 3 { put W x[i] } }")));
+  check "a toggle of a checksum bit is refused"
+    (rejects (fun () -> Hw.compile (ps "wire W push_pull pull_up field x[1] from tx crc c[4] poly 3 from tx protocol { put W x[0] after a 3 sample W x[0] into c toggle W c[0] @m at 5 in [2, 9] }")));
   check "a name declared twice is refused"
     (rejects (fun () -> Hw.compile (ps "wire W push_pull pull_down field x[2] from tx field x[1] from tx protocol { put W x[0] }")));
   check "an empty window [5, 2] is refused"
