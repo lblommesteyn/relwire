@@ -3,7 +3,7 @@
 ## Update, December 29, 2026
 
 * The RTL is unchanged from the frozen baseline below. The layout was rebuilt on the shuttle's current toolchain (LibreLane 3.1.0).
-* Clock clusters are now capped at 8 flops within 50 um. The 308 clock leaf pins over the fanout limit are gone, in every corner. Worst setup slack is +9.660 ns and worst hold slack +0.038 ns, with no DRC, LVS, antenna, slew or capacitance violations ([build](https://github.com/lblommesteyn/tt-relwire/actions/runs/52440547295)).
+* The 308 clock leaf pins over the fanout limit are gone, in every corner: the new toolchain groups at most 8 flops per clock buffer. Worst setup slack is +9.714 ns and worst hold slack +0.096 ns, with no DRC, LVS, antenna, slew or capacitance violations ([build](https://github.com/lblommesteyn/tt-relwire/actions/runs/52440547580)).
 * SWD was added as a program only. It passes against independent Python peers on the RTL.
 * `tt-relwire` now carries the compiler, examples, tests and write-up in `relwire/`, so the submission stands alone.
 * Start with the [write-up](docs/design.md) and the [guide to trying a new protocol](docs/new-protocol.md).
@@ -51,7 +51,7 @@ Experimental branch competition/adversarial-audit. The source and companion RTL 
 
 ## Remaining work ranked by competition impact
 
-1. Review the skipped enclosure rules and the annotation filter with the physical-design owner. (The 308 over-limit clock leaf buffers were fixed in the December 29 layout.)
+1. Review the skipped enclosure rules and the annotation filter with the physical-design owner. (The 308 over-limit clock leaf buffers are gone in the December 29 layout.)
 2. Validate SPI isolation and transient capture on hardware before sharing a bus. Both experimental circuits are outside the bitstream. For external I²C use the [board procedure](verification/fpga/HARDWARE.md), ULX3S 85F, two Picos, pull-ups and an analyzer. The CSV decoder has synthetic tests only.
 3. Extend refinement across branch schedules, loops, faults, checked fields, CRC and asynchronous sampling. Require explicit peer progress and timing assumptions. Expand the first-edge warning beyond direct initial statements.
 4. Audit the SDK pull interface on a physical board and review the raw-mode compatibility change. Decide whether a future revision needs a persistent hardware event interface.
