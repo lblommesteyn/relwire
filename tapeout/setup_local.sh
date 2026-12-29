@@ -6,7 +6,7 @@
 # into $PDK_ROOT, exactly as in CI.
 set -euo pipefail
 TT_HOME=${TT_HOME:-$HOME/tt}
-LIBRELANE_VERSION="3.1.0.dev4"   # the action's default for ihp-sg13cmos5l
+LIBRELANE_VERSION="3.1.0"   # the action's default for ihp-sg13cmos5l
 TOOLS_REF=${TOOLS_REF:-main}      # the action's default tools-ref
 mkdir -p "$TT_HOME/pdk"
 [ -d "$TT_HOME/tools" ] || git clone -q --depth 1 -b "$TOOLS_REF" https://github.com/TinyTapeout/tt-support-tools.git "$TT_HOME/tools"

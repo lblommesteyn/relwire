@@ -216,7 +216,7 @@ board: there is no silicon yet.
 
 `tapeout/` holds the Tiny Tapeout project; `export_tt_repo.sh` generates the
 submission repository. CI builds with the March 2027 shuttle's action tag,
-`ttihp27a` (LibreLane 3.1.0.dev4). `setup_local.sh`/`harden.sh` mirror the
+`ttihp27a` (LibreLane 3.1.0). `setup_local.sh`/`harden.sh` mirror the
 earlier `ihp-cmos5l` action and have not been moved to the new pins.
 
 What the physical flow taught the architecture:
@@ -257,19 +257,24 @@ What the physical flow taught the architecture:
   stays synchronous. Only the program memory and the constant table, which the
   loader writes, are not reset.
 
-Current result, with the audit fixes (CI on [tt-relwire](https://github.com/lblommesteyn/tt-relwire/actions)):
+* An earlier layout passed every check but drove 308 clock leaf pins past the
+  cell library's fanout limit of 8. Capping each clock cluster at 8 flops
+  within 50 um removed all of them. Setup slack went from 8.18 to 9.66 ns and
+  hold slack from 0.11 to 0.04 ns.
+
+Current result (CI on [tt-relwire](https://github.com/lblommesteyn/tt-relwire/actions)):
 
 | | |
 |---|---|
 | Tiny Tapeout precheck | passed |
 | gate-level cocotb tests (9: I2C, six symmetry, the CRC-5 token, reload) | passed |
-| netlist vs RTL, every pin every cycle (`gl_pins`, 13 programs) | identical |
+| netlist vs RTL, every pin every cycle (`gl_pins`, 15 programs) | identical |
 | DRC (router, Magic) / LVS | 0 / 0 |
-| setup, slow corner 1.08 V / 125 C, 50 MHz | met, +8.18 ns |
-| setup, typical corner | met, +10.97 ns |
-| hold, fast corner | met, +0.11 ns |
-| utilization | 53% of 1724 x 711 um, 103,353 instances |
-| max-slew / max-cap violations | 0 / 0 in every corner |
+| setup, slow corner 1.08 V / 125 C, 50 MHz | met, +9.66 ns |
+| setup, typical corner | met, +11.88 ns |
+| hold, fast corner | met, +0.04 ns, after 0.25 ns of clock uncertainty and a 5% derate |
+| utilization | 58% of 1724 x 711 um, 107,217 instances |
+| max-slew / max-cap / max-fanout violations | 0 / 0 / 0 in every corner |
 | antenna | 0 nets |
 
 ## Open questions
