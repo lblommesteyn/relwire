@@ -60,13 +60,15 @@ no RTL change.
 | Manchester | data edges, collision detection | 8 |
 | JTAG | IR scan then DR scan on four wires | 79 |
 | SWD | read, write, WAIT, FAULT, no target; wake-up sequence | 77, 21 |
+| MDIO | Clause 22 read and write | 63 |
 | 1-Wire | reset, presence, write and read slots | 21 |
 | PS/2 | device to host, host to device | 19, 27 |
 | Modbus RTU | a request with CRC-16 | 77 |
 | USB token fields | PID, address, endpoint, CRC-5; not the USB line code | 22 |
 
-JTAG, 1-Wire, PS/2 and SWD were written as programs only, with no change to the
-chip. Modbus and USB came with one hardware addition, a checksum start value and
+JTAG, 1-Wire, PS/2, SWD and MDIO were written as programs only, with no change to
+the chip. MDIO was a test of that claim: an AI agent that had only this
+repository wrote it, and it worked on the first run. Modbus and USB came with one hardware addition, a checksum start value and
 inverted send.
 
 **On the chip:** all wire timing, sampling, arbitration, branching, bit stuffing
@@ -135,8 +137,8 @@ it or against something written independently.
 | question | how it is checked |
 |---|---|
 | Do all roles agree on what happened? | Random programs run as every role at once; every sampled bit must match. |
-| Does the RTL match the model? | Bus, events and data compared tick by tick on 21 protocol runs, regressions and random programs. |
-| Does the chip match real protocol rules? | 28 pin-level tests against UART, SPI, I2C and SWD peers written in Python that share nothing with the compiler. |
+| Does the RTL match the model? | Bus, events and data compared tick by tick on 23 protocol runs, regressions and random programs. |
+| Does the chip match real protocol rules? | 32 pin-level tests against UART, SPI, I2C, SWD and MDIO peers written in Python that share nothing with the compiler. |
 | Is the timing met? | A certificate computes the worst case of every constraint on every path. It is itself tested against measured gaps from random programs. |
 | Does the netlist match the RTL? | Every output pin, every cycle, compared in CI on the hardened netlist. |
 | Does arbitration really pick one message? | Lean 4 proof, for messages of any length under stated assumptions. |
@@ -171,6 +173,8 @@ assumptions: [PROOFS.md](../verification/PROOFS.md).
   built and simulated after routing.
 * **It is not fast.** One instruction per 220 ns puts most programs in the tens to
   hundreds of kHz. USB signalling and 10 Mbit Ethernet are out of reach.
+* **It answers outside edges slowly**, about 450 to 700 ns after they arrive. As an
+  MDIO PHY that misses the standard's 300 ns limit.
 * **One message per run.** There is no FIFO.
 * **Watchers can wait forever** if an expected edge never comes and the program
   gives no deadline.
@@ -193,7 +197,7 @@ single-role programs. RelWire wins when you want more than one side.
 AI coding tools helped write and check this project. OpenAI Codex wrote and ran
 the December verification package and audit: the Lean proofs, independent pin
 tests, FPGA wrapper and fault injection. Anthropic's Claude added the SWD
-programs and tests, `try.py`, and drafts of this page and the tutorial.
+and MDIO programs and tests, `try.py`, and drafts of this page and the tutorial.
 
 Generated code was not trusted on its own. The checks above are the reason to
 believe it: independent peers, a separate model, proofs a machine checks, planted

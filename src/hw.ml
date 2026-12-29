@@ -212,7 +212,10 @@ let compile prog =
    | (f, b) :: _ ->
        let width = match List.find_opt (function Field { name; _ } | Crc { name; _ } -> name = f | _ -> false) prog.decls with
          | Some (Field { width; _ }) | Some (Crc { width; _ }) -> width | _ -> 1 in
-       if b + width > dw then failwith "data memory overflow"
+       if b + width > dw then
+         failwith (Printf.sprintf
+           "this program needs %d data bits and a core has %d (fields, checksums and literals all count)"
+           (b + width) dw)
    | [] -> ());
   let seed =
     match crc with
@@ -220,7 +223,8 @@ let compile prog =
     | _ -> []
   in
   let words = Array.of_list (seed @ go [] None prog.body @ [ 0 ]) in
-  if Array.length words > 128 then failwith "program larger than 128 instructions";
+  if Array.length words > 128 then
+    failwith (Printf.sprintf "this program needs %d instructions and the chip has 128" (Array.length words));
   let c = Array.make 8 0 in
   List.iteri (fun i v -> c.(i) <- v) !consts;
   (match crc with
@@ -358,6 +362,13 @@ let image_py ?(source = "") prog =
     (String.concat ", "
        (List.filter_map
           (function Lit { name; value; _ } -> Some (Printf.sprintf "\"%s\": %d" name (if value = L1 then 1 else 0))
+                  | _ -> None)
+          prog.decls));
+  pr "OWNERS = {%s}  # who supplies each input field
+"
+    (String.concat ", "
+       (List.filter_map
+          (function Field { name; owner; _ } -> Some (Printf.sprintf "\"%s\": \"%s\"" name owner)
                   | _ -> None)
           prog.decls));
   pr "ROLES = {%s}

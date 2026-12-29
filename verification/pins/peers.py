@@ -428,6 +428,68 @@ async def swd_external_host(d, rnw):
     for core in range(4):
         assert (await fields(d, image_swd, core))["data"] == "".join(map(str, WORD_BITS))
 
+# MDIO, IEEE 802.3 Clause 22. MDC is pin 0, MDIO pin 1. The frame is written out
+# from the standard, most significant bit first.
+def mdio_frame(read, phy, reg, data):
+    text = "1" * 32 + "01" + ("10" if read else "01") + format(phy, "05b") + format(reg, "05b")
+    return [int(c) for c in text + "10" + format(data, "016b")]
+
+@cocotb.test(timeout_time=2, timeout_unit="ms")
+@cocotb.parametrize(read=[0,1])
+async def mdio_external_phy(d, read):
+    """A PHY that samples at MDC rising and moves MDIO 300 ns after it."""
+    import image_mdio
+    reg, data = (0x01, 0xA5C3) if read else (0x12, 0x3C9A)
+    inputs = {"op":"10" if read else "01", "phyad":format(0x15,"05b"), "regad":format(reg,"05b")}
+    if not read:
+        inputs["wdata"] = format(data, "016b")
+    await boot(d, image_mdio, [Core(["sta"], inputs)] + [Core([], {}) for _ in range(3)], idle=14)
+    want = mdio_frame(read, 0x15, reg, data)
+    for n in range(64):
+        await RisingEdge(d.scl)
+        assert int(d.sda.value) == want[n], "bit %d" % n
+        host_drives = int(d.oe.value) & 2 != 0
+        assert host_drives == (not read or n < 46), "bit %d: wrong side drives MDIO" % n
+        if read and n >= 46:
+            await tick_delay(300, unit="ns")
+            d.peer_oe.value = 2 if n < 63 else 0
+            d.peer_out.value = want[n + 1] << 1 if n < 63 else 0
+    await finish(d)
+    for core in range(4):
+        got = await fields(d, image_mdio, core)
+        assert got["rdata" if read else "wdata"] == format(data, "016b")
+        assert got["regad"] == format(reg, "05b")
+
+@cocotb.test(timeout_time=2, timeout_unit="ms")
+@cocotb.parametrize(read=[0,1])
+async def mdio_external_sta(d, read):
+    """A master at 333 kHz: moves MDIO while MDC is low, reads just before it raises MDC."""
+    import image_mdio
+    reg, data = (0x01, 0xA5C3) if read else (0x12, 0x3C9A)
+    phy = Core(["phy"], {"rdata":format(data, "016b")} if read else {})
+    await boot(d, image_mdio, [phy] + [Core([], {}) for _ in range(3)], idle=14)
+    d.peer_oe.value = 1
+    d.peer_out.value = 0
+    await tick_delay(5003, unit="ns")
+    want = mdio_frame(read, 0x15, reg, data)
+    for n in range(64):
+        ours = not read or n < 46
+        d.peer_oe.value = 3 if ours else 1
+        d.peer_out.value = want[n] << 1 if ours else 0
+        await tick_delay(1500, unit="ns")
+        assert int(d.sda.value) == want[n], "bit %d" % n
+        assert (int(d.oe.value) & 2 != 0) == (read and n >= 47), "bit %d: wrong side drives MDIO" % n
+        d.peer_out.value = 1 | (want[n] << 1 if ours else 0)
+        await tick_delay(1500, unit="ns")
+        d.peer_out.value = want[n] << 1 if ours else 0
+    await tick_delay(200, unit="ns")
+    d.peer_oe.value = 1
+    d.peer_out.value = 0
+    await finish(d)
+    for core in range(4):
+        got = await fields(d, image_mdio, core)
+        assert got["rdata" if read else "wdata"] == format(data, "016b")
+
 # Cover all 11 clock slots of an FPGA tick at a fixed subcycle offset.
 if SCALE == 2 and os.environ.get("RELWIRE_PHASE_SWEEP") == "1":
     @cocotb.test(timeout_time=2, timeout_unit="ms")

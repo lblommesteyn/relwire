@@ -929,7 +929,15 @@ let print_certificate ?(tick_ns = 20) title lines =
       Printf.printf "  %-9s %8.0fns %14.0fns%-8s %+8.0fns  %s%s (%d)\n" l.constr.cname
         spec (ns l.guaranteed.lo) hi
         (ns l.guaranteed.lo -. spec)
-        (if l.pass then "PASS" else "FAIL")
+        (if l.pass then "PASS" else if l.instances = 0 then "NOT CHECKED" else "FAIL")
         (if l.assumes_peer then " assumes peer" else "") l.instances)
     lines;
-  Printf.printf "  %s\n" (if List.for_all (fun l -> l.pass) lines then "PASS" else "FAIL")
+  let unchecked = List.exists (fun l -> l.instances = 0) lines in
+  Printf.printf "  %s\n"
+    (if List.for_all (fun l -> l.pass) lines then "PASS"
+     else if List.exists (fun l -> not l.pass && l.instances > 0) lines then "FAIL"
+     else "NOT CHECKED");
+  if unchecked then
+    print_endline
+      "  (this role drives neither end of those, so its peer sets the timing: certify the role that drives them)"
+

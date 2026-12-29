@@ -695,7 +695,8 @@ let () =
       check (Printf.sprintf "%s: no reaction hazards in any role" file) (hz = []))
     [ ("jtag.rw", [ "probe" ]); ("onewire.rw", [ "master" ]); ("ps2.rw", [ "device" ]);
       ("ps2_host.rw", [ "host"; "device" ]); ("modbus.rw", [ "master" ]);
-      ("usb_token.rw", [ "host" ]); ("swd.rw", [ "host" ]); ("swd_reset.rw", [ "host" ]) ];
+      ("usb_token.rw", [ "host" ]); ("swd.rw", [ "host" ]); ("swd_reset.rw", [ "host" ]);
+      ("mdio.rw", [ "sta" ]) ];
 
   print_endline "16. branch lint and I2C read-or-write";
   let early =

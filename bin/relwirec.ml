@@ -12,7 +12,8 @@ open Relwire
 let usage () =
   prerr_endline
     "usage: relwirec FILE.rw [--role R]... [--observe] [--certify R] \
-     [--io SYNC,OUT,SKEW,JITTER] [--tick-ns N] [--issue N]";
+     [--io SYNC,OUT,SKEW,JITTER] [--tick-ns N] [--issue N] \
+     [--emit-image OUT.py]";
   exit 2
 
 let lvl = function L0 -> "0" | L1 -> "1"
@@ -72,6 +73,7 @@ let () =
   in
   go args;
   let path = match !file with Some f -> f | None -> usage () in
+  let fits f = try f () with Failure msg -> Printf.eprintf "%s: %s\n" path msg; exit 1 in
   let prog =
     try Rw_parse.program_of_file ~tick_ns:!tick_ns path with
     | Rw_parse.Parse_error (line, msg) ->
@@ -98,7 +100,7 @@ let () =
   (match !image with
    | None -> ()
    | Some f ->
-       let image = Hw.image_py ~source:(Filename.basename path) prog in
+       let image = fits (fun () -> Hw.image_py ~source:(Filename.basename path) prog) in
        let oc = open_out_bin f in
        output_string oc image;
        close_out oc;
@@ -137,13 +139,16 @@ let () =
        if hz <> [] || not (List.for_all (fun l -> l.pass) lines) then exit 1;
        did := true);
   if not !did then begin
+    let words = try Some (Array.length (Hw.compile prog).Hw.words) with Failure msg ->
+      Printf.eprintf "%s: does not fit the chip: %s\n" path msg; None in
     Printf.printf "%s: %d wires, roles: %s, %d constraints\n" (Filename.basename path)
       (List.length prog.wires) (String.concat ", " declared) (List.length prog.constraints);
     List.iter
       (fun r ->
-        Printf.printf "  --role %-10s %d instructions\n" r
+        Printf.printf "  --role %-10s %d steps\n" r
           (Array.length (specialize prog (Run_as [ r ]))))
       declared;
-    Printf.printf "  --observe          %d instructions\n"
-      (Array.length (specialize prog Observe_all))
+    Printf.printf "  --observe          %d steps\n"
+      (Array.length (specialize prog Observe_all));
+    Option.iter (Printf.printf "  on the chip        %d of 128 instructions, shared by every role (steps count loops unrolled)\n") words
   end

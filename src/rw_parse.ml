@@ -57,6 +57,8 @@ let lex src =
       i := !i + 2
     end
     else if String.contains "[](){},@=+-*/:" c then (push (Sym (String.make 1 c)); incr i)
+    else if c = '<' then
+      raise (Parse_error (!line, "unexpected '<': a constraint is a minimum (>=); --certify prints the guaranteed range"))
     else raise (Parse_error (!line, Printf.sprintf "unexpected character %C" c))
   done;
   push Eof;
@@ -285,6 +287,10 @@ and stmt st scope =
   | Id "after" ->
       ignore (next st);
       let time = ident st in
+      (match peek st with
+       | Id x when x <> "inf" && not (Hashtbl.mem st.consts x) ->
+           err st (Printf.sprintf "expected a time, found '%s' (write: after LABEL TIME)" x)
+       | _ -> ());
       [ After { time; ticks = expr st } ]
   | Id "toggle" ->
       ignore (next st);

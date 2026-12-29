@@ -46,10 +46,17 @@ def parse_core(words):
     return Core(roles, inputs)
 
 
-def waveform(names, trace, columns):
-    """One character per group of ticks; '|' where the wire moved more than once."""
+# drive_hw.txt: a hex mask of the cores driving a wire
+DRIVER = {"0": "-", "1": "0", "2": "1", "4": "2", "8": "3"}
+
+
+def waveform(names, trace, drive, columns):
+    """One character per group of ticks, with the core driving each wire below it."""
     step = max(1, -(-len(trace) // columns))
-    print("\nwaveform, %d tick(s) per column" % step)
+    print("\nwaveform, %d tick(s) per column; under each wire, the core driving it" % step)
+    legend = {"|": "| wire moved more than once in the column (try --columns %d)" % len(trace),
+              "x": "x undriven or conflicting", "-": "- nobody drives", "*": "* several cores drive"}
+    used = set()
     for i, name in enumerate(names):
         row, last = "", None
         for k in range(0, len(trace), step):
@@ -58,20 +65,29 @@ def waveform(names, trace, columns):
             moves = sum(a != b for a, b in zip(seen, seen[1:]))
             row += "|" if moves > 1 else {"0": "_", "1": "\u203e"}.get(part[-1], "x")
             last = part[-1]
-        print("  %-8s %s" % (name, row))
+        who = "".join(DRIVER.get(drive[min(k + step, len(drive)) - 1][i], "*")
+                      for k in range(0, len(drive), step))
+        print("  %-8s %s\n  %-8s %s" % (name, row, "", who))
+        used |= set(row + who)
+    print("  " + ", ".join(text for mark, text in legend.items() if mark in used))
 
 
-def write_vcd(path, names, trace, tick_ns):
+def write_vcd(path, names, trace, drive, tick_ns):
     with open(path, "w") as f:
         f.write("$timescale 1ns $end\n$scope module bus $end\n")
         for i, n in enumerate(names):
             f.write("$var wire 1 %s %s $end\n" % (chr(33 + i), n))
+            f.write("$var wire 4 %s %s_driving_cores $end\n" % (chr(43 + i), n))
         f.write("$upscope $end\n$enddefinitions $end\n")
-        last = [None] * len(names)
+        last, held = [None] * len(names), [None] * len(names)
         for t, levels in enumerate(trace):
+            moved = [i for i in range(len(names)) if drive[t][i] != held[i]]
             changed = [i for i in range(len(names)) if levels[i] != last[i]]
-            if changed:
+            if changed or moved:
                 f.write("#%d\n" % (t * tick_ns))
+                for i in moved:
+                    held[i] = drive[t][i]
+                    f.write("b%s %s\n" % (format(int(held[i], 16), "04b"), chr(43 + i)))
                 for i in changed:
                     f.write("%s%s\n" % (levels[i], chr(33 + i)))
                     last[i] = levels[i]
@@ -85,7 +101,7 @@ def main():
     ap.add_argument("--tick-ns", type=int, default=220, help="220 is the chip at 50 MHz (default)")
     ap.add_argument("--ticks", type=int, default=4000, help="how long to run (default 4000)")
     ap.add_argument("--vcd", help="also write the bus as a VCD file")
-    ap.add_argument("--columns", type=int, default=100)
+    ap.add_argument("--columns", type=int, default=100, help="waveform width in characters (default 100)")
     a = ap.parse_args()
     program = os.path.abspath(a.program)
     vcd = os.path.abspath(a.vcd) if a.vcd else None
@@ -104,6 +120,12 @@ def main():
                 if k not in img.LAYOUT or k in img.LITS:
                     sys.exit("no field %s (fields: %s)" % (
                         k, ", ".join(n for n in img.LAYOUT if n not in img.LITS)))
+        for i, c in enumerate(cores):
+            for k, owner in img.OWNERS.items():
+                if owner in c.roles and k not in c.inputs:
+                    print("note: core %d supplies %s but no value was given; using zeros" % (i, k))
+                elif owner not in c.roles and k in c.inputs:
+                    print("note: core %d does not play %s, so it never sends the %s it was given" % (i, owner, k))
         try:
             stream = load_stream(img, cores)
         except ValueError as e:
@@ -121,6 +143,7 @@ def main():
             "+wires=%d" % len(img.WIRES), "+bytes=%d" % len(stream)])
         rows = lambda name: [l.split() for l in open(os.path.join(tmp, name)) if l.strip()]
         trace = [r[1] for r in rows("trace_hw.txt")]
+        drive = [r[0] for r in rows("drive_hw.txt")]
         events = [tuple(map(int, r)) for r in rows("events_hw.txt")]
         memory = rows("dmem_hw.txt")
         halted = next(r[1] for r in memory if r[0] == "halted")[::-1]
@@ -129,9 +152,10 @@ def main():
     print("%s: %d instructions, %d bytes loaded, %d ns per tick" % (
         os.path.basename(program), len(img.WORDS), len(stream), a.tick_ns))
     if vcd:
-        write_vcd(vcd, names, trace, a.tick_ns)
+        write_vcd(vcd, names, trace, drive, a.tick_ns)
     end = max((e[1] for e in events), default=len(trace) - 1)
-    waveform(names, trace[:min(len(trace), end + 20)], a.columns)
+    shown = min(len(trace), end + 20)
+    waveform(names, trace[:shown], drive[:shown], a.columns)
     ok = True
     for i, c in enumerate(cores):
         got = decode(img, int(memory[i][0], 16))

@@ -5,5 +5,6 @@ WIRES = [("SCL", 1), ("SDA", 1)]  # (name, 0 push-pull / 1 dominant-low / 2 domi
 BIASES = [1, 1]  # idle 1, idle 0, or no pull
 LAYOUT = {"addr": (0, 8), "ack": (8, 1), "data": (9, 8), "ack2": (17, 1), "stop_lo": (18, 1)}  # field: (first data-memory bit, width)
 LITS = {"stop_lo": 0}
+OWNERS = {"addr": "controller", "ack": "target", "data": "controller", "ack2": "target"}  # who supplies each input field
 ROLES = {"controller": 0, "target": 1}
 TICK_CYCLES = 11

@@ -23,7 +23,7 @@ if dune exec relwirec -- verification/limits/private_pulse_width.rw --emit-image
 fi
 grep -F 'before every role has sampled it' "$tmp/negative.log"
 verification/pins/run.sh > "$tmp/pins.log" 2>&1 || { cat "$tmp/pins.log"; exit 1; }
-grep -F 'TESTS=28 PASS=28 FAIL=0 SKIP=0' "$tmp/pins.log"
+grep -F 'TESTS=32 PASS=32 FAIL=0 SKIP=0' "$tmp/pins.log"
 python verification/pins/mutations.py > "$tmp/mutations"
 diff -u verification/evidence/mutations.txt "$tmp/mutations"
 echo 'Source, Lean, model, RTL, SAT and mutation checks passed'

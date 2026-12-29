@@ -1,0 +1,80 @@
+# MDIO, IEEE 802.3 Clause 22: one management frame, read or write, one binary.
+#
+#   preamble 32x1 | ST 01 | OP (10 read, 01 write) | PHYAD 5 | REGAD 5 | TA 2 | DATA 16
+#
+# MDC belongs to the STA (the MAC side). MDIO is sampled by the PHY at MDC
+# rising. The STA changes MDIO after MDC falls. On a read the PHY changes it
+# after MDC RISES, and the STA samples just before the next rise. The standard
+# gives the PHY 300 ns; this chip takes 450 to 700 ns, so in the PHY role it
+# suits a master that samples late. In the STA role it meets every limit below.
+#
+# Turnaround:  write: the STA drives 1 then 0.
+#              read:  nobody drives the first bit, the PHY drives 0 in the second.
+# The OP bits, already on the wire, pick the branch in every core.
+# All fields are MSB first. The phy core answers any address.
+#
+# Written by an AI agent given only this repository's documentation.
+
+const quarter = 660ns
+const half    = 1320ns
+
+wire MDC  push_pull pull_down
+wire MDIO push_pull pull_up
+
+field op[2]     from sta      # 10 = read, 01 = write
+field phyad[5]  from sta
+field regad[5]  from sta
+field wdata[16] from sta
+field rdata[16] from phy
+lit   one  = 1 from sta
+lit   zero = 0 from sta
+lit   ack0 = 0 from phy       # second turnaround bit of a read
+lit   free = 1 from nobody
+time  rise, fall from sta
+
+# STA-driven bit: set up while MDC is low, held until after MDC falls
+macro bit(f, i) {
+  put    MDIO f[i]
+  edge   MDC -> 1 @rise in [half, inf]
+  sample MDIO f[i]
+  edge   MDC -> 0 @fall in [half, inf]
+}
+
+# PHY-driven bit: entered with MDC high, launched after that rise,
+# sampled in the low phase, leaves with MDC high again
+macro phybit(f, i) {
+  put    MDIO f[i]
+  edge   MDC -> 0 @fall in [half, inf]
+  after  mid quarter
+  sample MDIO f[i]
+  edge   MDC -> 1 @rise in [quarter, inf]
+}
+
+protocol {
+  repeat i 32 { use bit(one, 0) }
+  use bit(zero, 0)
+  use bit(one, 0)
+  use bit(op, 0)
+  use bit(op, 1)
+  repeat i 5 { use bit(phyad, i) }
+  repeat i 5 { use bit(regad, i) }
+  if op[0] == 1 {
+    put  MDIO free[0]
+    edge MDC -> 1 @rise in [half, inf]
+    use phybit(ack0, 0)
+    repeat i 16 { use phybit(rdata, i) }
+    put  MDIO free[0]
+    edge MDC -> 0 @fall in [half, inf]
+  } else {
+    use bit(one, 0)
+    use bit(zero, 0)
+    repeat i 16 { use bit(wdata, i) }
+    put  MDIO free[0]
+  }
+}
+
+constraint "MDC high": rise -> fall >= 160ns
+constraint "MDC low":  fall -> rise >= 160ns
+constraint "MDC period": rise -> rise >= 400ns
+constraint "MDIO setup": change MDIO -> rise >= 10ns
+constraint "MDIO hold": rise -> change MDIO >= 10ns

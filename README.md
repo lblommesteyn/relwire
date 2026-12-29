@@ -86,6 +86,19 @@ register. See [docs/semantics.md](docs/semantics.md).
 
 ## Language
 
+A file is a list of declarations and one `protocol { }` block. `#` starts a comment.
+
+| declaration | meaning |
+|---|---|
+| `const half = 2us` | a number of ticks, or a time in `ns`, `us` or `ms` |
+| `wire W push_pull pull_up` | a pin: how drivers combine, then its idle level |
+| `field f[8] from host` | bits supplied by the core that plays `host` |
+| `lit stop = 1 from host` | one fixed bit; everyone else checks it |
+| `crc c[4] poly 3 from host` | a checksum nobody supplies |
+| `time rise, fall from host` | names for edges, and who makes them |
+| `macro cell(f, i) { ... }` | statements to reuse with `use cell(f, i)` |
+| `constraint "setup": change W -> rise >= 100ns` | a minimum gap for `--certify`; each end is a `time` name or `change WIRE` |
+
 | statement | owner (supplied) | everyone else (observed) |
 |---|---|---|
 | `edge W -> L @t in [a, b]` | drive W to L, `a` after the anchor | wait for the transition, check its window |
@@ -95,7 +108,7 @@ register. See [docs/semantics.md](docs/semantics.md).
 | `put W c[i]`, `sample W c[i]` for a `crc c[n] poly P [init V] [invert]` | drive the checksum register's top bit (complemented with `invert`) | check the wire against their own register |
 | `toggle W f[i] @t at n in [a, b]` | edge whose new level is the bit | accept a transition in the window, bind, re-anchor |
 | `after t n` | timer mark `n` after the anchor | same |
-| `if f[i] == v { }`, `if_run W n { }` | branch on bits everyone has sampled | same branch |
+| `if f[i] == v { } else { }`, `if_run W n { }` | branch on bits everyone has sampled | same branch |
 | `repeat i n { }`, `use macro(args)` | | |
 
 A `crc` is a field nobody supplies. Every role folds the same sampled wire
@@ -139,6 +152,11 @@ These were added as programs only, with no change to the chip or the compiler:
   decides the direction. The turnaround cycle belongs to a role nobody plays.
   WAIT, FAULT and a missing target skip the data. Limited to about 207 kHz, and
   without overrun-detect mode.
+* **MDIO** (`mdio.rw`): one IEEE 802.3 Clause 22 frame, read or write, chosen by
+  the OP bits on the wire. Runs at about 325 kHz. As the PHY it changes data 450
+  to 700 ns after the clock rises, later than the standard's 300 ns, so it suits
+  only a master that samples late. Written by an AI agent from this
+  repository's documentation alone.
 
 Two more came with the checksum's start value and complemented send:
 
@@ -162,7 +180,7 @@ us at 19200 baud, 0.5% slow and inside a UART's tolerance.
 | semantics | `test/test_spike.ml`: every protocol and rule, record/mutate/replay, timing certificates cross-checked against simulation, eleven named CRCs against their published check values |
 | projections | `test/fuzz.ml`: random well-formed programs (clocked bus with loops, literals, branches, stuffing; Manchester-style data edges), every role plus an observer, both issue models, with and without a second supplier, and every bound bit must agree across roles; 800 runs at 100 seeds in CI, 2,400 at 300 seeds with `dune exec ./test/fuzz.exe 300` |
 | certificates | `test/cert_fuzz.ml`: both random program families, two in three with puts before the first edge, plus 1–6 random constraints between edges, timer marks and puts. Every role is certified and all roles run together under both issue models; each gap measured on the simulated bus must lie inside the certified interval. The measurement is itself checked against the wire (each edge is a real level change, each put shows its level). At 100 seeds in CI: 7,666 measured pairs over 1,896 certificate lines, all inside, 1,070 lines tight. Three planted certificate bugs (drive latency off by one, instruction gaps dropped, the program-start prefix ignored) each fail it. Ideal io only |
-| RTL vs model | `test/hw_diff.ml`: tick for tick on the bus, event for event, bit for bit in data memory; 21 protocol scenarios, 8 audit regressions and random programs, through the pin-level top and its loader |
+| RTL vs model | `test/hw_diff.ml`: tick for tick on the bus, event for event, bit for bit in data memory; 23 protocol scenarios, 8 audit regressions and random programs, through the pin-level top and its loader |
 | symmetry | `tapeout/test/test.py`: relabelling the cores, the wires or the role ids in the loader stream must relabel the result and change nothing else. Six metamorphic runs, one swap and one 4-cycle per action (the generators of S4), on RTL and on the gate-level netlist. They test each generator on the I2C configuration; they are not a proof for all 13,824 relabellings, which would need the property at every intermediate configuration |
 | reload | `tapeout/test/test.py`: a reload in the middle of a transaction stops the cores, and no core keeps a role from the earlier load |
 | netlist vs RTL | `hw/gl/run_gl.sh`: the routed netlist against the RTL, every output pin on every cycle, for fifteen programs chosen to cover each mechanism once (`tapeout/collect_gl_cases.sh`); runs in tt-relwire's CI as `gl_pins` |
@@ -291,7 +309,7 @@ Current result (CI on [tt-relwire](https://github.com/lblommesteyn/tt-relwire/ac
 * Timing certificates assume an ideal pin interface unless given `--io`
   (synchronizer, output delay, skew, jitter); they are not a guarantee for pad
   delay, pull-up rise time or metastability, none of which has been measured.
-* Nothing has run against a physical device. Independent UART, SPI, I2C and SWD
+* Nothing has run against a physical device. Independent UART, SPI, I2C, SWD and MDIO
   peers pass in simulation on the RTL (`verification/pins`), and an FPGA image
   is built and simulated, but no board has been connected.
 * The program memory, as flip-flops, dominates area and hold buffering.

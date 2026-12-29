@@ -28,5 +28,6 @@ jobs:
         run: |
           python3 host/try.py examples/tutorial.rw --core controller ask=1010 --core device answer=0110 --core none
           python3 host/try.py examples/swd.rw --core host apndp=0 rnw=1 a=00 rpar=1 --core target,source ack=100 data=11101110001010000000010111010100 --core none
+          python3 host/try.py examples/mdio.rw --core sta op=10 phyad=10101 regad=00001 --core phy rdata=1010010111000011 --core none
       - name: Model, fuzz, certificate and RTL suites
         run: dune test --force

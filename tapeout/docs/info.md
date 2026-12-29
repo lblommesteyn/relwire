@@ -48,12 +48,12 @@ read-or-write chosen by the R/W bit; arbitration), SPI (full duplex), UART,
 Manchester, CAN (bit stuffing, arbitration, on-chip CRC-15), JTAG (IR and DR
 scans on all four wires), 1-Wire (reset, presence, write and read slots), PS/2
 in both directions (the clock changes owner mid-frame), Modbus RTU (CRC-16),
-USB token fields (CRC-5) and SWD (read and write from one binary). JTAG,
-1-Wire, PS/2 and SWD were added as programs only, with no change to the hardware.
+USB token fields (CRC-5), SWD and MDIO (each reads and writes from one binary).
+JTAG, 1-Wire, PS/2, SWD and MDIO were added as programs only, with no change to the hardware.
 
 **How it is checked.** A reference model in OCaml defines the semantics. The
 RTL is compared with it tick for tick on the bus and bit for bit in data
-memory, over 21 protocol scenarios and randomly generated programs. Timing
+memory, over 23 protocol scenarios and randomly generated programs. Timing
 certificates prove, for each program, that every timing constraint holds on
 every path at the chip's real tick. The cocotb tests below run on the RTL and
 on the routed gate-level netlist, and the netlist is also compared with the

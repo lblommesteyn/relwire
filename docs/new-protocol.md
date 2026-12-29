@@ -16,9 +16,12 @@ $ python3 host/try.py examples/tutorial.rw \
 
 tutorial.rw: 15 instructions, 269 bytes loaded, 220 ns per tick
 
-waveform, 3 tick(s) per column
+waveform, 3 tick(s) per column; under each wire, the core driving it
   CLK      ___‾‾‾‾____‾‾‾____‾‾‾‾___‾‾‾‾____‾‾‾____‾‾‾‾___‾‾‾‾____‾‾‾____‾‾‾‾_______
+           ---000000000000000000000000000000000000000000000000000000000000000-------
   DATA     ‾‾‾‾‾‾‾‾_______‾‾‾‾‾‾‾_______________‾‾‾‾‾‾‾‾‾‾‾‾‾‾‾______________‾‾‾‾‾‾‾
+           000000000000000000000000000000111111111111111111111111111111111111-------
+  - nobody drives
 
 core 0  controller
   ask        1010
@@ -36,7 +39,10 @@ all cores finished, no faults
 `try.py` compiled the file, sent 269 bytes through the chip's byte loader, ran
 four cores, and read back what each one knows. Core 2 has no role: it drove
 nothing and still reconstructed the exchange. Every core ran the same 15
-instructions. Add `--vcd out.vcd` for a waveform viewer.
+instructions. The digits show DATA changing hands: core 0 asks, core 1 answers.
+
+Add `--vcd out.vcd` for a waveform viewer. For a long message, widen the plot
+with `--columns 1000`.
 
 ## 2. Read the program
 
@@ -68,7 +74,8 @@ $ python3 host/try.py examples/tutorial.rw --core controller ask=1010 --core non
   tick 188: mismatch on par[0]
 ```
 
-Nobody drove the answer, so the pull-up read as ones and the parity check failed.
+Nobody drove the answer (the row under DATA turns to `-`), so the pull-up read
+as ones and the parity check failed.
 
 ## 4. Change it
 
@@ -86,8 +93,11 @@ Check that the timing holds on the real chip, one instruction per 220 ns tick:
 $ dune exec relwirec -- examples/tutorial.rw --tick-ns 220 --certify controller --issue 1
 ```
 
-It prints the guaranteed minimum for each `constraint` line and fails if one
-can be missed.
+It prints the guaranteed range for each `constraint` line and fails if the
+minimum can be missed. Certify the role that drives the clock. For a role that
+only watches both edges, the line says `NOT CHECKED`, because its peer sets that
+timing. Constraints are minimums (`>=`); to check a maximum, read the upper end
+of the range.
 
 ## 5. Load it on a board
 
@@ -106,17 +116,40 @@ and [`host/relwire_tt.py`](../host/relwire_tt.py) to the demo board, and follow
 | protocol wires | 4 |
 | roles in a program | 4 |
 | instructions | 128 (`swd.rw` uses 77, `i2c.rw` 25) |
-| data per core | 64 bits, all fields together |
+| data per core | 64 bits: fields, checksums and literals together |
 | timing constants | 8, or 7 with a checksum |
 | checksum | one, up to 16 bits |
 | speed | one instruction per 220 ns at 50 MHz |
+| answering an outside edge | about 450 to 700 ns, measured on `mdio.rw` |
 
-The compiler refuses a program that exceeds a storage limit. The certificate
-catches one that is too slow. Two traps:
+The compiler refuses a program that exceeds a storage limit, and running
+`relwirec` on a file prints how much it uses. The certificate catches one that is
+too slow. Two traps:
 
 * Start with an edge that really changes the wire. If the first edge asks for the
   idle level, watchers can wait forever; the compiler warns about it.
 * Fields hold one message. For a stream, reload or read back between messages.
 
-The full language is in the [README](../README.md#language) and the exact meaning
-in [semantics.md](semantics.md).
+## Writing your own
+
+Start from the example closest to your protocol:
+
+| you need | start from |
+|---|---|
+| a clock and a data line | `tutorial.rw` |
+| a data line that changes direction, with a turnaround bit | `mdio.rw`, then `swd.rw` |
+| a read and a write from one program, picked by a bit on the wire | `mdio.rw` |
+| open-drain wires, ACK bits, stretching | `i2c_rw.rw` |
+| no clock, just agreed bit times | `uart.rw` |
+
+For a bit nobody drives, give a literal to a role no core plays: `lit free = 1
+from nobody`. The name is not special, but it counts toward the four roles.
+
+Every declaration and statement is listed in the [README](../README.md#language).
+The exact meaning is in [semantics.md](semantics.md).
+
+**Does this page work?** We gave an AI agent only this repository and asked for
+MDIO, the management bus of Ethernet PHYs. Its program, now
+[`mdio.rw`](../examples/mdio.rw), read and wrote correctly on the first run with
+no change to the chip, the compiler or the tools. The places where it got stuck
+are fixed in this page and in the error messages.

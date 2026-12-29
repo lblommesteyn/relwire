@@ -224,6 +224,15 @@ let () =
       (Observe_all, []) ];
   scenario "swd_reset" (ex220 "swd_reset.rw") ~ticks:3400
     [ (Run_as [ "host" ], [ ("select", "0111100111100111") ]); (Observe_all, []) ];
+  let mdio = ex220 "mdio.rw" and frame op reg = [ ("op", op); ("phyad", "10101"); ("regad", reg) ] in
+  scenario "mdio_read" mdio ~ticks:1100
+    [ (Run_as [ "sta" ], frame "10" "00001");
+      (Run_as [ "phy" ], [ ("rdata", "1010010111000011") ]);
+      (Observe_all, []) ];
+  scenario "mdio_write" mdio ~ticks:1100
+    [ (Run_as [ "sta" ], ("wdata", "0011110010011010") :: frame "01" "10010");
+      (Run_as [ "phy" ], []);
+      (Observe_all, []) ];
   (* audit regressions: programs where the RTL and the model used to differ,
      or agreed on a wrong execution *)
   let ps = Rw_parse.program_of_string in

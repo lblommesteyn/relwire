@@ -2,7 +2,8 @@
 // loader (load.hex), applies wire biases (cfg.hex) to the uio pins, runs,
 // and records the bus per tick, every core's events, and data memory (the
 // last also through the readback command, for core 0).
-// Writes trace_hw.txt, events_hw.txt, dmem_hw.txt in +dir=.
+// Writes trace_hw.txt, events_hw.txt, dmem_hw.txt in +dir=, and drive_hw.txt:
+// per tick and wire, a hex mask of the cores driving it.
 `timescale 1ns / 1ps
 module tb_top;
   localparam NC = 4, NW = 4;
@@ -29,7 +30,17 @@ module tb_top;
 
   reg [7:0] stream[0:16383];
   reg [8*1024-1:0] dir;  // up to 1024 characters of path
-  integer ticks, nwires, nbytes, ft, fe, fd, i, c;
+  integer ticks, nwires, nbytes, ft, fe, fd, fo, i, c, dc, dw;
+
+  // which cores drive each wire, taken at the edge that updates the pins. On an
+  // open-drain (or open-source) wire only the dominant level drives.
+  reg [NC-1:0] drivers[0:NW-1];
+  always @(posedge clk)
+    if (dut.slot == 0)
+      for (dw = 0; dw < NW; dw = dw + 1)
+        for (dc = 0; dc < NC; dc = dc + 1)
+          drivers[dw][dc] <= dut.oe[dc][dw] &&
+              (dut.wres[2*dw+:2] == 1 ? !dut.out[dc][dw] : dut.wres[2*dw+:2] == 2 ? dut.out[dc][dw] : 1'b1);
 
   task send(input [7:0] b);
     begin
@@ -58,6 +69,8 @@ module tb_top;
           else if (!uio_oe[w] && cfg[w][5]) $fwrite(ft, "x");  // undriven, floating
           else $fwrite(ft, "%b", dut.now[w]);
         $fwrite(ft, "\n");
+        for (w = 0; w < nwires; w = w + 1) $fwrite(fo, "%h", drivers[w]);
+        $fwrite(fo, "\n");
       end
       for (c = 0; c < NC; c = c + 1)
         if (dut.ev_valid[c])
@@ -93,6 +106,7 @@ module tb_top;
     $readmemh({dir, "/load.hex"}, stream);
     ft = $fopen({dir, "/trace_hw.txt"}, "w");
     fe = $fopen({dir, "/events_hw.txt"}, "w");
+    fo = $fopen({dir, "/drive_hw.txt"}, "w");
     repeat (4) @(posedge clk);
     rst_n = 1;
     repeat (4) @(posedge clk);
@@ -109,6 +123,7 @@ module tb_top;
     #0.1;
     $fclose(ft);
     $fclose(fe);
+    $fclose(fo);
     for (c = 0; c < NC; c = c + 1) done[c] = dut.halted[c];
     send(8'h07);
     // read core 0's data memory back through the pins
