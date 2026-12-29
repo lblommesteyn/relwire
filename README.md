@@ -2,6 +2,8 @@
 
 **One protocol program. One binary. Every role.**
 
+**1,000 invented protocols, drawn by a public random beacon after the chip and tools were frozen: 906 work, 64 fail only because they are too fast, 30 do not fit, and none fail for any other reason** (RTL simulation against independent devices; 173 of the 906 need the host to work out a check or invert data). [How and what it leaves out](verification/invented/README.md).
+
 **Start here:** [how it works and how it was checked](docs/design.md) · [put a new protocol on the chip](docs/new-protocol.md) · [all evidence](COMPETITION_STATUS.md)
 
 ```

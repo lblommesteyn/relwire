@@ -9,6 +9,32 @@ python3 verification/invented/run.py --seed SEED --count 1000   # needs dune, iv
 python3 verification/invented/run.py --seed SEED --show 17      # one protocol and its program
 ```
 
+## Result
+
+Frozen at commit `9b18c57`; drand round 6770087, published after it; 1,000 protocols,
+one run, nothing dropped. The RTL is the one in the submission.
+
+| family | works | too fast | does not fit | wrong |
+|---|---|---|---|---|
+| clocked | 447 | 49 | 15 | 0 |
+| async | 163 | 11 | 10 | 0 |
+| biphase | 99 | 3 | 0 | 0 |
+| slots | 95 | 0 | 5 | 0 |
+| interval | 102 | 1 | 0 | 0 |
+| **all** | **906** | **64** | **30** | **0** |
+
+* 733 of the 906 run with no help. For the other 173 the host works out a check
+  field, inverts the data, or both (69, 51 and 53).
+* 43 of the 49 clocked protocols that were too fast were drawn above 500 kbit/s.
+  At or below it, 400 of the 406 that fit work.
+* A device that sent one wrong bit under a checksum was caught in 250 of 250 tries.
+* The median program is 31 instructions, the longest 119.
+
+Every result, the beacon's answer and the printed summary are in
+[`../evidence/invented`](../evidence/invented). Repeat it with the `randomness` in
+`beacon.json` as the seed. Practice found one compiler bug: a `toggle` of a
+checksum bit compiled and sent the wrong bits. It is now refused.
+
 ## What gets invented
 
 [`spec.py`](spec.py) draws each protocol from five families. It knows nothing

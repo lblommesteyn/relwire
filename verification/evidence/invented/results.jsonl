@@ -1,0 +1,1000 @@
+{"id": 0, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 1, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 2, "family": "async", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 3, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 49, "liar": true, "result": "works"}
+{"id": 4, "family": "async", "host": [], "inverted": false, "checked": false, "words": 91, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 5, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 30, "result": "works"}
+{"id": 6, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 29, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 4 faults, codes 0000003727170700; core 0 holds f1=001111, not 100111; core 1 holds f1=001111, not 100111", "slower": "works"}
+{"id": 7, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 54, "liar": true, "result": "works"}
+{"id": 8, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 9, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 10, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 21, "result": "works"}
+{"id": 11, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": true, "words": 55, "liar": true, "result": "works"}
+{"id": 12, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 13, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpwx3layzv/p.rw: this program needs 66 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 14, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 45, "result": "works"}
+{"id": 15, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 16, "family": "async", "host": [], "inverted": false, "checked": true, "words": 70, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 17, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 53, "result": "works"}
+{"id": 18, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 57, "liar": true, "result": "works"}
+{"id": 19, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 40, "liar": true, "result": "works"}
+{"id": 20, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 40, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 21, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 22, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 65, "liar": true, "result": "works"}
+{"id": 23, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "liar": true, "result": "works"}
+{"id": 24, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 19, "result": "too fast", "run": "as B", "why": "no result: ", "slower": "works"}
+{"id": 25, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 62, "result": "works"}
+{"id": 26, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 24, "result": "works"}
+{"id": 27, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 28, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 23, "result": "too fast", "run": "as A", "why": "no result: ", "slower": "works"}
+{"id": 29, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 33, "liar": true, "result": "works"}
+{"id": 30, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 31, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 32, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; core 0 holds f2y0=10111100, not 11011110; core 1 holds f2y0=10111100, not 11011110", "slower": "works"}
+{"id": 32, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 35, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 33, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 34, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 39, "result": "works"}
+{"id": 35, "family": "async", "host": [], "inverted": false, "checked": true, "words": 42, "liar": true, "result": "works"}
+{"id": 36, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": true, "words": 66, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 37, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 62, "result": "works"}
+{"id": 38, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 32, "result": "works"}
+{"id": 39, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 74, "liar": true, "result": "works"}
+{"id": 40, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 41, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "result": "works"}
+{"id": 42, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 24, "result": "works"}
+{"id": 43, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "liar": true, "result": "works"}
+{"id": 44, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 40, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 45, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 66, "result": "works"}
+{"id": 46, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 47, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 69, "liar": true, "result": "works"}
+{"id": 48, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 37, "result": "too fast", "run": "both", "why": "no result: ", "slower": "works"}
+{"id": 49, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 71, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 12 faults, codes 2717073727170700; wire fight, 22 clocks; witness heard other bits; device heard other bits; core 0 holds f6=00001110100, not 11110101001; core 1 holds f6=00001110100, not 11110101001", "slower": "works"}
+{"id": 50, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 51, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 52, "family": "async", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 53, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "result": "works"}
+{"id": 54, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 10, "result": "works"}
+{"id": 55, "family": "async", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 56, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "result": "too fast", "run": "as A", "why": "no result: ", "slower": "works"}
+{"id": 57, "family": "async", "host": [], "inverted": false, "checked": false, "words": 42, "result": "works"}
+{"id": 58, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 12, "liar": true, "result": "works"}
+{"id": 59, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 41, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 8 faults, codes 2717073727170700; witness heard other bits; device heard other bits; core 0 holds f2=11011100, not 01101110; core 1 holds f2=11011100, not 01101110", "slower": "works"}
+{"id": 60, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 35, "result": "too fast", "run": "as A", "why": "no result: ", "slower": "works"}
+{"id": 61, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 62, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 63, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 64, "family": "async", "host": [], "inverted": false, "checked": true, "words": 80, "liar": true, "result": "works"}
+{"id": 65, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 45, "result": "works"}
+{"id": 66, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 44, "result": "works"}
+{"id": 67, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], "inverted": false, "checked": false, "result": "does not fit", "why": "/tmp/tmpx2fcsmde/p.rw: program larger than 128 instructions"}
+{"id": 68, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 93, "result": "works"}
+{"id": 69, "family": "async", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 70, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 71, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 36, "result": "works"}
+{"id": 72, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 75, "liar": true, "result": "works"}
+{"id": 73, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 74, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 15, "result": "works"}
+{"id": 75, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 25, "result": "works"}
+{"id": 76, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 16, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 28 faults, codes 2717073727170700; core 0 holds f2=01100110011000, not 00110011001100; core 1 holds f2=01100110011000, not 00110011001100", "slower": "works"}
+{"id": 77, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 78, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 38, "result": "works"}
+{"id": 79, "family": "async", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 80, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 81, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 38, "result": "works"}
+{"id": 82, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 70, "liar": true, "result": "works"}
+{"id": 83, "family": "clocked", "host": ["f1"], "inverted": false, "checked": true, "words": 70, "result": "works"}
+{"id": 84, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 85, "family": "slots", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmp32ywyj0v/p.rw: program larger than 128 instructions"}
+{"id": 86, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 57, "result": "works"}
+{"id": 87, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 88, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 89, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 17, "result": "works"}
+{"id": 90, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 11, "result": "works"}
+{"id": 91, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 92, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 71, "result": "works"}
+{"id": 93, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 19, "liar": true, "result": "works"}
+{"id": 94, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 95, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 96, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 60, "result": "works"}
+{"id": 97, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 53, "liar": true, "result": "works"}
+{"id": 98, "family": "slots", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmp0izhn38_/p.rw: program larger than 128 instructions"}
+{"id": 99, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 100, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 48, "result": "works"}
+{"id": 101, "family": "async", "host": [], "inverted": false, "checked": false, "words": 74, "result": "works"}
+{"id": 102, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 15, "result": "too fast", "run": "as A", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 103, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 20, "result": "works"}
+{"id": 104, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 41, "result": "works"}
+{"id": 105, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 106, "family": "async", "host": [], "inverted": false, "checked": false, "words": 79, "result": "works"}
+{"id": 107, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 35, "result": "works"}
+{"id": 108, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpw5in8tuu/p.rw: this program needs 74 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 109, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 110, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], "inverted": false, "checked": false, "words": 119, "result": "works"}
+{"id": 111, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 112, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 65, "result": "works"}
+{"id": 113, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 61, "liar": true, "result": "works"}
+{"id": 114, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 115, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 116, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 117, "family": "async", "host": [], "inverted": false, "checked": true, "words": 75, "liar": true, "result": "works"}
+{"id": 118, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 39, "result": "works"}
+{"id": 119, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 120, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 121, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 122, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 16, "result": "works"}
+{"id": 123, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 38, "liar": true, "result": "works"}
+{"id": 124, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 17, "result": "works"}
+{"id": 125, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 12, "result": "works"}
+{"id": 126, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 127, "family": "async", "host": [], "inverted": false, "checked": true, "words": 41, "liar": true, "result": "works"}
+{"id": 128, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 26, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 16 faults, codes 2717073727170700; core 0 holds f3=0011000100010100, not 0001100010001010; core 1 holds f3=0011000100010100, not 0001100010001010", "slower": "works"}
+{"id": 129, "family": "async", "host": [], "inverted": false, "checked": true, "words": 75, "liar": true, "result": "works"}
+{"id": 130, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": false, "words": 95, "result": "works"}
+{"id": 131, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 49, "result": "works"}
+{"id": 132, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 133, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 32, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits; core 0 holds f1=00110001, not 00011000; core 1 holds f1=00110001, not 00011000", "slower": "works"}
+{"id": 134, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 135, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], "inverted": false, "checked": false, "result": "does not fit", "why": "/tmp/tmp62w6vkwd/p.rw: program larger than 128 instructions"}
+{"id": 136, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 137, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 76, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 8 faults, codes 2717073727170700; witness heard other bits; device heard other bits; core 0 holds f3=1110001, not 0111000; core 1 holds f3=1110001, not 0111000", "slower": "works"}
+{"id": 138, "family": "async", "host": [], "inverted": false, "checked": true, "words": 88, "liar": true, "result": "works"}
+{"id": 139, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 81, "result": "works"}
+{"id": 140, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 141, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 37, "result": "works"}
+{"id": 142, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 70, "result": "works"}
+{"id": 143, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 144, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 145, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 11, "result": "works"}
+{"id": 146, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 147, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 69, "liar": true, "result": "works"}
+{"id": 148, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 10, "liar": true, "result": "works"}
+{"id": 149, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 150, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 18, "result": "works"}
+{"id": 151, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6", "p7"], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpxa_5n_kn/p.rw: program larger than 128 instructions"}
+{"id": 152, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 18, "liar": true, "result": "works"}
+{"id": 153, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 154, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 36, "result": "works"}
+{"id": 155, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 156, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "result": "works"}
+{"id": 157, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 53, "liar": true, "result": "works"}
+{"id": 158, "family": "async", "host": [], "inverted": false, "checked": false, "words": 88, "result": "works"}
+{"id": 159, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 18, "liar": true, "result": "works"}
+{"id": 160, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 39, "liar": true, "result": "works"}
+{"id": 161, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 12, "liar": true, "result": "works"}
+{"id": 162, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 25, "result": "works"}
+{"id": 163, "family": "async", "host": [], "inverted": false, "checked": true, "words": 103, "liar": true, "result": "works"}
+{"id": 164, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 41, "liar": true, "result": "works"}
+{"id": 165, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 60, "result": "works"}
+{"id": 166, "family": "async", "host": [], "inverted": false, "checked": false, "words": 79, "result": "works"}
+{"id": 167, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 168, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 23, "result": "works"}
+{"id": 169, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 52, "result": "works"}
+{"id": 170, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 61, "result": "works"}
+{"id": 171, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 172, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 173, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 174, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 175, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 17, "result": "works"}
+{"id": 176, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 177, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 178, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 179, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 32, "result": "too fast", "run": "as B", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 180, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": true, "words": 113, "liar": true, "result": "works"}
+{"id": 181, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 35, "result": "works"}
+{"id": 182, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 29, "liar": true, "result": "works"}
+{"id": 183, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 35, "result": "works"}
+{"id": 184, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 185, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 186, "family": "async", "host": [], "inverted": false, "checked": false, "words": 102, "result": "works"}
+{"id": 187, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 46, "result": "works"}
+{"id": 188, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 38, "result": "works"}
+{"id": 189, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": true, "words": 90, "liar": true, "result": "works"}
+{"id": 190, "family": "async", "host": [], "inverted": false, "checked": false, "words": 54, "result": "works"}
+{"id": 191, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 192, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 67, "liar": true, "result": "works"}
+{"id": 193, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 194, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 68, "liar": true, "result": "works"}
+{"id": 195, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 39, "result": "works"}
+{"id": 196, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 70, "result": "works"}
+{"id": 197, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 37, "liar": true, "result": "works"}
+{"id": 198, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 199, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 7, "result": "works"}
+{"id": 200, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 11, "liar": true, "result": "works"}
+{"id": 201, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 48, "result": "works"}
+{"id": 202, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 9, "result": "works"}
+{"id": 203, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 34, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 204, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpaqak0qfg/p.rw: this program needs 66 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 205, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 26, "result": "works"}
+{"id": 206, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 9, "liar": true, "result": "works"}
+{"id": 207, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 69, "result": "works"}
+{"id": 208, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 209, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 210, "family": "async", "host": [], "inverted": false, "checked": false, "words": 74, "result": "works"}
+{"id": 211, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 212, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 52, "result": "works"}
+{"id": 213, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 17, "result": "works"}
+{"id": 214, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 6, "result": "works"}
+{"id": 215, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 216, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 35, "result": "works"}
+{"id": 217, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 218, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 42, "result": "works"}
+{"id": 219, "family": "async", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 220, "family": "async", "host": [], "inverted": false, "checked": false, "words": 78, "result": "works"}
+{"id": 221, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 222, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "liar": true, "result": "works"}
+{"id": 223, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 56, "result": "works"}
+{"id": 224, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 25, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits; core 0 holds f3=11000111, not 01100011; core 1 holds f3=11000111, not 01100011", "slower": "works"}
+{"id": 225, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 12, "liar": true, "result": "works"}
+{"id": 226, "family": "async", "host": [], "inverted": false, "checked": false, "words": 78, "result": "works"}
+{"id": 227, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 13, "liar": true, "result": "works"}
+{"id": 228, "family": "async", "host": [], "inverted": false, "checked": false, "words": 47, "result": "works"}
+{"id": 229, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 64, "liar": true, "result": "works"}
+{"id": 230, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 231, "family": "async", "host": [], "inverted": false, "checked": false, "words": 79, "result": "works"}
+{"id": 232, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 41, "liar": true, "result": "works"}
+{"id": 233, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 25, "result": "works"}
+{"id": 234, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 53, "result": "works"}
+{"id": 235, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 38, "liar": true, "result": "works"}
+{"id": 236, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 48, "result": "works"}
+{"id": 237, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 16, "result": "works"}
+{"id": 238, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 239, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 240, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 241, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 242, "family": "async", "host": [], "inverted": false, "checked": true, "words": 80, "liar": true, "result": "works"}
+{"id": 243, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "result": "works"}
+{"id": 244, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 36, "result": "works"}
+{"id": 245, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 246, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 247, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 248, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 43, "liar": true, "result": "works"}
+{"id": 249, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": true, "words": 53, "liar": true, "result": "works"}
+{"id": 250, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 28, "result": "works"}
+{"id": 251, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 12, "result": "works"}
+{"id": 252, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 43, "result": "works"}
+{"id": 253, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 15, "result": "works"}
+{"id": 254, "family": "async", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmp0daybyi0/p.rw: this program needs 68 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 255, "family": "slots", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpcj__zkl5/p.rw: this program needs 73 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 256, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 37, "result": "works"}
+{"id": 257, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 77, "result": "works"}
+{"id": 258, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 259, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 260, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 26, "result": "works"}
+{"id": 261, "family": "async", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 262, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 6, "result": "works"}
+{"id": 263, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 18, "liar": true, "result": "works"}
+{"id": 264, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 34, "result": "works"}
+{"id": 265, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 33, "result": "works"}
+{"id": 266, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 47, "result": "works"}
+{"id": 267, "family": "async", "host": [], "inverted": false, "checked": false, "words": 60, "result": "works"}
+{"id": 268, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 269, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": false, "words": 102, "result": "works"}
+{"id": 270, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 23, "result": "works"}
+{"id": 271, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 272, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 42, "result": "works"}
+{"id": 273, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 274, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": true, "words": 55, "liar": true, "result": "works"}
+{"id": 275, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 276, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": false, "words": 103, "result": "works"}
+{"id": 277, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 42, "liar": true, "result": "works"}
+{"id": 278, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 279, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 71, "result": "works"}
+{"id": 280, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 281, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 69, "liar": true, "result": "works"}
+{"id": 282, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 283, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 284, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 285, "family": "clocked", "host": [], "inverted": false, "checked": false, "result": "does not fit", "why": "/tmp/tmpcjbjp9f9/p.rw: this program needs 86 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 286, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 23, "liar": true, "result": "works"}
+{"id": 287, "family": "async", "host": [], "inverted": false, "checked": false, "words": 103, "result": "works"}
+{"id": 288, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 24, "result": "too fast", "run": "as B", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 289, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 290, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 43, "result": "works"}
+{"id": 291, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 292, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 21, "result": "works"}
+{"id": 293, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 294, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 39, "liar": true, "result": "works"}
+{"id": 295, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 14, "result": "works"}
+{"id": 296, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 32, "result": "works"}
+{"id": 297, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": true, "words": 71, "liar": true, "result": "works"}
+{"id": 298, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 299, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 300, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 301, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 302, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": false, "words": 35, "result": "works"}
+{"id": 303, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "liar": true, "result": "works"}
+{"id": 304, "family": "async", "host": [], "inverted": false, "checked": false, "words": 61, "result": "works"}
+{"id": 305, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 18, "liar": true, "result": "works"}
+{"id": 306, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 12, "result": "works"}
+{"id": 307, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 49, "result": "works"}
+{"id": 308, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 46, "result": "works"}
+{"id": 309, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": false, "words": 94, "result": "works"}
+{"id": 310, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "result": "works"}
+{"id": 311, "family": "async", "host": [], "inverted": false, "checked": true, "words": 118, "liar": true, "result": "works"}
+{"id": 312, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 313, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 61, "result": "works"}
+{"id": 314, "family": "async", "host": [], "inverted": false, "checked": false, "words": 74, "result": "works"}
+{"id": 315, "family": "async", "host": [], "inverted": false, "checked": false, "words": 61, "result": "works"}
+{"id": 316, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 44, "liar": true, "result": "works"}
+{"id": 317, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 318, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 10, "result": "works"}
+{"id": 319, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 20, "liar": true, "result": "works"}
+{"id": 320, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 321, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 53, "result": "works"}
+{"id": 322, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 53, "result": "works"}
+{"id": 323, "family": "slots", "host": ["f1"], "inverted": false, "checked": true, "words": 73, "liar": true, "result": "works"}
+{"id": 324, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 33, "result": "too fast", "run": "as A", "why": "cores unfinished 0000; witness heard other bits; device heard other bits; core 0 holds f1=0100, not 0010; core 1 holds f1=0100, not 0010", "slower": "works"}
+{"id": 325, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 45, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 25 faults, codes 1707372717070300; witness heard other bits; device heard other bits; core 0 holds f6=10100110, not 10100111; core 1 holds f6=10100110, not 10100111", "slower": "works"}
+{"id": 326, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 45, "liar": true, "result": "works"}
+{"id": 327, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 328, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 26, "result": "works"}
+{"id": 329, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "result": "works"}
+{"id": 330, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 331, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 62, "result": "works"}
+{"id": 332, "family": "async", "host": [], "inverted": false, "checked": true, "words": 91, "liar": true, "result": "works"}
+{"id": 333, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 334, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 335, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 53, "result": "works"}
+{"id": 336, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 337, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 21, "result": "works"}
+{"id": 338, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "result": "works"}
+{"id": 339, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 56, "liar": true, "result": "works"}
+{"id": 340, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 29, "result": "works"}
+{"id": 341, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 18, "liar": true, "result": "works"}
+{"id": 342, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 52, "result": "works"}
+{"id": 343, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 34, "liar": true, "result": "works"}
+{"id": 344, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 25, "result": "works"}
+{"id": 345, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 19, "result": "works"}
+{"id": 346, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 347, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 348, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 42, "result": "works"}
+{"id": 349, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 44, "result": "works"}
+{"id": 350, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 28, "liar": true, "result": "works"}
+{"id": 351, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 352, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": true, "words": 114, "liar": true, "result": "works"}
+{"id": 353, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "liar": true, "result": "works"}
+{"id": 354, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 38, "result": "works"}
+{"id": 355, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 34, "result": "too fast", "run": "as B", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 356, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 32, "result": "works"}
+{"id": 357, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 28, "result": "works"}
+{"id": 358, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 359, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 53, "liar": true, "result": "works"}
+{"id": 360, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 100, "result": "works"}
+{"id": 361, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 66, "result": "works"}
+{"id": 362, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 363, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 30, "liar": true, "result": "works"}
+{"id": 364, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 44, "result": "works"}
+{"id": 365, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 65, "result": "works"}
+{"id": 366, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 37, "liar": true, "result": "works"}
+{"id": 367, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 368, "family": "async", "host": [], "inverted": false, "checked": true, "words": 37, "liar": true, "result": "works"}
+{"id": 369, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 58, "result": "works"}
+{"id": 370, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 39, "result": "works"}
+{"id": 371, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 72, "result": "works"}
+{"id": 372, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 373, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 30, "result": "works"}
+{"id": 374, "family": "async", "host": [], "inverted": false, "checked": false, "words": 61, "result": "works"}
+{"id": 375, "family": "async", "host": [], "inverted": false, "checked": false, "words": 46, "result": "works"}
+{"id": 376, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 53, "result": "too fast", "run": "as B", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 377, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 45, "liar": true, "result": "works"}
+{"id": 378, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 379, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 380, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 72, "result": "works"}
+{"id": 381, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 382, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 36, "result": "works"}
+{"id": 383, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 384, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 36, "result": "too fast", "run": "as B", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 385, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 44, "result": "works"}
+{"id": 386, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": true, "words": 35, "liar": true, "result": "works"}
+{"id": 387, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 60, "result": "works"}
+{"id": 388, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 46, "liar": true, "result": "works"}
+{"id": 389, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 390, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 43, "result": "works"}
+{"id": 391, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 65, "result": "works"}
+{"id": 392, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 393, "family": "async", "host": [], "inverted": false, "checked": false, "words": 43, "result": "works"}
+{"id": 394, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "liar": true, "result": "works"}
+{"id": 395, "family": "async", "host": [], "inverted": false, "checked": true, "words": 55, "result": "too fast", "run": "as A", "why": "12 faults, codes 2717073727170700; core 0 holds f2=100110, not 000001; core 1 holds f2=100110, not 000001", "slower": "works"}
+{"id": 396, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 9, "result": "works"}
+{"id": 397, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "result": "works"}
+{"id": 398, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 20, "result": "works"}
+{"id": 399, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "result": "works"}
+{"id": 400, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 71, "result": "works"}
+{"id": 401, "family": "async", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 402, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 19, "result": "works"}
+{"id": 403, "family": "async", "host": [], "inverted": false, "checked": true, "words": 76, "result": "too fast", "run": "as A", "why": "32 faults, codes 2717073727170700; core 0 holds f1=000001111, not 010000011; core 1 holds f1=000001111, not 010000011", "slower": "works"}
+{"id": 404, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 405, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 406, "family": "clocked", "host": ["f2"], "inverted": false, "checked": true, "words": 35, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits; core 0 holds f0x0=1100001100100100, not 1110000110010010; core 1 holds f0x0=1100001100100100, not 1110000110010010", "slower": "works"}
+{"id": 407, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 39, "result": "works"}
+{"id": 408, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 49, "result": "works"}
+{"id": 409, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "result": "works"}
+{"id": 410, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "result": "works"}
+{"id": 411, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "liar": true, "result": "works"}
+{"id": 412, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 42, "result": "works"}
+{"id": 413, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "result": "works"}
+{"id": 414, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 415, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 416, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "result": "works"}
+{"id": 417, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 418, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 64, "liar": true, "result": "works"}
+{"id": 419, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": false, "words": 94, "result": "works"}
+{"id": 420, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 421, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 69, "result": "works"}
+{"id": 422, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": true, "words": 81, "liar": true, "result": "works"}
+{"id": 423, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": true, "words": 95, "liar": true, "result": "works"}
+{"id": 424, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 32, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 425, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 43, "result": "works"}
+{"id": 426, "family": "async", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 427, "family": "async", "host": [], "inverted": false, "checked": false, "words": 103, "result": "works"}
+{"id": 428, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 429, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 48, "result": "works"}
+{"id": 430, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 97, "liar": true, "result": "works"}
+{"id": 431, "family": "async", "host": [], "inverted": false, "checked": false, "words": 67, "result": "works"}
+{"id": 432, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 33, "liar": true, "result": "works"}
+{"id": 433, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 49, "result": "works"}
+{"id": 434, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 435, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 17, "result": "works"}
+{"id": 436, "family": "async", "host": [], "inverted": false, "checked": true, "words": 17, "liar": true, "result": "works"}
+{"id": 437, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 32, "result": "works"}
+{"id": 438, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 15, "liar": true, "result": "works"}
+{"id": 439, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 47, "result": "works"}
+{"id": 440, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 441, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 23, "result": "works"}
+{"id": 442, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": false, "words": 38, "result": "works"}
+{"id": 443, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 444, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 70, "result": "works"}
+{"id": 445, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 446, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 447, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 448, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 449, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 450, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 48, "liar": true, "result": "works"}
+{"id": 451, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 452, "family": "async", "host": [], "inverted": false, "checked": true, "words": 62, "liar": true, "result": "works"}
+{"id": 453, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 454, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "result": "works"}
+{"id": 455, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 76, "result": "works"}
+{"id": 456, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 74, "liar": true, "result": "works"}
+{"id": 457, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 14, "result": "works"}
+{"id": 458, "family": "async", "host": [], "inverted": false, "checked": false, "words": 66, "result": "works"}
+{"id": 459, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 57, "result": "works"}
+{"id": 460, "family": "async", "host": [], "inverted": false, "checked": true, "words": 116, "liar": true, "result": "works"}
+{"id": 461, "family": "async", "host": [], "inverted": false, "checked": false, "words": 37, "result": "works"}
+{"id": 462, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 29, "result": "works"}
+{"id": 463, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 59, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 4 faults, codes 0000003727170700; witness heard other bits; device heard other bits; core 0 holds f2=101001101111, not 110100110111; core 1 holds f2=101001101111, not 110100110111", "slower": "works"}
+{"id": 464, "family": "async", "host": [], "inverted": false, "checked": false, "words": 75, "result": "works"}
+{"id": 465, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 24, "result": "works"}
+{"id": 466, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 49, "liar": true, "result": "works"}
+{"id": 467, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 30, "result": "works"}
+{"id": 468, "family": "async", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 469, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 10, "result": "works"}
+{"id": 470, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 33, "result": "works"}
+{"id": 471, "family": "async", "host": [], "inverted": false, "checked": true, "words": 76, "liar": true, "result": "works"}
+{"id": 472, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 29, "result": "works"}
+{"id": 473, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 474, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "liar": true, "result": "works"}
+{"id": 475, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 77, "liar": true, "result": "works"}
+{"id": 476, "family": "slots", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmp64f_j1n7/p.rw: this program needs 67 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 477, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 42, "liar": true, "result": "works"}
+{"id": 478, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 21, "liar": true, "result": "works"}
+{"id": 479, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 72, "result": "works"}
+{"id": 480, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 19, "liar": true, "result": "works"}
+{"id": 481, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 482, "family": "clocked", "host": [], "inverted": false, "checked": false, "result": "does not fit", "why": "/tmp/tmp5zjt8swn/p.rw: this program needs 65 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 483, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": true, "words": 103, "liar": true, "result": "works"}
+{"id": 484, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmp4fy7oezc/p.rw: program larger than 128 instructions"}
+{"id": 485, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 486, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 487, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 488, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 49, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 5 faults, codes 0000033727170700; witness heard other bits; device heard other bits; core 0 holds f2x0=1000000100, not 1000000101; core 1 holds f2x0=1000000100, not 1000000101", "slower": "works"}
+{"id": 489, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 37, "result": "works"}
+{"id": 490, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 491, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 36, "result": "works"}
+{"id": 492, "family": "async", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 493, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpwaqgu2ct/p.rw: this program needs 65 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 494, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 54, "result": "works"}
+{"id": 495, "family": "async", "host": [], "inverted": false, "checked": true, "words": 67, "liar": true, "result": "works"}
+{"id": 496, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 497, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 42, "result": "works"}
+{"id": 498, "family": "clocked", "host": ["f6"], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmp9kbh6ghi/p.rw: this program needs 71 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 499, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 500, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 501, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 51, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 8 faults, codes 2717073727170700; witness heard other bits; device heard other bits; core 0 holds f5=011011010, not 011011110; core 1 holds f5=011011010, not 011011110", "slower": "works"}
+{"id": 502, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 503, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 61, "result": "works"}
+{"id": 504, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 75, "result": "works"}
+{"id": 505, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 45, "result": "works"}
+{"id": 506, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 16, "result": "works"}
+{"id": 507, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 17, "result": "works"}
+{"id": 508, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 12, "result": "works"}
+{"id": 509, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 71, "result": "works"}
+{"id": 510, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": false, "words": 95, "result": "works"}
+{"id": 511, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "result": "works"}
+{"id": 512, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 64, "result": "works"}
+{"id": 513, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 514, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 30, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits; core 0 holds f1=111100001111, not 111110000111; core 1 holds f1=111100001111, not 111110000111", "slower": "works"}
+{"id": 515, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 516, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 12, "liar": true, "result": "works"}
+{"id": 517, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 518, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 56, "result": "works"}
+{"id": 519, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpkcr7r2rj/p.rw: this program needs 65 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 520, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 32, "liar": true, "result": "works"}
+{"id": 521, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "liar": true, "result": "works"}
+{"id": 522, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 20, "result": "works"}
+{"id": 523, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 56, "liar": true, "result": "works"}
+{"id": 524, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 525, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 63, "liar": true, "result": "works"}
+{"id": 526, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 19, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 12 faults, codes 2717073727170700; core 0 holds f2=1110000, not 0111000; core 1 holds f2=1110000, not 0111000", "slower": "works"}
+{"id": 527, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 84, "liar": true, "result": "works"}
+{"id": 528, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 45, "liar": true, "result": "works"}
+{"id": 529, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 40, "result": "works"}
+{"id": 530, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": true, "words": 112, "liar": true, "result": "works"}
+{"id": 531, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 44, "result": "works"}
+{"id": 532, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 533, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 25, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 24 faults, codes 2717073727170700; witness heard other bits; device heard other bits; core 0 holds f1=100001101000000, not 110000110100000; core 1 holds f1=100001101000000, not 110000110100000", "slower": "works"}
+{"id": 534, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 18, "liar": true, "result": "works"}
+{"id": 535, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 65, "result": "works"}
+{"id": 536, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmplede5ifa/p.rw: this program needs 67 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 537, "family": "async", "host": [], "inverted": false, "checked": false, "words": 60, "result": "works"}
+{"id": 538, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 23, "result": "works"}
+{"id": 539, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 35, "liar": true, "result": "works"}
+{"id": 540, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 20, "result": "too fast", "run": "as B", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 541, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 41, "liar": true, "result": "works"}
+{"id": 542, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 543, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 544, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 21, "result": "works"}
+{"id": 545, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 54, "result": "works"}
+{"id": 546, "family": "async", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmptp8i26np/p.rw: this program needs 77 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 547, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 34, "result": "works"}
+{"id": 548, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 30, "result": "works"}
+{"id": 549, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 84, "liar": true, "result": "works"}
+{"id": 550, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 25, "result": "works"}
+{"id": 551, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 52, "result": "works"}
+{"id": 552, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 34, "liar": true, "result": "works"}
+{"id": 553, "family": "clocked", "host": ["f1"], "inverted": false, "checked": true, "words": 39, "liar": true, "result": "works"}
+{"id": 554, "family": "clocked", "host": ["f1"], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpcqc4v4q4/p.rw: this program needs 65 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 555, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 30, "result": "works"}
+{"id": 556, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "too fast", "run": "as A", "why": "8 faults, codes 2717073727170700; core 0 holds f2=1110101000110001, not 1110001011100000; core 1 holds f2=1110101000110001, not 1110001011100000", "slower": "works"}
+{"id": 557, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 558, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 74, "liar": true, "result": "works"}
+{"id": 559, "family": "async", "host": [], "inverted": false, "checked": false, "words": 89, "result": "too fast", "run": "both", "why": "witness heard other bits", "slower": "works"}
+{"id": 560, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 561, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 10, "result": "works"}
+{"id": 562, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 563, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 29, "result": "works"}
+{"id": 564, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 565, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 53, "result": "works"}
+{"id": 566, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": true, "words": 86, "liar": true, "result": "works"}
+{"id": 567, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 568, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 82, "liar": true, "result": "works"}
+{"id": 569, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 52, "result": "works"}
+{"id": 570, "family": "async", "host": [], "inverted": false, "checked": false, "words": 54, "result": "works"}
+{"id": 571, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 45, "liar": true, "result": "works"}
+{"id": 572, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 28, "result": "works"}
+{"id": 573, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 29, "result": "works"}
+{"id": 574, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 575, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 70, "result": "works"}
+{"id": 576, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 577, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 49, "liar": true, "result": "works"}
+{"id": 578, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 579, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 580, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 44, "liar": true, "result": "works"}
+{"id": 581, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 43, "result": "works"}
+{"id": 582, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 51, "result": "works"}
+{"id": 583, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 75, "result": "works"}
+{"id": 584, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 54, "liar": true, "result": "works"}
+{"id": 585, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 586, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 12, "result": "works"}
+{"id": 587, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": true, "words": 70, "liar": true, "result": "works"}
+{"id": 588, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 38, "result": "too fast", "run": "as A", "why": "cores unfinished 0000; core 0 holds f1x0=100101, not 010010; core 1 holds f1x0=100101, not 010010", "slower": "works"}
+{"id": 589, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 59, "result": "works"}
+{"id": 590, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 55, "result": "works"}
+{"id": 591, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 90, "result": "works"}
+{"id": 592, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 593, "family": "async", "host": [], "inverted": false, "checked": false, "words": 89, "result": "works"}
+{"id": 594, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 12, "result": "works"}
+{"id": 595, "family": "async", "host": [], "inverted": false, "checked": true, "words": 89, "liar": true, "result": "works"}
+{"id": 596, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 11, "result": "works"}
+{"id": 597, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 598, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 599, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 51, "result": "works"}
+{"id": 600, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 44, "result": "works"}
+{"id": 601, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 602, "family": "async", "host": [], "inverted": false, "checked": false, "words": 41, "result": "works"}
+{"id": 603, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 10, "result": "works"}
+{"id": 604, "family": "async", "host": [], "inverted": false, "checked": false, "words": 67, "result": "too fast", "run": "as A", "why": "core 0 holds f4=011111, not 000010; core 1 holds f4=011111, not 000010", "slower": "works"}
+{"id": 605, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 606, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 24, "liar": true, "result": "works"}
+{"id": 607, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 43, "liar": true, "result": "works"}
+{"id": 608, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 609, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 46, "result": "works"}
+{"id": 610, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 70, "result": "works"}
+{"id": 611, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 612, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 613, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 17, "liar": true, "result": "works"}
+{"id": 614, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 615, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 15, "result": "works"}
+{"id": 616, "family": "clocked", "host": ["f6"], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmplbym7hgk/p.rw: this program needs 99 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 617, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 618, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 619, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 620, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 46, "result": "works"}
+{"id": 621, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 622, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": false, "words": 86, "result": "works"}
+{"id": 623, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 65, "result": "works"}
+{"id": 624, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 625, "family": "async", "host": [], "inverted": false, "checked": false, "words": 49, "result": "works"}
+{"id": 626, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 627, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "result": "works"}
+{"id": 628, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 29, "liar": true, "result": "works"}
+{"id": 629, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 630, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 13, "result": "works"}
+{"id": 631, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 12, "result": "works"}
+{"id": 632, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 633, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 634, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": false, "words": 86, "result": "works"}
+{"id": 635, "family": "async", "host": [], "inverted": false, "checked": false, "words": 25, "result": "works"}
+{"id": 636, "family": "async", "host": [], "inverted": false, "checked": false, "words": 74, "result": "works"}
+{"id": 637, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "result": "works"}
+{"id": 638, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 34, "result": "works"}
+{"id": 639, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 21, "result": "works"}
+{"id": 640, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 65, "result": "works"}
+{"id": 641, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 642, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 643, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 89, "liar": true, "result": "works"}
+{"id": 644, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "liar": true, "result": "works"}
+{"id": 645, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 17, "result": "works"}
+{"id": 646, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 647, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 648, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 6, "result": "works"}
+{"id": 649, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 650, "family": "async", "host": [], "inverted": false, "checked": false, "words": 66, "result": "works"}
+{"id": 651, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 652, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 653, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 48, "result": "works"}
+{"id": 654, "family": "async", "host": [], "inverted": false, "checked": false, "words": 79, "result": "too fast", "run": "as A", "why": "core 0 holds f3=110001001, not 101100010; core 1 holds f3=110001001, not 101100010", "slower": "works"}
+{"id": 655, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 29, "result": "works"}
+{"id": 656, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "liar": true, "result": "works"}
+{"id": 657, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 9, "result": "works"}
+{"id": 658, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 659, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 32, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; core 0 holds f1y0=00011111, not 10001111; core 1 holds f1y0=00011111, not 10001111", "slower": "works"}
+{"id": 660, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "result": "works"}
+{"id": 661, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 38, "liar": true, "result": "works"}
+{"id": 662, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 62, "result": "works"}
+{"id": 663, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 664, "family": "async", "host": [], "inverted": false, "checked": true, "words": 55, "liar": true, "result": "works"}
+{"id": 665, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 28, "result": "works"}
+{"id": 666, "family": "async", "host": [], "inverted": false, "checked": false, "words": 74, "result": "works"}
+{"id": 667, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 33, "result": "works"}
+{"id": 668, "family": "async", "host": [], "inverted": false, "checked": false, "words": 49, "result": "works"}
+{"id": 669, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 39, "result": "works"}
+{"id": 670, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 23, "result": "works"}
+{"id": 671, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 57, "result": "works"}
+{"id": 672, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 78, "result": "works"}
+{"id": 673, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 674, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "liar": true, "result": "works"}
+{"id": 675, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 13, "liar": true, "result": "works"}
+{"id": 676, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 677, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 678, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 47, "result": "works"}
+{"id": 679, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 44, "liar": true, "result": "works"}
+{"id": 680, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": true, "words": 112, "liar": true, "result": "works"}
+{"id": 681, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 682, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 54, "result": "works"}
+{"id": 683, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 71, "result": "works"}
+{"id": 684, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 45, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 4 faults, codes 0000003727170700; witness heard other bits; device heard other bits; core 0 holds f6=1110000, not 1111100; core 1 holds f6=1110000, not 1111100", "slower": "works"}
+{"id": 685, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 53, "result": "works"}
+{"id": 686, "family": "async", "host": [], "inverted": false, "checked": true, "words": 75, "liar": true, "result": "works"}
+{"id": 687, "family": "async", "host": [], "inverted": false, "checked": false, "words": 74, "result": "works"}
+{"id": 688, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 13, "liar": true, "result": "works"}
+{"id": 689, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], "inverted": false, "checked": false, "result": "does not fit", "why": "/tmp/tmpwzbc_qmj/p.rw: this program needs 67 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 690, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 56, "result": "works"}
+{"id": 691, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 15, "result": "works"}
+{"id": 692, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 693, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], "inverted": false, "checked": false, "result": "does not fit", "why": "/tmp/tmp6h9xw1ve/p.rw: program larger than 128 instructions"}
+{"id": 694, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 695, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 49, "result": "works"}
+{"id": 696, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 697, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 51, "result": "works"}
+{"id": 698, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 699, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 700, "family": "async", "host": [], "inverted": false, "checked": false, "words": 79, "result": "works"}
+{"id": 701, "family": "async", "host": [], "inverted": false, "checked": false, "words": 37, "result": "works"}
+{"id": 702, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 41, "result": "works"}
+{"id": 703, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 23, "liar": true, "result": "works"}
+{"id": 704, "family": "async", "host": [], "inverted": false, "checked": false, "words": 37, "result": "works"}
+{"id": 705, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 706, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 707, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 708, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 19, "result": "works"}
+{"id": 709, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "liar": true, "result": "works"}
+{"id": 710, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 73, "result": "works"}
+{"id": 711, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 712, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 65, "liar": true, "result": "works"}
+{"id": 713, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 714, "family": "async", "host": [], "inverted": false, "checked": false, "words": 66, "result": "works"}
+{"id": 715, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 49, "result": "works"}
+{"id": 716, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 47, "result": "works"}
+{"id": 717, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 718, "family": "async", "host": [], "inverted": false, "checked": false, "words": 49, "result": "works"}
+{"id": 719, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 23, "result": "works"}
+{"id": 720, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 721, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 55, "liar": true, "result": "works"}
+{"id": 722, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "result": "works"}
+{"id": 723, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 33, "liar": true, "result": "works"}
+{"id": 724, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 725, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 726, "family": "async", "host": [], "inverted": false, "checked": false, "words": 30, "result": "works"}
+{"id": 727, "family": "async", "host": [], "inverted": false, "checked": true, "words": 92, "liar": true, "result": "works"}
+{"id": 728, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 729, "family": "async", "host": [], "inverted": false, "checked": true, "words": 104, "liar": true, "result": "works"}
+{"id": 730, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 53, "result": "works"}
+{"id": 731, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 732, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 45, "liar": true, "result": "works"}
+{"id": 733, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 734, "family": "async", "host": [], "inverted": false, "checked": false, "words": 25, "result": "works"}
+{"id": 735, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 47, "liar": true, "result": "works"}
+{"id": 736, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 6, "result": "works"}
+{"id": 737, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 738, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 29, "result": "works"}
+{"id": 739, "family": "async", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 740, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 34, "liar": true, "result": "works"}
+{"id": 741, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 18, "liar": true, "result": "works"}
+{"id": 742, "family": "async", "host": [], "inverted": false, "checked": true, "words": 61, "liar": true, "result": "works"}
+{"id": 743, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 12, "liar": true, "result": "works"}
+{"id": 744, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 28, "liar": true, "result": "works"}
+{"id": 745, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "result": "works"}
+{"id": 746, "family": "async", "host": [], "inverted": false, "checked": true, "words": 117, "liar": true, "result": "works"}
+{"id": 747, "family": "async", "host": [], "inverted": false, "checked": false, "words": 32, "result": "works"}
+{"id": 748, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 76, "result": "works"}
+{"id": 749, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 64, "result": "too fast", "run": "as A", "why": "cores unfinished 0000; 4 faults, codes 0000003727170700; witness heard other bits; device heard other bits; core 0 holds f4x0=10101, not 01010; core 1 holds f4x0=10101, not 01010", "slower": "works"}
+{"id": 750, "family": "async", "host": [], "inverted": false, "checked": false, "words": 67, "result": "too fast", "run": "as A", "why": "core 0 holds f4=010011, not 010100; core 1 holds f4=010011, not 010100", "slower": "works"}
+{"id": 751, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 62, "liar": true, "result": "works"}
+{"id": 752, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 753, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "liar": true, "result": "works"}
+{"id": 754, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 81, "result": "works"}
+{"id": 755, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 64, "result": "works"}
+{"id": 756, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 86, "liar": true, "result": "works"}
+{"id": 757, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "liar": true, "result": "works"}
+{"id": 758, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 7, "result": "works"}
+{"id": 759, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": true, "words": 81, "liar": true, "result": "works"}
+{"id": 760, "family": "async", "host": [], "inverted": false, "checked": true, "words": 75, "liar": true, "result": "works"}
+{"id": 761, "family": "async", "host": [], "inverted": false, "checked": true, "words": 75, "liar": true, "result": "works"}
+{"id": 762, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "liar": true, "result": "works"}
+{"id": 763, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 764, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 23, "liar": true, "result": "works"}
+{"id": 765, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "liar": true, "result": "works"}
+{"id": 766, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 23, "liar": true, "result": "works"}
+{"id": 767, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 59, "result": "works"}
+{"id": 768, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 51, "liar": true, "result": "works"}
+{"id": 769, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 770, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 70, "result": "works"}
+{"id": 771, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 772, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 30, "result": "works"}
+{"id": 773, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 37, "result": "works"}
+{"id": 774, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 54, "result": "works"}
+{"id": 775, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 70, "result": "works"}
+{"id": 776, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 55, "result": "works"}
+{"id": 777, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 29, "result": "works"}
+{"id": 778, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 18, "result": "works"}
+{"id": 779, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 780, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 39, "result": "works"}
+{"id": 781, "family": "async", "host": [], "inverted": false, "checked": false, "words": 46, "result": "works"}
+{"id": 782, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 21, "result": "works"}
+{"id": 783, "family": "async", "host": [], "inverted": false, "checked": false, "words": 89, "result": "works"}
+{"id": 784, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 785, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 786, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 92, "result": "works"}
+{"id": 787, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "result": "works"}
+{"id": 788, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 25, "result": "works"}
+{"id": 789, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 82, "result": "works"}
+{"id": 790, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 791, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 98, "liar": true, "result": "works"}
+{"id": 792, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 24, "result": "works"}
+{"id": 793, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 69, "result": "works"}
+{"id": 794, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmps4velw3h/p.rw: this program needs 98 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 795, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 796, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": true, "words": 34, "liar": true, "result": "works"}
+{"id": 797, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 33, "result": "works"}
+{"id": 798, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 799, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 800, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 37, "liar": true, "result": "works"}
+{"id": 801, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "result": "works"}
+{"id": 802, "family": "async", "host": [], "inverted": false, "checked": true, "words": 75, "liar": true, "result": "works"}
+{"id": 803, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5", "p6"], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpfrrteojm/p.rw: this program needs 75 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 804, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 18, "liar": true, "result": "works"}
+{"id": 805, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 806, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 33, "result": "works"}
+{"id": 807, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 47, "liar": true, "result": "works"}
+{"id": 808, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 809, "family": "async", "host": [], "inverted": false, "checked": false, "words": 103, "result": "works"}
+{"id": 810, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 17, "result": "works"}
+{"id": 811, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": true, "words": 35, "liar": true, "result": "works"}
+{"id": 812, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 40, "result": "works"}
+{"id": 813, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 814, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 43, "result": "works"}
+{"id": 815, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 816, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 16, "liar": true, "result": "works"}
+{"id": 817, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 818, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 25, "result": "works"}
+{"id": 819, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 820, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 821, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 822, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 823, "family": "async", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 824, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 29, "liar": true, "result": "works"}
+{"id": 825, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 826, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 20, "result": "works"}
+{"id": 827, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 85, "result": "works"}
+{"id": 828, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 26, "result": "works"}
+{"id": 829, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 43, "result": "works"}
+{"id": 830, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 11, "result": "works"}
+{"id": 831, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 32, "result": "works"}
+{"id": 832, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 833, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 64, "liar": true, "result": "works"}
+{"id": 834, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 35, "liar": true, "result": "works"}
+{"id": 835, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 37, "result": "works"}
+{"id": 836, "family": "async", "host": ["p0", "p1", "p2", "p3"], "inverted": false, "checked": false, "words": 77, "result": "works"}
+{"id": 837, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 838, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 839, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 22, "result": "works"}
+{"id": 840, "family": "clocked", "host": ["f3"], "inverted": false, "checked": true, "words": 33, "result": "works"}
+{"id": 841, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 54, "result": "works"}
+{"id": 842, "family": "clocked", "host": ["f2"], "inverted": false, "checked": true, "words": 34, "result": "too fast", "run": "as A", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 843, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 844, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 845, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 44, "result": "works"}
+{"id": 846, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 847, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 21, "result": "works"}
+{"id": 848, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 849, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 12, "result": "works"}
+{"id": 850, "family": "async", "host": ["p0", "p1", "p2"], "inverted": false, "checked": false, "words": 59, "result": "works"}
+{"id": 851, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 852, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 853, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 83, "result": "works"}
+{"id": 854, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 26, "result": "works"}
+{"id": 855, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 856, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 104, "result": "works"}
+{"id": 857, "family": "async", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 858, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 47, "liar": true, "result": "works"}
+{"id": 859, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 65, "result": "works"}
+{"id": 860, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "liar": true, "result": "works"}
+{"id": 861, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 31, "liar": true, "result": "works"}
+{"id": 862, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 78, "liar": true, "result": "works"}
+{"id": 863, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 864, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 21, "result": "works"}
+{"id": 865, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 26, "liar": true, "result": "works"}
+{"id": 866, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 867, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 868, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 26, "result": "works"}
+{"id": 869, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 870, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": false, "words": 103, "result": "works"}
+{"id": 871, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 46, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 28 faults, codes 2717073727170700; witness heard other bits; device heard other bits; core 0 holds f0=0111101010000010, not 1011110101000001; core 1 holds f0=0111101010000010, not 1011110101000001", "slower": "works"}
+{"id": 872, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 36, "result": "works"}
+{"id": 873, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 75, "result": "works"}
+{"id": 874, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 875, "family": "clocked", "host": ["f2"], "inverted": false, "checked": true, "words": 30, "result": "works"}
+{"id": 876, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 32, "result": "works"}
+{"id": 877, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 46, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits; core 0 holds f4=0011011101000101, not 1001101110100010; core 1 holds f4=0011011101000101, not 1001101110100010", "slower": "works"}
+{"id": 878, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 40, "liar": true, "result": "works"}
+{"id": 879, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 880, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 32, "result": "works"}
+{"id": 881, "family": "async", "host": [], "inverted": false, "checked": false, "words": 27, "result": "works"}
+{"id": 882, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 66, "result": "works"}
+{"id": 883, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 20, "result": "works"}
+{"id": 884, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 79, "result": "works"}
+{"id": 885, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 12, "result": "works"}
+{"id": 886, "family": "async", "host": [], "inverted": false, "checked": false, "words": 75, "result": "works"}
+{"id": 887, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 27, "result": "works"}
+{"id": 888, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 889, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 42, "liar": true, "result": "works"}
+{"id": 890, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 56, "result": "works"}
+{"id": 891, "family": "async", "host": [], "inverted": false, "checked": false, "words": 46, "result": "works"}
+{"id": 892, "family": "async", "host": [], "inverted": false, "checked": true, "words": 37, "liar": true, "result": "works"}
+{"id": 893, "family": "biphase", "host": [], "inverted": true, "checked": false, "words": 10, "result": "works"}
+{"id": 894, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": true, "words": 104, "liar": true, "result": "works"}
+{"id": 895, "family": "interval", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 896, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 897, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 898, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 26, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 12 faults, codes 2717073727170700; witness heard other bits; device heard other bits; core 0 holds f4=0000, not 1000; core 1 holds f4=0000, not 1000", "slower": "works"}
+{"id": 899, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 900, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 26, "result": "works"}
+{"id": 901, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpnde173eh/p.rw: this program needs 74 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 902, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 57, "result": "works"}
+{"id": 903, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 29, "result": "works"}
+{"id": 904, "family": "async", "host": [], "inverted": false, "checked": true, "words": 61, "liar": true, "result": "works"}
+{"id": 905, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 11, "result": "works"}
+{"id": 906, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 907, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 908, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 25, "liar": true, "result": "works"}
+{"id": 909, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 910, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 91, "liar": true, "result": "works"}
+{"id": 911, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": true, "words": 114, "liar": true, "result": "works"}
+{"id": 912, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 12, "liar": true, "result": "works"}
+{"id": 913, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": true, "words": 87, "liar": true, "result": "works"}
+{"id": 914, "family": "clocked", "host": ["f2"], "inverted": false, "checked": true, "words": 59, "result": "works"}
+{"id": 915, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": true, "words": 89, "liar": true, "result": "works"}
+{"id": 916, "family": "clocked", "host": ["f6"], "inverted": false, "checked": true, "words": 75, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits; core 0 holds f1y0=11101111, not 11110111; core 1 holds f1y0=11101111, not 11110111", "slower": "works"}
+{"id": 917, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 35, "result": "works"}
+{"id": 918, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 29, "liar": true, "result": "works"}
+{"id": 919, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": false, "words": 35, "result": "works"}
+{"id": 920, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 26, "result": "works"}
+{"id": 921, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 922, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 79, "result": "works"}
+{"id": 923, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 17, "result": "works"}
+{"id": 924, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4", "p5"], "inverted": false, "checked": true, "words": 104, "result": "too fast", "run": "as A", "why": "cores unfinished 0000; 4 faults, codes 0000003727170700; core 0 holds f2=1001011, not 0000000; core 1 holds f2=1001011, not 0000000", "slower": "works"}
+{"id": 925, "family": "interval", "host": ["f1"], "inverted": true, "checked": false, "words": 25, "result": "works"}
+{"id": 926, "family": "async", "host": [], "inverted": false, "checked": true, "words": 74, "liar": true, "result": "works"}
+{"id": 927, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpn1a3wvdq/p.rw: this program needs 68 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 928, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 51, "liar": true, "result": "works"}
+{"id": 929, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 930, "family": "slots", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpnz2su0lj/p.rw: this program needs 66 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 931, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 53, "result": "works"}
+{"id": 932, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 33, "result": "works"}
+{"id": 933, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 934, "family": "biphase", "host": ["f2"], "inverted": true, "checked": false, "words": 27, "result": "works"}
+{"id": 935, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 61, "result": "works"}
+{"id": 936, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 14, "result": "works"}
+{"id": 937, "family": "clocked", "host": [], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpbdo5r0i6/p.rw: this program needs 79 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 938, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 22, "liar": true, "result": "works"}
+{"id": 939, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 41, "liar": true, "result": "works"}
+{"id": 940, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 70, "result": "works"}
+{"id": 941, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 37, "result": "works"}
+{"id": 942, "family": "async", "host": [], "inverted": false, "checked": true, "words": 17, "liar": true, "result": "works"}
+{"id": 943, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 33, "result": "works"}
+{"id": 944, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 50, "result": "works"}
+{"id": 945, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 52, "result": "works"}
+{"id": 946, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 19, "result": "works"}
+{"id": 947, "family": "clocked", "host": ["f4"], "inverted": false, "checked": true, "result": "does not fit", "why": "/tmp/tmpk4nbztcf/p.rw: this program needs 71 data bits and a core has 64 (fields, checksums and literals all count)"}
+{"id": 948, "family": "async", "host": [], "inverted": false, "checked": true, "words": 17, "liar": true, "result": "works"}
+{"id": 949, "family": "async", "host": [], "inverted": false, "checked": false, "words": 55, "result": "works"}
+{"id": 950, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 40, "result": "works"}
+{"id": 951, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "liar": true, "result": "works"}
+{"id": 952, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 953, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 31, "result": "works"}
+{"id": 954, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 33, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; 12 faults, codes 2717073727170700; core 0 holds f2=01010, not 00101; core 1 holds f2=01010, not 00101", "slower": "works"}
+{"id": 955, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 956, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 52, "result": "works"}
+{"id": 957, "family": "async", "host": [], "inverted": false, "checked": true, "words": 55, "liar": true, "result": "works"}
+{"id": 958, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 31, "result": "works"}
+{"id": 959, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 24, "result": "too fast", "run": "as A", "why": "witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 960, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 15, "result": "works"}
+{"id": 961, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 42, "liar": true, "result": "works"}
+{"id": 962, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 53, "result": "works"}
+{"id": 963, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 22, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 964, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 8, "result": "works"}
+{"id": 965, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 43, "result": "works"}
+{"id": 966, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 75, "result": "works"}
+{"id": 967, "family": "async", "host": [], "inverted": false, "checked": false, "words": 74, "result": "too fast", "run": "both", "why": "witness heard other bits", "slower": "works"}
+{"id": 968, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 22, "result": "works"}
+{"id": 969, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 54, "result": "works"}
+{"id": 970, "family": "interval", "host": [], "inverted": false, "checked": true, "words": 27, "liar": true, "result": "works"}
+{"id": 971, "family": "async", "host": ["p0", "p1"], "inverted": false, "checked": false, "words": 38, "result": "works"}
+{"id": 972, "family": "interval", "host": [], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 973, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 48, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits; core 0 holds f2=0111111, not 0011111; core 1 holds f2=0111111, not 0011111", "slower": "works"}
+{"id": 974, "family": "slots", "host": [], "inverted": false, "checked": true, "words": 64, "result": "works"}
+{"id": 975, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 976, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 28, "result": "works"}
+{"id": 977, "family": "async", "host": [], "inverted": false, "checked": false, "words": 89, "result": "works"}
+{"id": 978, "family": "async", "host": [], "inverted": false, "checked": false, "words": 13, "result": "works"}
+{"id": 979, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 6, "result": "works"}
+{"id": 980, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 17, "result": "works"}
+{"id": 981, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 39, "result": "works"}
+{"id": 982, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 42, "result": "too fast", "run": "as B", "why": "cores unfinished 0000; witness heard other bits; device heard other bits", "slower": "works"}
+{"id": 983, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 23, "result": "works"}
+{"id": 984, "family": "slots", "host": ["f6"], "inverted": false, "checked": true, "words": 86, "result": "works"}
+{"id": 985, "family": "biphase", "host": [], "inverted": false, "checked": false, "words": 10, "result": "works"}
+{"id": 986, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 34, "result": "works"}
+{"id": 987, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 25, "result": "works"}
+{"id": 988, "family": "biphase", "host": [], "inverted": false, "checked": true, "words": 32, "result": "works"}
+{"id": 989, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 16, "result": "works"}
+{"id": 990, "family": "async", "host": [], "inverted": false, "checked": true, "words": 44, "liar": true, "result": "works"}
+{"id": 991, "family": "clocked", "host": [], "inverted": false, "checked": false, "words": 10, "result": "works"}
+{"id": 992, "family": "biphase", "host": ["f1"], "inverted": true, "checked": false, "words": 15, "result": "works"}
+{"id": 993, "family": "async", "host": [], "inverted": false, "checked": false, "words": 75, "result": "works"}
+{"id": 994, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": true, "words": 86, "liar": true, "result": "works"}
+{"id": 995, "family": "slots", "host": [], "inverted": false, "checked": false, "words": 56, "result": "works"}
+{"id": 996, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 39, "liar": true, "result": "works"}
+{"id": 997, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 68, "result": "works"}
+{"id": 998, "family": "clocked", "host": [], "inverted": false, "checked": true, "words": 55, "liar": true, "result": "works"}
+{"id": 999, "family": "async", "host": ["p0", "p1", "p2", "p3", "p4"], "inverted": false, "checked": false, "words": 94, "result": "works"}

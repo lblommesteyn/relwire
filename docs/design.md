@@ -142,6 +142,7 @@ it or against something written independently.
 | Does it work with hardware we did not build? | The RTL, in a simulator that pauses each tick, writes to and reads from an Arduino Uno's I2C peripheral over real wires. This is logic only, not speed. [Try it](../host/uno/README.md) |
 | Is the timing met? | A certificate computes the worst case of every constraint on every path. It is itself tested against measured gaps from random programs. |
 | Does the netlist match the RTL? | Every output pin, every cycle, compared in CI on the hardened netlist. |
+| Does it run protocols nobody planned for? | 1,000 invented at random after the freeze, each as both sides against an independent device: 906 work, 64 fail only at full speed, 30 do not fit, none fail otherwise ([details](../verification/invented/README.md)). |
 | Does arbitration really pick one message? | Lean 4 proof, for messages of any length under stated assumptions. |
 | Can a sniffer ever drive? | Yosys induction proof on the core: with no roles, output enables stay off. |
 | Would the tests notice a bug? | Bugs planted in the RTL, compiler and certificates are caught. |
