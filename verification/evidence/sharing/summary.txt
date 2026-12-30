@@ -1,0 +1,61 @@
+906 protocols that work; 896 counted; left out: [(89, 'full B: witness'), (216, 'full B: witness'), (240, 'shared: chip 1 memory'), (350, 'full B: witness'), (440, 'full B: witness'), (455, 'full B: halted=0 clash=0 events=24'), (506, 'full B: witness'), (671, 'full B: witness'), (825, 'shared: chip 0 memory'), (864, 'full B: witness')]
+lean pairs that failed, so one side or both stayed full: 81
+shared program: median 29 words, 32 before optimizing
+
+all (896): bits compared with shared
+  two full (listener muted)        median 1.65   middle 80% 1.54 to 1.75   all together 1.63   bigger than shared in 896 of 896
+  three full                       median 2.35   middle 80% 2.13 to 2.50   all together 2.29   bigger than shared in 896 of 896
+  two lean, no listener            median 1.58   middle 80% 1.14 to 1.68   all together 1.44   bigger than shared in 893 of 896
+  A alone, lean                    median 0.81   middle 80% 0.56 to 0.92   all together 0.74   bigger than shared in 0 of 896
+  B alone, lean                    median 0.74   middle 80% 0.58 to 0.83   all together 0.70   bigger than shared in 0 of 896
+
+both sides send (666): bits compared with shared
+  two full (listener muted)        median 1.65   middle 80% 1.53 to 1.77   all together 1.63   bigger than shared in 666 of 666
+  three full                       median 2.34   middle 80% 2.13 to 2.51   all together 2.29   bigger than shared in 666 of 666
+  two lean, no listener            median 1.55   middle 80% 1.14 to 1.69   all together 1.44   bigger than shared in 663 of 666
+  A alone, lean                    median 0.78   middle 80% 0.56 to 0.88   all together 0.74   bigger than shared in 0 of 666
+  B alone, lean                    median 0.76   middle 80% 0.57 to 0.84   all together 0.71   bigger than shared in 0 of 666
+
+only A sends (230): bits compared with shared
+  two full (listener muted)        median 1.66   middle 80% 1.54 to 1.69   all together 1.60   bigger than shared in 230 of 230
+  three full                       median 2.40   middle 80% 2.17 to 2.46   all together 2.28   bigger than shared in 230 of 230
+  two lean, no listener            median 1.62   middle 80% 1.17 to 1.66   all together 1.44   bigger than shared in 230 of 230
+  A alone, lean                    median 0.92   middle 80% 0.55 to 0.92   all together 0.77   bigger than shared in 0 of 230
+  B alone, lean                    median 0.74   middle 80% 0.60 to 0.77   all together 0.67   bigger than shared in 0 of 230
+
+clocked (439): bits compared with shared
+  two full (listener muted)        median 1.67   middle 80% 1.62 to 1.76   all together 1.66   bigger than shared in 439 of 439
+  three full                       median 2.40   middle 80% 2.28 to 2.52   all together 2.37   bigger than shared in 439 of 439
+  two lean, no listener            median 1.61   middle 80% 1.48 to 1.70   all together 1.59   bigger than shared in 439 of 439
+  A alone, lean                    median 0.81   middle 80% 0.74 to 0.92   all together 0.81   bigger than shared in 0 of 439
+  B alone, lean                    median 0.77   middle 80% 0.73 to 0.85   all together 0.78   bigger than shared in 0 of 439
+
+async (163): bits compared with shared
+  two full (listener muted)        median 1.53   middle 80% 1.50 to 1.56   all together 1.53   bigger than shared in 163 of 163
+  three full                       median 2.15   middle 80% 2.09 to 2.20   all together 2.14   bigger than shared in 163 of 163
+  two lean, no listener            median 1.14   middle 80% 1.08 to 1.28   all together 1.15   bigger than shared in 163 of 163
+  A alone, lean                    median 0.55   middle 80% 0.52 to 0.64   all together 0.57   bigger than shared in 0 of 163
+  B alone, lean                    median 0.58   middle 80% 0.55 to 0.64   all together 0.59   bigger than shared in 0 of 163
+
+biphase (97): bits compared with shared
+  two full (listener muted)        median 1.62   middle 80% 1.57 to 1.68   all together 1.62   bigger than shared in 97 of 97
+  three full                       median 2.31   middle 80% 2.23 to 2.50   all together 2.33   bigger than shared in 97 of 97
+  two lean, no listener            median 1.62   middle 80% 1.52 to 1.68   all together 1.59   bigger than shared in 97 of 97
+  A alone, lean                    median 0.76   middle 80% 0.76 to 0.92   all together 0.81   bigger than shared in 0 of 97
+  B alone, lean                    median 0.76   middle 80% 0.69 to 0.89   all together 0.78   bigger than shared in 0 of 97
+
+slots (95): bits compared with shared
+  two full (listener muted)        median 1.73   middle 80% 1.61 to 1.85   all together 1.72   bigger than shared in 95 of 95
+  three full                       median 2.29   middle 80% 2.09 to 2.54   all together 2.30   bigger than shared in 95 of 95
+  two lean, no listener            median 1.54   middle 80% 1.27 to 1.65   all together 1.51   bigger than shared in 92 of 95
+  A alone, lean                    median 0.84   middle 80% 0.70 to 0.92   all together 0.83   bigger than shared in 0 of 95
+  B alone, lean                    median 0.68   middle 80% 0.55 to 0.77   all together 0.68   bigger than shared in 0 of 95
+
+interval (102): bits compared with shared
+  two full (listener muted)        median 1.66   middle 80% 1.63 to 1.66   all together 1.64   bigger than shared in 102 of 102
+  three full                       median 2.40   middle 80% 2.34 to 2.40   all together 2.36   bigger than shared in 102 of 102
+  two lean, no listener            median 1.64   middle 80% 1.60 to 1.66   all together 1.63   bigger than shared in 102 of 102
+  A alone, lean                    median 0.92   middle 80% 0.86 to 0.92   all together 0.91   bigger than shared in 0 of 102
+  B alone, lean                    median 0.74   middle 80% 0.71 to 0.74   all together 0.72   bigger than shared in 0 of 102
+
+fit in 128 words: shared 896, two full 831, three full 713, two lean 874

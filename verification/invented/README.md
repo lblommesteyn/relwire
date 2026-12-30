@@ -29,6 +29,10 @@ one run, nothing dropped. The RTL is the one in the submission.
   At or below it, 400 of the 406 that fit work.
 * A device that sent one wrong bit under a checksum was caught in 250 of 250 tries.
 * The median program is 31 instructions, the longest 119.
+* The draw sent each protocol one message. Afterwards we sent each of the 906 ten
+  more ([`more_messages.py`](more_messages.py)): 898 pass every one. The other 8 are
+  clocked protocols above 500 kbit/s that fail for some messages, and every failure
+  works five times slower. They sit right at the speed limit.
 
 Every result, the beacon's answer and the printed summary are in
 [`../evidence/invented`](../evidence/invented). Repeat it with the `randomness` in

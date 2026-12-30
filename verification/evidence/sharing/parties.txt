@@ -1,0 +1,4 @@
+378 protocols, 378 counted; left out: []
+  2 parties, one full program each median 1.76   middle 80% 1.66 to 1.81   all together 1.74   bigger than shared in 378 of 378
+  3 parties, one full program each median 2.43   middle 80% 2.13 to 2.55   all together 2.37   bigger than shared in 378 of 378
+  4 parties, one full program each median 3.07   middle 80% 2.60 to 3.29   all together 2.99   bigger than shared in 378 of 378
