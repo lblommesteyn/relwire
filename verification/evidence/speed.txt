@@ -1,0 +1,5 @@
+spi: 8.0 ticks per bit, 568 kbit/s at 50 MHz
+manchester 5: 0 of 200
+manchester: 13.0 ticks per bit, 350 kbit/s at 50 MHz
+uart 4: 0 of 200
+uart: 6.0 ticks per bit, 758 kbit/s at 50 MHz

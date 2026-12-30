@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RelWire: run the chip in your browser</title>
+<!-- SPDX-License-Identifier: Apache-2.0. Built by web/build.sh from web/page.html: edit that one. -->
+<style>
+:root { --bg:#070a12; --panel:#0e1320; --line:#1e2638; --ink:#f3f5fa; --soft:#b9c3d8; --dim:#8390ab; --free:#5c6b8e;
+  --c0:#7fb2ff; --c1:#ffa36b; --c2:#7be5a8; --c3:#ff8db8; --red:#ff6a60; --mono:ui-monospace,Menlo,Consolas,monospace; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { max-width:1160px; margin:0 auto; padding:34px 24px 72px; }
+h1 { font-size:clamp(29px,4.2vw,44px); line-height:1.08; letter-spacing:-.025em; margin:0 0 14px; font-weight:650; text-wrap:balance; }
+h2 { font-size:19px; font-weight:620; margin:0 0 4px; letter-spacing:-.01em; }
+p { margin:0; } .lead { color:var(--soft); font-size:18px; max-width:84ch; } .note { color:var(--dim); font-size:14.5px; max-width:104ch; }
+a { color:var(--c0); }
+button, select { font:inherit; color:inherit; }
+button { cursor:pointer; }
+:focus-visible { outline:2px solid var(--c0); outline-offset:2px; }
+#tabs { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 10px; }
+#tabs button { background:none; border:1px solid var(--line); border-radius:9px; padding:7px 14px; color:var(--soft); }
+#tabs button:hover { border-color:var(--free); color:var(--ink); }
+#tabs button[aria-pressed=true] { background:var(--ink); border-color:var(--ink); color:var(--bg); font-weight:600; }
+section { margin-top:36px; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+#stage { margin-top:14px; padding:16px 18px 14px; }
+#wave { display:block; width:100%; touch-action:none; cursor:ew-resize; }
+#wave text { font-family:var(--mono); }
+.bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px; }
+.btn { background:#182035; border:1px solid #2a3550; border-radius:9px; padding:7px 15px; }
+.btn:hover { background:#202a44; }
+#play { background:var(--ink); color:var(--bg); border-color:var(--ink); font-weight:600; min-width:88px; }
+.btn.short { border-color:#6e3234; color:#ffb3ad; background:#23151b; }
+#clock { font-family:var(--mono); font-size:13.5px; color:var(--dim); margin-left:auto; font-variant-numeric:tabular-nums; }
+#verdict { display:flex; gap:11px; align-items:baseline; margin-top:14px; padding-top:13px; border-top:1px solid var(--line); min-height:52px; }
+#verdict i { flex:none; width:9px; height:9px; border-radius:50%; background:var(--c2); }
+#verdict.bad i { background:var(--red); } #verdict.wait i { background:var(--free); }
+#cores { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:16px; }
+.core { padding:14px 15px 15px; border-top:3px solid var(--c); min-width:0; }
+.core h3 { margin:0 0 9px; font-size:15px; font-weight:620; color:var(--c); }
+.core select { width:100%; background:#182035; border:1px solid #2a3550; border-radius:8px; padding:7px 9px; }
+.core .now { font-size:14px; color:var(--dim); min-height:44px; margin-top:10px; line-height:1.45; }
+.core .now.on { color:var(--ink); }
+.f { margin-top:11px; } .f > span { display:block; font-size:13.5px; color:var(--dim); margin-bottom:4px; }
+.bits { display:flex; flex-wrap:wrap; gap:3px; }
+.bits button { width:21px; height:25px; padding:0; border:1px solid #2a3550; border-radius:5px; background:#131a2b; font:13.5px var(--mono); color:var(--soft); }
+.bits button:hover { border-color:var(--c); } .bits button.one { background:color-mix(in srgb,var(--c) 24%,#131a2b); color:var(--ink); }
+.two { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:28px; align-items:start; }
+.scroll { overflow:auto; max-height:560px; margin-top:14px; }
+table { border-collapse:collapse; width:100%; font-size:14.5px; }
+th { font-weight:500; color:var(--dim); font-size:13px; text-align:left; }
+#prog th { position:sticky; top:0; background:var(--panel); z-index:1; }
+th, td { padding:5px 10px; border-bottom:1px solid #161d2d; }
+#prog td:first-child { color:var(--free); font:12.5px var(--mono); text-align:right; width:40px; }
+#prog td.op { color:var(--soft); } #prog td.op.in { padding-left:28px; box-shadow:inset 14px 0 0 -12px #2a3550; }
+#prog .k { width:44px; text-align:center; padding:0; }
+#prog .k b { display:inline-grid; place-items:center; width:26px; height:22px; border-radius:6px; }
+#prog .k b::after { content:""; width:9px; height:9px; border-radius:50%; border:1.5px solid #3a4663; }
+#prog .k b.own::after { background:var(--c); border-color:var(--c); }
+#prog .k b.none::after { width:4px; height:4px; border:0; background:#2a3550; }
+#prog .k b.at { background:color-mix(in srgb,var(--c) 34%,transparent); }
+#heard { margin-top:14px; } #heard td, #heard th { padding:9px 12px; vertical-align:top; }
+#heard .v { font:13.5px/1.5 var(--mono); overflow-wrap:anywhere; } #heard .said { color:var(--c); } #heard .miss { color:var(--red); }
+.key { display:flex; flex-wrap:wrap; gap:6px 18px; color:var(--dim); font-size:13.5px; margin-top:10px; }
+.key span::before { content:""; display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:7px; background:var(--soft); }
+.key span.w::before { background:none; border:1.5px solid var(--free); }
+footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); }
+footer .note + .note { margin-top:8px; }
+@media (max-width:900px) { #cores { grid-template-columns:repeat(2,1fr); } .two { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:520px) { main { padding:32px 14px 56px; } #cores { grid-template-columns:1fr; } .core .now { min-height:0; } #clock { margin-left:0; width:100%; } .panel { border-radius:11px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>One program. Every side of the conversation.</h1>
+  <p class="lead">This is the RelWire chip, running in your browser. All four cores run the same program, and each one plays its own part. Swap the parts, change the message, or short a wire and see who notices.</p>
+  <div id="tabs" role="group" aria-label="Protocol"></div>
+  <p class="note" id="about"></p>
+
+  <div class="panel" id="stage">
+    <svg id="wave" role="img" aria-label="The wires over time, coloured by the core driving them"></svg>
+    <div class="bar"><button class="btn" id="play">Play</button><span id="shorts" class="bar" style="margin:0"></span><span id="clock"></span></div>
+    <div id="verdict" aria-live="polite"><i></i><p></p></div>
+  </div>
+
+  <section>
+    <h2>The four cores</h2>
+    <p class="note">Pick a part for each one. Click a bit to flip it.</p>
+    <div id="cores"></div>
+  </section>
+
+  <section class="two">
+    <div>
+      <h2>The one program they share</h2>
+      <p class="note" id="size"></p>
+      <div class="key"><span>this core does it</span><span class="w">this core watches for it</span></div>
+      <div class="panel scroll" id="progbox" tabindex="0" role="region" aria-label="Program"><table id="prog"></table></div>
+    </div>
+    <div>
+      <h2>What each core ended up with</h2>
+      <p class="note">Coloured bits are the ones that core sent. The rest it read off the wires.</p>
+      <div class="panel scroll"><table id="heard"></table></div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="note">The page runs the chip's own Verilog, compiled to WebAssembly, and loads each program through the chip's pins. It gives the same result as a second simulator on every wire, every tick, in <!--RUNS--> test runs. A run here covers one message, slowed down so you can watch it.</p>
+    <p class="note"><a href="https://github.com/lblommesteyn/relwire">Code and write-up</a> · <a href="https://github.com/lblommesteyn/relwire/blob/master/docs/design.md">How it works</a> · <a href="https://github.com/lblommesteyn/relwire/blob/master/docs/new-protocol.md">Write your own protocol</a></p>
+  </footer>
+</main>
+<script type="module">
+/*CHIP*/
+const PROGRAMS = /*PROGRAMS*/null;
+const WASM = "/*WASM*/";
+
+const $ = s => document.querySelector(s), COL = ['#7fb2ff', '#ffa36b', '#7be5a8', '#ff8db8'], TICK = 0.22;
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const xor = s => String([...s].filter(b => b === '1').length % 2);
+const L = {label: 'Listener', roles: []};
+
+const SCENES = [
+  {tab: 'A made-up protocol', program: 'tutorial',
+    about: 'Two wires, invented for this demo. One side asks a 4-bit question, the other answers, and a check bit covers both.',
+    parts: [{label: 'Asks', roles: ['controller']}, {label: 'Answers', roles: ['device']}, {label: 'Does both', roles: ['controller', 'device']}, L],
+    names: {ask: 'Question', answer: 'Answer', par: 'Check bit'},
+    cores: [[0, {ask: '1010'}], [1, {answer: '0110'}], [3], [3]]},
+  {tab: 'I2C', program: 'i2c_ns',
+    about: 'How a processor talks to small chips like temperature sensors. The controller sends an address and a byte, and the target acknowledges each one by pulling the wire low.',
+    parts: [{label: 'Controller', roles: ['controller']}, {label: 'Target', roles: ['target']}, L],
+    names: {addr: 'Address and write bit', ack: 'Acknowledge', data: 'Data', ack2: 'Acknowledge 2'},
+    cores: [[0, {addr: '10100110', data: '01011101'}], [1, {ack: '0', ack2: '0'}], [2], [2]]},
+  {tab: 'I2C, two talk at once', program: 'i2c_ns',
+    about: 'Same program as before, but two cores start sending at the same moment. The first one to send a 1 while the other sends a 0 loses. It lets go and keeps listening.',
+    parts: [{label: 'Controller', roles: ['controller']}, {label: 'Target', roles: ['target']}, L],
+    names: {addr: 'Address and write bit', ack: 'Acknowledge', data: 'Data', ack2: 'Acknowledge 2'},
+    cores: [[0, {addr: '10100110', data: '01011101'}], [0, {addr: '10010110', data: '11110000'}], [1, {ack: '0', ack2: '0'}], [2]]},
+  {tab: 'SWD', program: 'swd',
+    about: 'How a debugger talks to an ARM chip. The same program can read or write: whichever core plays the data sender decides which way the data goes. Read is 1, write is 0.',
+    parts: [{label: 'Debugger', roles: ['host']}, {label: 'Debugger, sends the data', roles: ['host', 'source']},
+      {label: 'Target', roles: ['target']}, {label: 'Target, sends the data', roles: ['target', 'source']}, L],
+    names: {apndp: 'Port', rnw: 'Read or write', a: 'Register', rpar: 'Request check bit', ack: 'Reply', data: 'Data', par: 'Data check bit'},
+    derive: i => { i.rpar = xor(i.apndp + i.rnw + i.a); }, auto: ['rpar'],
+    cores: [[0, {apndp: '0', rnw: '1', a: '00'}], [3, {ack: '100', data: '11101110001010000000010111010100'}], [4], [4]]},
+  {tab: '1-Wire', program: 'onewire',
+    about: 'One wire carries everything, both ways. The master resets the bus, the device says it is there, then a command goes out and a byte comes back.',
+    parts: [{label: 'Master', roles: ['master']}, {label: 'Device', roles: ['device']}, L],
+    names: {cmd: 'Command', rom: 'Reply'},
+    cores: [[0, {cmd: '11001100'}], [1, {rom: '00010100'}], [2], [2]]},
+  {tab: 'CAN, two talk at once', program: 'can_crc',
+    about: 'The bus inside a car. Two senders start together, the lower ID wins, and the chip works out the checksum itself.',
+    parts: [{label: 'Sender', roles: ['tx']}, {label: 'Receiver', roles: ['rx']}, L],
+    names: {id: 'ID', dlc: 'Length', data: 'Data', crc15: 'Checksum', ack: 'Acknowledge'}, hide: ['stuff'],
+    cores: [[0, {id: '01100110101', dlc: '0001', data: '10110010'}], [0, {id: '01100010101', dlc: '0001', data: '00001111'}], [1, {ack: '0'}], [2]]},
+];
+
+const chip = await loadChip(Uint8Array.from(atob(WASM), c => c.charCodeAt(0)));
+let scene, prog, cores, code, run, short = null, t = 0, playing = false, stamp = 0;
+
+const us = k => { const v = k * TICK; return v < 10 ? `${+v.toFixed(2)} µs` : `${Math.round(v)} µs`; };
+const roleName = id => Object.keys(prog.roles).find(r => prog.roles[r] === id);
+const visible = () => Object.keys(prog.layout).filter(f => !(f in prog.lits) && !(scene.hide ?? []).includes(f));
+
+function fieldAt(addr, ix) {
+  const f = Object.keys(prog.layout).find(f => addr >= prog.layout[f][0] && addr < prog.layout[f][0] + prog.layout[f][1]);
+  if (f in prog.lits) return {f, text: `a fixed ${prog.lits[f]}`};
+  const [base, width] = prog.layout[f], name = scene.names[f] ?? f;
+  return {f, text: width === 1 ? `“${name}”` : ix ? `the next “${name}” bit` : `“${name}” bit ${addr - base + 1}`};
+}
+
+// One line of plain English per instruction. The encoding is at the top of hw/rpm_core.v.
+function decode(w, at) {
+  const op = w >> 20 & 15, owned = !!(w >> 19 & 1), role = w >> 24 & 3, wire = prog.wires[w >> 17 & 3]?.[0], lvl = w >> 16 & 1;
+  const mode = prog.wires[w >> 17 & 3]?.[1], addr = w >> 7 & 127, ix = w >> 14 & 1, k = prog.consts, hi = lvl ? 'high' : 'low';
+  const d = {op, role: owned ? role : null, text: '', wire};
+  if (op === 1) {
+    const max = k[w >> 10 & 7];
+    d.text = `${wire} goes ${hi}, ${max === 65535 ? `after at least ${us(k[w >> 13 & 7])}` : `within ${us(k[w >> 13 & 7])} to ${us(max)}`}`;
+    d.does = mode === 1 && lvl || mode === 2 && !lvl ? `letting ${wire} go ${hi}` : `taking ${wire} ${hi}`;
+    d.sees = `waiting for ${wire} to go ${hi}`;
+  } else if (op === 2) {
+    const {text} = fieldAt(addr, ix);
+    d.text = `Put ${text} on ${wire}`;
+    d.does = `putting ${text} on ${wire}`;
+    d.sees = `keeping off ${wire}`;
+  } else if (op === 3) {
+    const {f, text} = fieldAt(addr, ix);
+    d.field = f;
+    d.text = `Everyone reads ${text} from ${wire}`;
+    d.does = `checking ${text} on ${wire}`;
+    d.sees = `reading ${text}`;
+  } else if (op === 4) d.text = `Wait ${us(k[w >> 13 & 7])}`, d.sees = 'counting time';
+  else if (op === 6) d.text = `If ${wire} just carried ${w >> 13 & 7} equal bits, add one opposite bit`, d.sees = 'counting equal bits';
+  else if (op === 7) { const {text} = fieldAt(addr, ix); d.text = `Unless ${text} is ${lvl}, skip ${w & 127} steps`; d.sees = 'choosing what happens next'; }
+  else if (op === 8) d.text = `Skip ${w & 1023} steps`, d.sees = 'moving on';
+  else if (op === 9) d.text = `Do the indented steps ${w >> 8 & 255} times`, d.sees = 'starting a loop', d.body = [at + 1, at + (w & 255)];
+  else if (op === 10) d.text = 'Set the checksum’s starting value', d.sees = 'setting up the checksum';
+  else d.text = 'Done', d.sees = 'done';
+  return d;
+}
+
+const partOf = c => scene.parts[cores[c].part];
+const chipCores = fill => cores.map((_, c) => {
+  const roles = partOf(c).roles, inputs = {};
+  for (const [f, [, width]] of Object.entries(prog.layout)) if (!(f in prog.lits)) {
+    const mine = roles.includes(prog.owners[f]);
+    inputs[f] = mine ? cores[c].inputs[f] ?? '0'.repeat(width) : fill.repeat(width);
+  }
+  return {roles, inputs};
+});
+
+// A core that never read a bit still holds what it was loaded with. Loading the
+// opposite and running again shows which bits really came off the wires.
+function record(short) {
+  const opt = {ticks: 12000, short}, r = runChip(chip, prog, chipCores('0'), opt), other = runChip(chip, prog, chipCores('1'), opt);
+  r.got = cores.map((_, c) => Object.fromEntries(visible().map(f => {
+    const a = field(prog, r, c, f), b = field(prog, other, c, f);
+    return [f, [...a].map((x, i) => x === b[i] ? x : '·').join('')];
+  })));
+  return r;
+}
+
+function simulate() {
+  for (let c = 0; c < 4; c++) if (scene.derive && partOf(c).roles.includes(prog.owners[scene.auto[0]])) scene.derive(cores[c].inputs);
+  run = record(short);
+  run.clean = short && record(null);
+  // if a core never finished, stop shortly after the last thing that moved
+  const n = prog.wires.length;
+  if (run.halted.some(h => h < 0)) {
+    let last = 0;
+    for (let k = 1; k < run.ticks; k++) for (let w = 0; w < n; w++) if (run.level[4 * k + w] !== run.level[4 * k - 4 + w]) last = k;
+    run.ticks = Math.min(run.ticks, Math.max(120, Math.round(last * 1.15) + 40));
+  }
+  spans();
+}
+
+// When each field was read: every sample takes one tick, so the core's position says it.
+function spans() {
+  const c = run.halted.indexOf(Math.max(...run.halted));
+  run.spans = [];
+  for (let k = 0; k < run.ticks; k++) {
+    const d = code[run.pc[4 * k + Math.max(0, c)]];
+    if (run.halted[c] >= 0 && k > run.halted[c]) break;
+    if (d?.op !== 3) continue;
+    const s = run.spans.at(-1);
+    if (s?.f === d.field) s.to = k; else run.spans.push({f: d.field, from: k, to: k});
+  }
+  run.spans = run.spans.filter(s => visible().includes(s.f));
+}
+
+let W = 1100;
+const X0 = 74, H = 62, TOP = 34;
+function drawWave() {
+  W = innerWidth < 640 ? 430 : 1100;
+  const n = run.ticks, wires = prog.wires, x = k => X0 + (W - X0 - 8) * k / n, fs = 13;
+  const height = TOP + wires.length * H + 6, y = (w, v) => TOP + w * H + (v === 1 ? 12 : v === 0 ? 46 : 29);
+  let s = '';
+  if (short) s += `<rect x="${x(short.from)}" y="${TOP + short.wire * H + 4}" width="${Math.max(3, x(Math.min(short.to, n)) - x(short.from))}" height="${H - 8}" fill="#ff6a60" opacity=".22"/>`;
+  wires.forEach(([name], w) => { s += `<text x="0" y="${y(w, 2) + 5}" fill="#b9c3d8" font-size="${fs}">${name}</text>`; });
+  for (const [i, sp] of run.spans.entries()) {
+    const pad = Math.min(14, sp.from - (run.spans[i - 1]?.to ?? 0), (run.spans[i + 1]?.from ?? n) - sp.to) / 2;
+    const a = x(sp.from - pad), b = x(sp.to + pad), name = scene.names[sp.f] ?? sp.f, room = (b - a) > name.length * fs * .56;
+    s += `<g><title>${name}</title><rect x="${a}" y="6" width="${Math.max(2, b - a)}" height="20" rx="4" fill="#182035"/>` +
+      (room ? `<text x="${(a + b) / 2}" y="20.5" text-anchor="middle" fill="#b9c3d8" font-size="12">${name}</text>` : '') + '</g>';
+  }
+  let g = '';
+  wires.forEach((_, w) => {
+    let from = 0, prev = null;
+    const key = k => run.level[4 * k + w] * 16 + run.driver[4 * k + w];
+    for (let k = 1; k <= n; k++) if (k === n || key(k) !== key(from)) {
+      const v = run.level[4 * from + w], m = run.driver[4 * from + w], who = [0, 1, 2, 3].filter(c => m >> c & 1);
+      const colour = v === 2 && m ? '#ff6a60' : who.length ? COL[who[0]] : '#5c6b8e';
+      if (prev !== null && prev !== v) g += `<path d="M${x(from)} ${y(w, prev)}V${y(w, v)}" stroke="${colour}"/>`;
+      g += `<path d="M${x(from)} ${y(w, v)}H${x(k)}" stroke="${colour}" ${who.length ? '' : 'stroke-width="1.6"'} ${v === 2 && !m ? 'stroke-dasharray="3 5"' : ''}/>`;
+      if (who.length > 1 && v !== 2) g += `<path d="M${x(from)} ${y(w, v)}H${x(k)}" stroke="${COL[who[1]]}" stroke-dasharray="6 6"/>`;
+      prev = v;
+      from = k;
+    }
+  });
+  s += `<defs><clipPath id="past"><rect id="clip" x="0" y="0" width="0" height="${height}"/></clipPath></defs>` +
+    `<g fill="none" stroke-width="2.6" stroke-linecap="square" opacity=".2">${g}</g><g fill="none" stroke-width="2.6" stroke-linecap="square" clip-path="url(#past)">${g}</g>` +
+    `<line id="head" y1="2" y2="${height}" stroke="#f3f5fa" stroke-width="1.5"/>`;
+  $('#wave').setAttribute('viewBox', `0 0 ${W} ${height}`);
+  $('#wave').innerHTML = s;
+}
+
+// has core c given up this role (or, without one, any role) by tick k?
+const ownerAt = a => prog.owners[Object.keys(prog.layout).find(f => a >= prog.layout[f][0] && a < prog.layout[f][0] + prog.layout[f][1])];
+const lost = (c, k, role) => run.events.some(e => e[0] === c && e[2] === 3 && e[1] < k && (role === undefined || !ownerAt(e[3]) || ownerAt(e[3]) === role));
+const drives = (c, d) => d.role !== null && partOf(c).roles.some(r => prog.roles[r] === d.role);
+
+function drawTabs() {
+  $('#tabs').replaceChildren(...SCENES.map(s => {
+    const b = el('button', {textContent: s.tab, onclick: () => open(s)});
+    b.setAttribute('aria-pressed', s === scene);
+    return b;
+  }));
+  $('#about').textContent = scene.about;
+  $('#size').textContent = `${prog.words.length} instructions, out of 128 the chip can hold. The highlight shows where each core is right now.`;
+}
+
+function drawCores() {
+  $('#cores').replaceChildren(...cores.map((core, c) => {
+    const card = el('div', {className: 'core panel'});
+    card.style.setProperty('--c', COL[c]);
+    const pick = el('select', {onchange: e => { core.part = +e.target.value; changed(); }}, ...scene.parts.map((p, i) => el('option', {value: i, textContent: p.label, selected: i === core.part})));
+    pick.setAttribute('aria-label', `Part played by core ${c + 1}`);
+    card.append(el('h3', {textContent: `Core ${c + 1}`}), pick, el('div', {className: 'now'}));
+    for (const f of visible()) {
+      if (!partOf(c).roles.includes(prog.owners[f]) || (scene.auto ?? []).includes(f)) continue;
+      core.inputs[f] ??= '0'.repeat(prog.layout[f][1]);
+      const row = el('div', {className: 'bits'}, ...[...core.inputs[f]].map((b, i) => {
+        const k = el('button', {textContent: b, className: b === '1' ? 'one' : '', onclick: () => {
+          const v = [...core.inputs[f]];
+          v[i] = v[i] === '1' ? '0' : '1';
+          core.inputs[f] = v.join('');
+          changed();
+          document.querySelectorAll('.core')[c].querySelector(`[data-b="${f}${i}"]`)?.focus();
+        }});
+        k.dataset.b = f + i;
+        k.setAttribute('aria-label', `${scene.names[f] ?? f}, bit ${i + 1}, is ${b}`);
+        return k;
+      }));
+      card.append(el('div', {className: 'f'}, el('span', {textContent: scene.names[f] ?? f}), row));
+    }
+    return card;
+  }));
+}
+
+function drawProgram() {
+  const loops = code.filter(d => d.body).map(d => d.body), head = el('tr', {}, el('th'), el('th', {textContent: 'Step'}));
+  cores.forEach((_, c) => { const h = el('th', {className: 'k', textContent: c + 1, title: `Core ${c + 1}`}); h.style.color = COL[c]; head.append(h); });
+  $('#prog').replaceChildren(el('thead', {}, head), el('tbody', {}, ...code.map((d, i) => {
+    const tr = el('tr', {}, el('td', {textContent: i + 1}), el('td', {textContent: d.text, className: loops.some(([a, b]) => i >= a && i <= b) ? 'op in' : 'op'}));
+    cores.forEach((_, c) => {
+      const b = el('b', {className: d.role === null ? 'none' : drives(c, d) ? 'own' : ''});
+      b.style.setProperty('--c', COL[c]);
+      b.title = d.role === null ? 'every core does this' : drives(c, d) ? `core ${c + 1} does this` : `core ${c + 1} watches`;
+      tr.append(el('td', {className: 'k'}, b));
+    });
+    return tr;
+  })));
+  marks = [...$('#prog').tBodies[0].rows].map(r => [...r.querySelectorAll('b')]);
+}
+
+function drawHeard() {
+  const rows = visible().map(f => {
+    const [, width] = prog.layout[f], all = run.got.map(g => g[f]);
+    if (all.every(v => v === '·'.repeat(width))) return null;
+    const wire = [...Array(width).keys()].map(i => mode(all.map((v, c) => lost(c, 1e9) || !partOf(c).roles.length ? v[i] : '·').concat(all.map(v => v[i]))));
+    return el('tr', {}, el('th', {textContent: scene.names[f] ?? f}), el('td', {className: 'v'}, ...all.map((v, c) => {
+      const said = partOf(c).roles.includes(prog.owners[f]) && !lost(c, 1e9, prog.owners[f]);
+      const line = el('div', {title: `Core ${c + 1}`}, el('span', {textContent: `${c + 1}  `, style: 'color:var(--free);white-space:pre'}));
+      [...v].forEach((b, i) => line.append(el('span', {textContent: b, className: b !== '·' && b !== wire[i] ? 'miss' : said ? 'said' : ''})));
+      line.style.setProperty('--c', COL[c]);
+      return line;
+    })));
+  });
+  $('#heard').replaceChildren(el('tbody', {}, ...rows.filter(Boolean)));
+}
+const mode = a => { const n = {}; for (const x of a) if (x !== '·') n[x] = (n[x] ?? 0) + 1; return Object.keys(n).sort((p, q) => n[q] - n[p])[0]; };
+
+const list = a => a.length < 2 ? a.join('') : `${a.slice(0, -1).join(', ')} and ${a.at(-1)}`;
+const coreList = a => a.length === 4 ? 'All four cores' : `${a.length > 1 ? 'Cores' : 'Core'} ${list(a.map(c => c + 1))}`;
+function verdict() {
+  const count = (r, code) => [0, 1, 2, 3].map(c => r.events.filter(e => e[0] === c && e[2] === code).length);
+  const fault = code => count(run, code).flatMap((n, c) => n ? [c] : []), out = [];
+  const loser = fault(3), late = fault(4), early = fault(5), clash = fault(6), wrong = fault(7), stuck = run.halted.flatMap((h, c) => h < 0 ? [c] : []);
+  if (short && run.clean.ticks === run.ticks && run.clean.level.every((v, i) => v === run.level[i]))
+    return [false, 'The short made no difference: that wire was already low. Try another moment.'];
+  const they = (a, one, many) => a.length > 1 ? many : one;
+  if (loser.length) out.push(`${coreList(loser)} ${short ? they(loser, 'read back something it didn’t send', 'read back something they didn’t send') : 'sent a 1 but read back a 0'}, so ${they(loser, 'it', 'they')} let go and kept listening.`);
+  if (clash.length) out.push(`${coreList(clash)} saw two cores driving one wire in opposite directions.`);
+  if (wrong.length) out.push(`${coreList(wrong)} noticed a bit that broke the protocol’s rules.`);
+  if (late.length) out.push(`${coreList(late)} noticed something didn’t happen in time.`);
+  if (early.length) out.push(`${coreList(early)} noticed something happened too soon.`);
+  if (short) {
+    const before = count(run.clean, 2), held = count(run, 2).flatMap((n, c) => n > before[c] ? [c] : []);
+    if (held.length) out.push(`${coreList(held)} waited for the wire to come back.`);
+  }
+  if (stuck.length) out.push(`${coreList(stuck)} ${they(stuck, 'is', 'are')} still waiting for a wire to move.`);
+  const bits = f => [...Array(prog.layout[f][1]).keys()];
+  const agree = visible().every(f => bits(f).every(i => new Set(run.got.map(g => g[f][i]).filter(b => b !== '·')).size <= 1));
+  const garbled = short && visible().some(f => run.got.some((g, c) => g[f] !== run.clean.got[c][f]));
+  if (!agree) out.push('The cores did not all end with the same message. Bits that differ are red below.');
+  else if (!stuck.length) {
+    if (garbled) out.push(`All four cores agree on what the wires said, but it isn’t the message that was sent${out.length ? '' : ', and nobody noticed'}.`);
+    else out.push(short ? 'The right message still got through to all four cores.' : 'All four cores ended with the same message.');
+  }
+  return [!!(short || clash.length || wrong.length || late.length || early.length || stuck.length || !agree), out.join(' ')];
+}
+
+let marks = [], seen = [];
+function show() {
+  const n = run.ticks, k = Math.min(n - 1, Math.floor(t)), x = X0 + (W - X0 - 8) * t / n;
+  $('#clip').setAttribute('width', x);
+  $('#head').setAttribute('x1', x);
+  $('#head').setAttribute('x2', x);
+  $('#clock').textContent = `${(t * TICK).toFixed(1)} of ${(n * TICK).toFixed(1)} µs`;
+  seen.forEach(b => b.classList.remove('at'));
+  seen = [];
+  const cards = document.querySelectorAll('.core .now');
+  for (let c = 0; c < 4; c++) {
+    const done = run.halted[c] >= 0 && k >= run.halted[c], at = done ? code.length - 1 : run.pc[4 * k + c], d = code[at];
+    if (marks[at]) marks[at][c].classList.add('at'), seen.push(marks[at][c]);
+    const on = !done && drives(c, d) && !lost(c, k, roleName(d.role)), text = done ? 'Done.' : (on ? d.does : d.sees);
+    cards[c].textContent = (lost(c, k) && !done ? 'Lost its turn. Now ' + text : text[0].toUpperCase() + text.slice(1)) + (done ? '' : '.');
+    cards[c].classList.toggle('on', on);
+  }
+  if (playing) follow(run.pc[4 * k]);
+  const [bad, text] = run.verdict, end = t >= n - 1;
+  $('#verdict').className = end ? bad ? 'bad' : '' : 'wait';
+  const line = end ? text : playing ? 'Talking…' : 'Paused. Drag across the wires to move through time.';
+  if ($('#verdict p').textContent !== line) $('#verdict p').textContent = line;
+  $('#play').textContent = playing ? 'Pause' : end ? 'Replay' : 'Play';
+}
+function follow(i) {
+  const box = $('#progbox'), row = marks[i]?.[0].closest('tr');
+  if (!row || box.scrollHeight <= box.clientHeight) return;
+  const top = row.offsetTop - 34, low = row.offsetTop + row.offsetHeight;
+  if (top < box.scrollTop || low > box.scrollTop + box.clientHeight) box.scrollTop = top - 40;
+}
+
+function frame(now) {
+  if (!playing) return;
+  t += run.ticks * Math.max(0, Math.min(80, now - stamp)) / 14000;
+  stamp = now;
+  if (t >= run.ticks - 1) t = run.ticks - 1, playing = false;
+  show();
+  if (playing) requestAnimationFrame(frame);
+}
+function play(on) { playing = on; stamp = performance.now(); if (on) requestAnimationFrame(frame); show(); }
+
+function drawShorts() {
+  const box = $('#shorts');
+  if (short) return box.replaceChildren(el('button', {className: 'btn short', textContent: `Remove the short on ${prog.wires[short.wire][0]}`, onclick: () => { short = null; changed(); }}));
+  box.replaceChildren(...prog.wires.map(([name], wire) => el('button', {className: 'btn short', textContent: `Short ${name} here`, title: 'Hold this wire low for a moment, starting at the playhead', onclick: () => {
+    const from = t >= run.ticks - 1 ? Math.round(run.ticks * .4) : Math.floor(t);
+    short = {wire, from, to: from + Math.max(12, Math.round(run.ticks * .045))};
+    changed();
+  }})));
+}
+
+// The chip runs again after every change; the page then shows where it ended.
+function changed() {
+  simulate();
+  run.verdict = verdict();
+  drawWave(); drawCores(); drawProgram(); drawHeard(); drawShorts();
+  t = run.ticks - 1;
+  play(false);
+}
+function open(s) {
+  scene = s;
+  prog = PROGRAMS[s.program];
+  code = prog.words.map(decode);
+  cores = s.cores.map(([part, inputs]) => ({part, inputs: {...inputs}}));
+  short = null;
+  drawTabs();
+  changed();
+  $('#progbox').scrollTop = 0;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = 0, play(true);
+}
+
+$('#play').onclick = () => { if (!playing && t >= run.ticks - 1) t = 0; play(!playing); };
+const scrub = e => {
+  const box = $('#wave').getBoundingClientRect(), x = (e.clientX - box.left) / box.width * W;
+  t = Math.max(0, Math.min(run.ticks - 1, (x - X0) / (W - X0 - 8) * run.ticks));
+  play(false);
+};
+$('#wave').onpointerdown = e => { $('#wave').setPointerCapture(e.pointerId); scrub(e); };
+$('#wave').onpointermove = e => { if (e.buttons) scrub(e); };
+let narrowWas = innerWidth < 640;
+addEventListener('resize', () => { if (narrowWas !== innerWidth < 640) narrowWas = !narrowWas, drawWave(), show(); });
+open(SCENES[0]);
+</script>
+</body>
+</html>
