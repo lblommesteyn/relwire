@@ -1,8 +1,23 @@
 # RelWire
 
-**One protocol program. One binary. Every role.**
+**One program for the whole conversation. Every core plays its part.**
 
-**1,000 invented protocols, drawn by a public random beacon after the chip and tools were frozen: 906 work, 64 fail only because they are too fast, 30 do not fit, and none fail for any other reason** (RTL simulation against independent devices; 173 of the 906 need the host to work out a check or invert data). [How and what it leaves out](verification/invented/README.md).
+https://github.com/user-attachments/assets/b1d37338-8e64-42be-b34e-aad16872a09f
+
+Normally, each side of a protocol gets its own code. RelWire runs a single program
+that describes the whole conversation, and each core plays its part: asking,
+answering or listening. It brings
+[choreographic programming](https://en.wikipedia.org/wiki/Choreographic_programming)
+down to the wire, in hardware.
+
+**Does it work for protocols nobody planned for?** We froze the chip and tools, then
+let a public random number invent 1,000 protocols. **906 work**, 64 fail only because
+they are too fast, 30 do not fit, and none fail for any other reason.
+[How we tested it in simulation](verification/invented/README.md).
+
+**What that could be useful for:** talking to a machine the way a discontinued part
+did, standing in for a part that isn't built yet, or listening to two parts and
+flagging a corrupted message.
 
 **Start here:** [how it works and how it was checked](docs/design.md) · [put a new protocol on the chip](docs/new-protocol.md) · [all evidence](COMPETITION_STATUS.md)
 
