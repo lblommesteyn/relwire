@@ -15,11 +15,16 @@ let a public random number invent 1,000 protocols. **906 work**, 64 fail only be
 they are too fast, 30 do not fit, and none fail for any other reason.
 [How we tested it in simulation](verification/invented/README.md).
 
+**What does sharing one program save?** Giving each side its own program takes about
+1.65 times the program memory, measured with our own instruction set. A chip that only
+ever plays one side is better off with a separate program.
+[How we measured it](verification/sharing/README.md).
+
 **What that could be useful for:** talking to a machine the way a discontinued part
 did, standing in for a part that isn't built yet, or listening to two parts and
 flagging a corrupted message.
 
-**Start here:** [how it works and how it was checked](docs/design.md) · [put a new protocol on the chip](docs/new-protocol.md) · [all evidence](COMPETITION_STATUS.md)
+**Start here:** [how it works and how it was checked](docs/design.md) · [put a new protocol on the chip](docs/new-protocol.md) · [what it can't express](docs/limits.md) · [all evidence](COMPETITION_STATUS.md)
 
 ```
 $ python3 host/try.py examples/tutorial.rw --core controller ask=1010 --core device answer=0110 --core none
