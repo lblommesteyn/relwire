@@ -11,7 +11,8 @@ answering or listening. It brings
 down to the wire, in hardware.
 
 **[Try it in your browser](https://lblommesteyn.github.io/relwire/).** The page runs the chip's Verilog. Watch the
-cores take turns, or short a wire and see what they notice.
+cores take turns, or short a wire and see what they notice. You can also
+[look inside the chip in 3D](https://lblommesteyn.github.io/relwire/chip.html).
 
 **Does it work for protocols nobody planned for?** We froze the chip and tools, then
 let a public random number invent 1,000 protocols. **906 work**, 64 fail only because

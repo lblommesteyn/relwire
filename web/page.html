@@ -12,7 +12,7 @@ body { margin:0; background:#000; color:#e9ebef; font:16px/1.5 "Helvetica Neue",
 main { max-width:1180px; margin:0 auto; padding:26px 28px 70px; }
 header { display:grid; grid-template-columns:var(--side) minmax(0,1fr) auto; align-items:baseline; }
 h1 { font-size:32px; line-height:1; letter-spacing:-.03em; margin:0; } h2 { font-size:20px; letter-spacing:-.01em; margin:56px 0 4px; }
-header p { margin:0; max-width:62ch; } header a { font-size:14px; padding-left:30px; }
+header p { margin:0; max-width:62ch; } nav { display:flex; flex-direction:column; align-items:flex-end; gap:6px; padding-left:30px; font-size:14px; }
 p { margin:12px 0; max-width:74ch; }
 a { color:inherit; text-decoration-color:#777; text-underline-offset:3px; } a:hover { text-decoration-color:currentColor; }
 select, button { font:inherit; color:inherit; }
@@ -70,7 +70,7 @@ footer { margin-top:50px; border-top:1px solid var(--rule); font-size:14px; colo
 @media (max-width:760px) {
   main { padding:20px 16px 50px; }
   :root { --side:0px; }
-  header { display:block; } header p { margin:12px 0; } header a { padding:0; }
+  header { display:block; } header p { margin:12px 0; } nav { align-items:flex-start; padding:0; }
   main > #chip { margin-left:-10px; margin-right:-10px; } #chip span { font-size:11px; line-height:15px; padding:0 4px; }
   .row { grid-template-columns:minmax(0,1fr); }
   .wire { height:80px; } .lane > div:first-child { padding:0 0 6px; position:relative; z-index:2; } .names { display:none; }
@@ -83,7 +83,7 @@ footer { margin-top:50px; border-top:1px solid var(--rule); font-size:14px; colo
 <main>
   <header><h1>RelWire</h1>
     <p>A chip with four cores that all run the same program. The program describes a whole conversation on a few wires, and each core is told which part to play. This page runs the chip’s Verilog.</p>
-    <a href="https://github.com/lblommesteyn/relwire">Code and write-up</a></header>
+    <nav><a href="chip.html">See inside the chip in 3D</a><a href="https://github.com/lblommesteyn/relwire">Code and write-up</a></nav></header>
 
   <div id="pick" role="group" aria-label="Protocol"></div>
   <p id="about"></p>
@@ -91,7 +91,7 @@ footer { margin-top:50px; border-top:1px solid var(--rule); font-size:14px; colo
   <div id="chip" role="img" aria-label="The chip’s layout: four coloured cores on the left, the program memory on the right."><!--LAYERS--></div>
   <div id="fig" tabindex="0" role="group" aria-label="Timing diagram. Left and right arrows move the cursor. Number keys short that wire to ground at the cursor."></div>
   <div id="under"><button id="play">Pause</button><p id="verdict" aria-live="polite"></p></div>
-  <p class="cap">The picture is the chip’s real layout. A core lights up while it is driving a wire, and the wire takes its colour. Drag across a wire to short it to ground.</p>
+  <p class="cap">The picture is the chip’s real layout. A core lights up while it is driving a wire, and the wire takes its colour. Drag across a wire to short it to ground. <a href="chip.html">See what each part of the chip does</a>.</p>
 
   <h2>Messages</h2>
   <p>Coloured bits are what that core was given to send. Click one to flip it. The rest is what it read off the wires.</p>

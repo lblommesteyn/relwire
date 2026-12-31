@@ -3,7 +3,7 @@ name: pages
 on:
   push:
     branches: [master]
-    paths: [web/index.html, .github/workflows/pages.yaml]
+    paths: [web/index.html, web/chip.html, web/chip/layout.js, .github/workflows/pages.yaml]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v6
-      - run: mkdir site && cp web/index.html site/
+      - run: mkdir -p site/chip && cp web/index.html web/chip.html site/ && cp web/chip/layout.js site/chip/
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inside the RelWire chip</title>
+<!-- SPDX-License-Identifier: Apache-2.0. The layout comes from chip/layout.js, made by chip/trace.py. -->
+<style>
+:root { color-scheme:dark; --dim:#969daa; --rule:#2c2f36; }
+* { box-sizing:border-box; }
+html, body { height:100%; }
+body { margin:0; background:#000; color:#e9ebef; font:16px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif; display:grid; grid-template:auto minmax(0,1fr) auto / minmax(0,1fr) 350px; height:100dvh; overflow:hidden; }
+header { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 28px; padding:18px 26px 10px; }
+h1 { font-size:24px; letter-spacing:-.025em; line-height:1.1; margin:0 14px 0 0; }
+a { color:inherit; text-decoration-color:#777; text-underline-offset:3px; }
+button { font:inherit; color:var(--dim); background:none; border:0; padding:3px 0; cursor:pointer; text-align:left; }
+button:hover { color:#fff; }
+.tabs { display:flex; flex-wrap:wrap; gap:2px 22px; }
+.tabs button { border-bottom:2px solid transparent; }
+.tabs [aria-pressed=true] { color:#fff; border-color:#fff; }
+:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+header a { margin-left:auto; font-size:14px; }
+#stage { position:relative; min-width:0; min-height:0; overflow:hidden; }
+canvas { position:absolute; inset:0; width:100%; height:100%; display:block; cursor:grab; touch-action:none; outline-offset:-3px; }
+canvas.drag { cursor:grabbing; }
+.tag { position:absolute; left:0; top:0; font-size:15px; line-height:22px; padding:0 8px; background:#000c; color:#fff; white-space:nowrap; pointer-events:none; border-bottom:2px solid; }
+.pin { position:absolute; left:0; top:0; width:1px; background:#fff9; pointer-events:none; }
+#tip { position:absolute; left:0; top:0; background:#fff; color:#000; padding:9px 14px 10px; pointer-events:none; max-width:350px; visibility:hidden; z-index:3; }
+#tip b { display:block; font-size:21px; line-height:1.2; letter-spacing:-.015em; } #tip span { font-size:15px; line-height:1.35; display:block; margin-top:2px; }
+aside { padding:4px 26px 14px 10px; overflow:auto; display:flex; flex-direction:column; }
+#info { min-height:224px; }
+#info h2 { font-size:23px; letter-spacing:-.02em; line-height:1.15; margin:0 0 6px; }
+#info p { margin:0 0 6px; } #info small { color:var(--dim); font-size:14px; }
+#parts { border-top:1px solid var(--rule); }
+#parts button { display:grid; grid-template-columns:22px 1fr auto; align-items:center; width:100%; min-height:33px; border-bottom:1px solid var(--rule); color:#e9ebef; }
+#parts button.on { background:#22252c; } #parts i { width:12px; height:12px; }
+#parts span:last-child { color:var(--dim); font-size:14px; padding-right:4px; }
+footer { grid-column:1 / -1; display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 24px; padding:8px 26px 14px; }
+footer > span { font-size:14px; color:var(--dim); } #reset { margin-left:auto; font-size:14px; text-decoration:underline; text-underline-offset:3px; }
+@media (max-width:820px) {
+  html, body { height:auto; }
+  body { display:block; height:auto; overflow:auto; }
+  header, footer { padding:14px 16px 8px; } header a { margin-left:0; }
+  #stage { height:310px; } aside { padding:10px 16px; } #info { min-height:170px; }
+  .tag { font-size:12px; line-height:17px; padding:0 5px; }
+}
+@media (max-height:700px) and (min-width:821px) { #parts button { min-height:27px; font-size:15px; } #info { min-height:190px; } #info h2 { font-size:20px; } #info p { font-size:15px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Inside the RelWire chip</h1>
+  <div class="tabs" id="who" role="group" aria-label="Which core"></div>
+  <a href="index.html">Back to the simulator</a>
+</header>
+<div id="stage">
+  <canvas id="c" tabindex="0" aria-label="The chip’s layout in 3D. Arrow keys turn it, plus and minus zoom. The list of parts does everything the picture does."></canvas>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="tip" aria-hidden="true"></div>
+</div>
+<aside>
+  <div id="info" aria-live="polite"></div>
+  <div id="parts"></div>
+</aside>
+<footer>
+  <span>One tick, step by step</span>
+  <div class="tabs" id="steps" role="group" aria-label="Steps of one tick"></div>
+  <button id="reset">Reset view</button>
+</footer>
+<script src="chip/layout.js"></script>
+<script>
+// id, name, colour, a few words for the cursor, the whole story
+const PARTS = [
+  ['memory', 'Program memory', '#8a96ae', 'The one program all four cores run', 'Shared. Holds the one program all four cores run: 128 instructions of 26 bits. It is this big because every bit gets its own storage cell, plus the wiring to pick one instruction out of 128.'],
+  ['data', 'Message store', '#4da3ff', 'Bits to send, and bits it has read', 'One per core. Holds the bits this core will send and the bits it has read, 64 in all. Most of its size is the logic that can reach any single bit.'],
+  ['place', 'Place in the program', '#ff9a3d', 'Which instruction it is on', 'One per core. The instruction it is on, its position in the program and its loop counter. This is why cores can sit at different steps of the same program.'],
+  ['decide', 'Decisions', '#ff5c96', 'Is this step mine? Then act', 'One per core. Works out from its roles whether this step is its own or someone else’s, drives a wire or lets go of it, and reports faults.'],
+  ['timer', 'Timer', '#ffe04a', 'Too early, or too late?', 'One per core. Counts the time since the last thing happened, to tell too early from too late.'],
+  ['check', 'Checksum', '#b98cff', 'Adds up a check value', 'One per core. Builds up a check value as the bits go by, which protocols like CAN need.'],
+  ['table', 'Timing table', '#43dd8b', 'How long things may take', 'Shared. Eight numbers that say how long things may take. Changing them changes the speed without touching the program.'],
+  ['wires', 'Wires and tick counter', '#ffffff', 'Pins in, pins out, and the beat', 'Shared. Puts the cores’ outputs on the pins, reads the pins back, notices two cores fighting over a wire, and counts the ticks.'],
+  ['loader', 'Loader', '#35d6e0', 'Takes in the program', 'Shared. Takes in the program, timings, roles and messages before a run, and reads the results back out.'],
+  ['clock', 'Clock wiring', '#b07a4c', 'Keeps everything in step', 'Shared. Carries the beat to every storage cell, so they all change together.'],
+];
+const STEPS = [
+  ['Speak', ['wires'], 'Whatever the cores decided last time goes out on the wires, all at the same moment.'],
+  ['Listen', ['wires'], 'The chip reads the wires back and keeps one copy, so every core sees the same thing.'],
+  ['Fetch', ['memory', 'place'], 'The cores take turns reading their next instruction from the shared memory. Each keeps its own copy to work from.'],
+  ['Compare', ['timer', 'table', 'data', 'check'], 'Each core checks its timer against the timing table and looks up the message bit it needs.'],
+  ['Act', ['decide', 'data', 'place', 'timer', 'check'], 'Each core drives a wire, lets go, or just notes the bit it saw. Then it moves on to its next instruction, or waits where it is.'],
+];
+const $ = s => document.querySelector(s);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const G = LAYOUT.groups, NG = G.length, part = Object.fromEntries(PARTS.map(p => [p[0], p]));
+const jobOf = G.map((g, l) => l < 20 ? g.slice(1) : g), coreOf = G.map((_, l) => l < 20 ? Math.floor(l / 5) : -1);
+const W = 1724.16, H = 710.64, ROW = 3.78, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sum = (j, c, k) => G.reduce((a, g, l) => a + (jobOf[l] === j && (c === null || coreOf[l] === c) ? LAYOUT.stats[g][k] : 0), 0);
+
+// ---- the cells ----
+const raw = Uint8Array.from(atob(LAYOUT.data), c => c.charCodeAt(0)), dv = new DataView(raw.buffer), N = LAYOUT.n;
+const inst = new Float32Array(N * 6);
+// For pointing: what fills most of the neighbourhood, so stray cells don't make the name flicker.
+const Q = 8, GW = Math.ceil(W / Q), GH = Math.ceil(H / Q), count = new Float32Array(GW * GH * NG), clock = G.indexOf('clock');
+for (let i = 0; i < N; i++) {
+  const x = dv.getUint16(6 * i, true) / 20, y = dv.getUint16(6 * i + 2, true) / 20, w = raw[6 * i + 4] / 4, l = raw[6 * i + 5] & 127, bit = raw[6 * i + 5] >> 7;
+  const r = (i * 2654435761 >>> 0) % 997 / 997;
+  inst.set([x, y, w, l === clock ? 17 : bit ? 16 : 3 + 7 * r, l, r], 6 * i);
+  if (l !== clock) count[(Math.floor(y / Q) * GW + Math.floor(x / Q)) * NG + l] += w;
+}
+const near = new Float32Array(GW * GH * NG), region = new Uint8Array(GW * GH).fill(255);
+for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+  let best = 6;
+  for (let l = 0; l < NG; l++) {
+    let s = 0;
+    for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if (x + a >= 0 && x + a < GW && y + b >= 0 && y + b < GH) s += count[((y + b) * GW + x + a) * NG + l] * (a || b ? 1 : 2);
+    near[(y * GW + x) * NG + l] = s;
+    if (s > best && part[jobOf[l]]) best = s, region[y * GW + x] = l;
+  }
+}
+// The middle of the biggest clump of some groups: where their label goes.
+const spots = new Map();
+function middle(ls) {
+  const key = ls.join();
+  if (spots.has(key)) return spots.get(key);
+  let best = -1, at = null;
+  const f = new Float32Array(GW * GH);
+  for (let k = 0; k < GW * GH; k++) for (const l of ls) f[k] += near[k * NG + l];
+  for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) {
+    let s = 0;
+    for (let b = -5; b < 6; b++) for (let a = -5; a < 6; a++) if (x + a >= 0 && x + a < GW && y + b >= 0 && y + b < GH) s += f[(y + b) * GW + x + a] * (1 - Math.hypot(a, b) / 9);
+    if (s > best) best = s, at = [(x + .5) * Q, (y + .5) * Q];
+  }
+  spots.set(key, at);
+  return at;
+}
+
+// ---- WebGL: one box, drawn once per cell ----
+const canvas = $('#c'), gl = canvas.getContext('webgl2', {antialias: true});
+if (!gl) $('#labels').append(el('p', {textContent: 'This picture needs WebGL 2, which this browser doesn’t have. The list of parts still works.', style: 'padding:26px'}));
+const VS = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 box; layout(location=3) in vec2 id;
+uniform mat4 view; uniform vec3 eye; uniform vec4 look[${NG}]; uniform float lift[${NG}];
+out vec3 col;
+void main() {
+  int g = int(id.x + .5);
+  vec3 at = vec3(box.x + p.x * (box.z - .3), box.y + p.y * 3.3, p.z * box.w + lift[g]);
+  vec3 toEye = normalize(eye - at), half_ = normalize(toEye + normalize(vec3(-.35, .55, .8)));
+  float light = n.z > .5 ? .62 + .38 * id.y : n.y < -.5 ? .34 : .22;
+  float shine = pow(max(dot(n, half_), 0.), 40.) * .35;
+  col = look[g].rgb * light * mix(.45, 1., p.z) + look[g].a * shine;
+  gl_Position = view * vec4(at, 1);
+}`;
+const FS = `#version 300 es
+precision highp float; in vec3 col; out vec4 o; void main() { o = vec4(col, 1); }`;
+let U = {}, plate, vao;
+function setup() {
+  const make = (vs, fs) => {
+    const pr = gl.createProgram();
+    for (const [t, s] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+      const sh = gl.createShader(t);
+      gl.shaderSource(sh, s); gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(pr, sh);
+    }
+    gl.linkProgram(pr);
+    return pr;
+  };
+  const box = [];
+  for (const [n, a, b, o] of [[[0, 0, 1], [1, 0, 0], [0, 1, 0], [0, 0, 1]], [[0, -1, 0], [1, 0, 0], [0, 0, 1], [0, 0, 0]], [[0, 1, 0], [1, 0, 0], [0, 0, 1], [0, 1, 0]], [[-1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0, 0]], [[1, 0, 0], [0, 1, 0], [0, 0, 1], [1, 0, 0]]])
+    for (const [s, t] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) box.push(...o.map((v, i) => v + s * a[i] + t * b[i]), ...n);
+  const buffer = d => { const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(d), gl.STATIC_DRAW); return b; };
+  U.cells = make(VS, FS);
+  vao = gl.createVertexArray(); gl.bindVertexArray(vao);
+  buffer(box);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+  buffer(inst);
+  gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 24, 0); gl.vertexAttribDivisor(2, 1);
+  gl.enableVertexAttribArray(3); gl.vertexAttribPointer(3, 2, gl.FLOAT, false, 24, 16); gl.vertexAttribDivisor(3, 1);
+  U.plate = make(`#version 300 es
+layout(location=0) in vec3 p; layout(location=1) in vec3 n; uniform mat4 view; out vec3 col;
+void main() { col = n.z > .5 ? vec3(.030,.034,.044) : n.y < -.5 ? vec3(.13,.14,.17) : vec3(.08,.09,.11); gl_Position = view * vec4(p.x * ${W + 24}. - 12., p.y * ${H + 24}. - 12., p.z * 14. - 14.4, 1); }`.replace(/(\d+\.\d+)\./g, '$1'), FS);
+  plate = gl.createVertexArray(); gl.bindVertexArray(plate);
+  buffer(box);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+  gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+  gl.enable(gl.DEPTH_TEST);
+  for (const [k, p] of [['cells', U.cells], ['plate', U.plate]]) for (const u of ['view', 'eye', 'look', 'lift']) U[k + u] = gl.getUniformLocation(p, u);
+}
+
+// ---- camera ----
+const FOV = .5, HOME = {yaw: -.16, pitch: .92, zoom: 1, x: W / 2, y: H / 2};
+let cam = {...HOME, ...(still ? {} : {yaw: -.75, pitch: .42, zoom: 1.5})}, goal = {...HOME}, view = [], eye = [], width = 1, height = 1;
+const sub = (a, b) => a.map((v, i) => v - b[i]), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = a => { const l = Math.hypot(...a); return a.map(v => v / l); };
+let R, Up, F, dist;
+function aim(d) {
+  const back = [Math.sin(cam.yaw) * Math.cos(cam.pitch), -Math.cos(cam.yaw) * Math.cos(cam.pitch), Math.sin(cam.pitch)];
+  eye = [cam.x + back[0] * d, cam.y + back[1] * d, 10 + back[2] * d];
+  F = back.map(v => -v); R = unit(cross(F, [0, 0, 1])); Up = cross(R, F); dist = d;
+}
+const flat = q => { const v = sub(q, eye), z = dot(v, F), f = 1 / Math.tan(FOV / 2); return [dot(v, R) * f * height / width / z, dot(v, Up) * f / z, z]; };
+function fit() {  // the distance at which the whole chip just fits, at the resting angle
+  const now = cam;
+  cam = {...HOME};
+  let lo = 200, hi = 20000;
+  for (let i = 0; i < 24; i++) {
+    const d = (lo + hi) / 2;
+    aim(d);
+    const ok = [[0, 0, 0], [W, 0, 0], [0, H, 0], [W, H, 0]].every(q => { const [x, y, z] = flat(q); return z > 0 && Math.abs(x) < .95 && y > -.93 && y < .8; });
+    if (ok) hi = d; else lo = d;
+  }
+  cam = now;
+  return hi;
+}
+let base = 2000;
+function matrix() {
+  aim(base / cam.zoom);
+  const f = 1 / Math.tan(FOV / 2), n = dist / 50, far = dist * 6, a = f * height / width, A = (far + n) / (n - far), B = 2 * far * n / (n - far);
+  const tr = -dot(R, eye), tu = -dot(Up, eye), tf = dot(F, eye);
+  view = [R[0] * a, Up[0] * f, -F[0] * A, F[0], R[1] * a, Up[1] * f, -F[1] * A, F[1], R[2] * a, Up[2] * f, -F[2] * A, F[2], tr * a, tu * f, tf * A + B, -tf];
+}
+const screen = q => { const [x, y, z] = flat(q); return [(x + 1) / 2 * width, (1 - y) / 2 * height, z]; };
+function ground(px, py, z) {
+  const t = Math.tan(FOV / 2), a = (2 * px / width - 1) * t * width / height, b = (1 - 2 * py / height) * t;
+  const d = F.map((v, i) => v + R[i] * a + Up[i] * b), k = (z - eye[2]) / d[2];
+  return k > 0 ? [eye[0] + d[0] * k, eye[1] + d[1] * k] : null;
+}
+
+// ---- what is picked ----
+let core = null, job = null, step = -1, hover = null;  // core: null for all, -1 for the shared parts
+const LIFT = 95;
+const picked = l => !!part[jobOf[l]] && (step >= 0 ? STEPS[step][1].includes(jobOf[l]) : (job === null || jobOf[l] === job) && (core === null || coreOf[l] === core));
+const some = () => step >= 0 || job !== null || core !== null;
+const under = l => hover && jobOf[l] === hover.job && (hover.core === null || hover.core === coreOf[l]);
+const rgb = Object.fromEntries(PARTS.map(p => [p[0], [1, 3, 5].map(i => (parseInt(p[2].slice(i, i + 2), 16) / 255) ** 1.15)]));
+const look = new Float32Array(NG * 4), lift = new Float32Array(NG), wantLook = new Float32Array(NG * 4), wantLift = new Float32Array(NG);
+function targets() {
+  for (let l = 0; l < NG; l++) {
+    const c = rgb[jobOf[l]] ?? [.3, .3, .3], lit = hover ? under(l) : picked(l), quiet = hover && picked(l) ? .34 : some() || hover ? .2 : 1;
+    const b = lit ? hover ? 1.25 : jobOf[l] === 'memory' && !some() ? .62 : 1 : quiet;
+    for (let i = 0; i < 3; i++) wantLook[4 * l + i] = lit || quiet > .2 ? c[i] * b : .5 * b + c[i] * b * .3;
+    wantLook[4 * l + 3] = lit ? 1 : .1;
+    wantLift[l] = some() && step < 0 && picked(l) ? LIFT : 0;
+  }
+}
+const title = (j, c) => c >= 0 && c !== null ? `Core ${c + 1}’s ${part[j][1].toLowerCase()}` : part[j][1];
+
+function info() {
+  const box = $('#info'), show = hover ?? (job ? {job, core} : null);
+  if (show && step < 0 || hover) {
+    const own = show.core !== null && show.core >= 0 ? show.core : null, bits = sum(show.job, own, 'flops'), area = sum(show.job, own, 'area');
+    box.replaceChildren(el('h2', {textContent: title(show.job, show.core)}), el('p', {textContent: part[show.job][4]}),
+      el('small', {textContent: `${bits ? `${bits.toLocaleString('en-US')} stored bits, ` : ''}${area < 10 ? area.toFixed(1) : Math.round(area)}% of the chip’s logic`}));
+  } else if (step >= 0) box.replaceChildren(el('h2', {textContent: STEPS[step][0]}), el('p', {textContent: STEPS[step][2]}), el('small', {textContent: `Step ${step + 1} of 5. The chip goes through all five about 4.5 million times a second.`}));
+  else if (core === -1) box.replaceChildren(el('h2', {textContent: 'Shared parts'}), el('p', {textContent: 'The chip has one of each of these, and all four cores use them.'}));
+  else if (core !== null) box.replaceChildren(el('h2', {textContent: `Core ${core + 1}`}), el('p', {textContent: 'All four cores are the same design. Software placed them, and it only cares about keeping wires short, so each one came out a different shape and in several pieces.'}));
+  else box.replaceChildren(el('h2', {textContent: 'The whole chip'}), el('p', {textContent: 'This is the real layout. Each block is one logic cell, coloured by the job it does. Tall blocks store a bit. Heights are exaggerated.'}),
+    el('p', {textContent: 'Click a part to lift it out. Drag to turn, scroll to zoom.'}),
+    el('small', {textContent: 'Stored bits are matched by name. The logic between them goes with whatever it is wired to most.'}));
+  document.querySelectorAll('#parts button').forEach((b, i) => { b.classList.toggle('on', PARTS[i][0] === (hover?.job ?? job) || step >= 0 && !hover && STEPS[step][1].includes(PARTS[i][0])); b.setAttribute('aria-pressed', PARTS[i][0] === job); });
+}
+
+// ---- labels on the chip ----
+let tags = [];
+function relabel() {
+  const items = [];
+  const add = (text, ls, colour) => { if (ls.length) items.push({text, at: middle(ls), z: () => lift[ls[0]] + 17, colour}); };
+  const all = G.map((_, l) => l), jobs = PARTS.map(p => p[0]).filter(j => j !== 'clock');
+  if (step < 0 && job && job !== 'clock' && core === null && sum(job, -1, 'area') === 0) for (let c = 0; c < 4; c++) add(`Core ${c + 1}`, all.filter(l => jobOf[l] === job && coreOf[l] === c), part[job][2]);
+  else if (job !== 'clock' && (width > 500 || some())) for (const j of jobs) add(part[j][1], all.filter(l => jobOf[l] === j && picked(l)), part[j][2]);
+  tags = items.map(i => ({...i, node: el('div', {className: 'tag', textContent: i.text, style: `border-color:${i.colour}`}), stem: el('div', {className: 'pin'})}));
+  $('#labels').replaceChildren(...tags.flatMap(t => [t.stem, t.node]));
+  for (const t of tags) t.w = t.node.offsetWidth, t.h = t.node.offsetHeight;
+}
+function placeLabels() {
+  const taken = [];
+  for (const t of tags) [t.x, t.y] = screen([...t.at, t.z()]);
+  for (const t of [...tags].sort((a, b) => b.y - a.y)) {  // nearest first; the rest move up out of the way
+    const x = Math.max(4, Math.min(width - t.w - 4, t.x - t.w / 2));
+    let y = t.y - 26 - t.h;
+    for (let again = true; again;) {
+      again = false;
+      for (const r of taken) if (x < r.x + r.w + 6 && x + t.w + 6 > r.x && y < r.y + r.h + 4 && y + t.h + 4 > r.y) y = r.y - t.h - 5, again = true;
+    }
+    taken.push({x, y, w: t.w, h: t.h});
+    t.node.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    t.stem.style.transform = `translate(${t.x.toFixed(1)}px,${(y + t.h).toFixed(1)}px)`;
+    t.stem.style.height = `${Math.max(0, t.y - y - t.h).toFixed(1)}px`;
+    t.node.style.opacity = t.stem.style.opacity = hover ? 0 : 1;
+  }
+}
+
+// ---- drawing, only while something moves ----
+let queued = false, last = 0;
+function ask() { if (!queued) queued = true, last = performance.now(), requestAnimationFrame(frame); }
+function frame(now) {
+  queued = false;
+  const k = still ? 1 : 1 - Math.exp(-Math.min(.05, Math.max(.001, (now - last) / 1000)) * 9), slow = still ? 1 : k * .55;
+  let moving = false;
+  last = now;
+  for (const p in goal) { const d = goal[p] - cam[p]; if (Math.abs(d) > (p === 'x' || p === 'y' ? .2 : .0005)) cam[p] += d * (arrived ? k : slow), moving = true; else cam[p] = goal[p]; }
+  if (!moving) arrived = true;
+  for (let i = 0; i < NG * 4; i++) { const d = wantLook[i] - look[i]; if (Math.abs(d) > .003) look[i] += d * k, moving = true; else look[i] = wantLook[i]; }
+  for (let i = 0; i < NG; i++) { const d = wantLift[i] - lift[i]; if (Math.abs(d) > .1) lift[i] += d * k, moving = true; else lift[i] = wantLift[i]; }
+  matrix();
+  if (gl) {
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(U.plate); gl.uniformMatrix4fv(U.plateview, false, view); gl.bindVertexArray(plate); gl.drawArrays(gl.TRIANGLES, 0, 30);
+    gl.useProgram(U.cells); gl.uniformMatrix4fv(U.cellsview, false, view); gl.uniform3fv(U.cellseye, eye); gl.uniform4fv(U.cellslook, look); gl.uniform1fv(U.cellslift, lift);
+    gl.bindVertexArray(vao); gl.drawArraysInstanced(gl.TRIANGLES, 0, 30, N);
+    placeLabels();
+  }
+  if (moving) queued = true, requestAnimationFrame(frame);
+}
+let arrived = still;
+function changed(relabelToo = true) {
+  document.querySelectorAll('#who button').forEach((b, i) => b.setAttribute('aria-pressed', step < 0 && [null, 0, 1, 2, 3, -1][i] === core));
+  document.querySelectorAll('#steps button').forEach((b, i) => b.setAttribute('aria-pressed', i === step));
+  targets(); info();
+  if (relabelToo) relabel();
+  ask();
+}
+const pick = (c, j, s = -1) => { core = c; job = j; step = s; hover = null; tip(null); frameIt(); changed(); };
+// Move in on what was picked.
+function frameIt() {
+  const xs = [], ys = [];
+  for (let k = 0; k < GW * GH; k++) if (region[k] !== 255 && some() && picked(region[k])) xs.push(k % GW * Q), ys.push(Math.floor(k / GW) * Q);
+  const at = (a, f) => a.sort((p, q) => p - q)[Math.floor(f * (a.length - 1))];
+  let to = {x: HOME.x, y: HOME.y, zoom: 1};
+  if (xs.length) {
+    const x0 = at(xs, .02), x1 = at(xs, .98), y0 = at(ys, .02), y1 = at(ys, .98);
+    to = {x: (x0 + x1) / 2, y: (y0 + y1) / 2 + 20, zoom: clamp(Math.min(W / (x1 - x0 + 120), 1.6 * H / (y1 - y0 + 90)) * .9, 1, 2.3)};
+    if (to.zoom === 1) to.x = HOME.x, to.y = HOME.y;
+  }
+  Object.assign(goal, to);
+  arrived = true;
+}
+
+// ---- pointing ----
+function groupAt(px, py) {
+  const at = z => { const q = ground(px, py, z); if (!q) return null; const x = Math.floor(q[0] / Q), y = Math.floor(q[1] / Q); return x >= 0 && y >= 0 && x < GW && y < GH && region[y * GW + x] !== 255 ? [y * GW + x, region[y * GW + x]] : null; };
+  if (some() && step < 0) {  // the lifted parts are in front
+    const up = at(LIFT + 9);
+    if (up && G.some((_, l) => picked(l) && near[up[0] * NG + l] > 14)) return G.map((_, l) => l).filter(picked).sort((a, b) => near[up[0] * NG + b] - near[up[0] * NG + a])[0];
+  }
+  return at(9)?.[1] ?? null;
+}
+function tip(l, x, y) {
+  const t = $('#tip');
+  if (l === null) return void (t.style.visibility = 'hidden');
+  t.replaceChildren(el('b', {textContent: title(jobOf[l], coreOf[l])}), el('span', {textContent: part[jobOf[l]][3]}));
+  const w = t.offsetWidth, h = t.offsetHeight;
+  t.style.transform = `translate(${x + 20 + w > width ? Math.max(0, x - w - 16) : x + 20}px,${Math.max(4, y + 22 + h > height ? y - h - 14 : y + 22)}px)`;
+  t.style.visibility = 'visible';
+}
+function setHover(h) {
+  if (h?.job === hover?.job && h?.core === hover?.core) return;
+  hover = h;
+  changed(false);
+}
+const fingers = new Map();
+let moved = 0, spread = 0;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function zoom(f, px, py) {
+  const before = ground(px, py, 0), z = clamp(goal.zoom * f, .6, 9), r = 1 - goal.zoom / z;
+  if (before) goal.x = clamp(goal.x + (before[0] - goal.x) * r, 0, W), goal.y = clamp(goal.y + (before[1] - goal.y) * r, 0, H);
+  goal.zoom = z;
+  ask();
+}
+const here = e => { const b = canvas.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+canvas.addEventListener('pointerdown', e => { canvas.setPointerCapture(e.pointerId); fingers.set(e.pointerId, here(e)); if (fingers.size === 1) moved = 0; else moved = 99; spread = 0; arrived = true; });
+canvas.addEventListener('pointermove', e => {
+  const [x, y] = here(e), was = fingers.get(e.pointerId);
+  if (!was) {
+    const l = groupAt(x, y);
+    tip(l, x, y);
+    canvas.style.cursor = l === null ? '' : 'pointer';
+    return setHover(l === null ? null : {job: jobOf[l], core: coreOf[l]});
+  }
+  fingers.set(e.pointerId, [x, y]);
+  if (fingers.size === 2) {
+    const [a, b] = [...fingers.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (spread) zoom(d / spread, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+    spread = d;
+    return;
+  }
+  moved += Math.abs(x - was[0]) + Math.abs(y - was[1]);
+  if (moved < 5) return;
+  tip(null); setHover(null); canvas.classList.add('drag');
+  goal.yaw -= (x - was[0]) * .006; goal.pitch = clamp(goal.pitch + (y - was[1]) * .006, .12, 1.55);
+  ask();
+});
+const release = e => {
+  const [x, y] = here(e), click = e.type === 'pointerup' && fingers.size === 1 && moved < 5;
+  fingers.delete(e.pointerId); spread = 0; canvas.classList.remove('drag');
+  if (!click) return;
+  const l = groupAt(x, y);
+  if (l === null || jobOf[l] === job && coreOf[l] === (core ?? -1)) pick(null, null); else pick(coreOf[l] >= 0 ? coreOf[l] : null, jobOf[l]);
+};
+canvas.addEventListener('pointerup', release);
+canvas.addEventListener('pointercancel', release);
+canvas.addEventListener('pointerleave', () => { tip(null); setHover(null); });
+canvas.addEventListener('wheel', e => { e.preventDefault(); arrived = true; zoom(Math.exp(-clamp(e.deltaY, -80, 80) * (e.ctrlKey ? .01 : .003)), ...here(e)); }, {passive: false});
+canvas.addEventListener('keydown', e => {
+  const k = {ArrowLeft: ['yaw', -.12], ArrowRight: ['yaw', .12], ArrowUp: ['pitch', .1], ArrowDown: ['pitch', -.1]}[e.key];
+  if (k) goal[k[0]] += k[1], goal.pitch = clamp(goal.pitch, .12, 1.55); else if (e.key === '+' || e.key === '=') goal.zoom = clamp(goal.zoom * 1.2, .6, 9); else if (e.key === '-') goal.zoom = clamp(goal.zoom / 1.2, .6, 9); else return;
+  e.preventDefault(); ask();
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') pick(null, null); });
+
+['Whole chip', 'Core 1', 'Core 2', 'Core 3', 'Core 4', 'Shared'].forEach((t, i) => $('#who').append(el('button', {textContent: t, onclick: () => pick([null, 0, 1, 2, 3, -1][i], null)})));
+STEPS.forEach((s, i) => $('#steps').append(el('button', {textContent: `${i + 1}. ${s[0]}`, onclick: () => pick(null, null, step === i ? -1 : i)})));
+for (const [j, name, colour] of PARTS) {
+  const area = sum(j, null, 'area');
+  $('#parts').append(el('button', {onclick: () => pick(null, job === j && core === null ? null : j), onpointerenter: e => { if (e.pointerType === 'mouse') setHover({job: j, core: null}); }, onpointerleave: () => setHover(null)},
+    el('i', {style: `background:${colour}`}), el('span', {textContent: name}), el('span', {textContent: `${area < 10 ? area.toFixed(1) : Math.round(area)}%`})));
+}
+$('#reset').onclick = () => { goal = {...HOME}; cam.yaw = Math.atan2(Math.sin(cam.yaw), Math.cos(cam.yaw)); pick(null, null); };
+
+function size() {
+  const b = $('#stage').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1);
+  width = b.width; height = b.height;
+  canvas.width = Math.round(width * d); canvas.height = Math.round(height * d);
+  base = fit();
+  ask();
+}
+if (gl) setup();
+new ResizeObserver(size).observe($('#stage'));
+size();
+targets(); look.set(wantLook);
+changed();
+</script>
+</body>
+</html>
