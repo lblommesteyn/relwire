@@ -10,6 +10,9 @@ answering or listening. It brings
 [choreographic programming](https://en.wikipedia.org/wiki/Choreographic_programming)
 down to the wire, in hardware.
 
+**[Try it in your browser](https://lblommesteyn.github.io/relwire/).** The page runs the chip's Verilog. Watch the
+cores take turns, or short a wire and see what they notice.
+
 **Does it work for protocols nobody planned for?** We froze the chip and tools, then
 let a public random number invent 1,000 protocols. **906 work**, 64 fail only because
 they are too fast, 30 do not fit, and none fail for any other reason.
@@ -24,7 +27,7 @@ ever plays one side is better off with a separate program.
 did, standing in for a part that isn't built yet, or listening to two parts and
 flagging a corrupted message.
 
-**Start here:** [how it works and how it was checked](docs/design.md) · [put a new protocol on the chip](docs/new-protocol.md) · [what it can't express](docs/limits.md) · [all evidence](COMPETITION_STATUS.md)
+**Start here:** [how it works and how it was checked](docs/design.md) · [put a new protocol on the chip](docs/new-protocol.md) · [what it can't express](docs/limits.md) · [compared with the RP2040's PIO](docs/pio.md) · [all evidence](COMPETITION_STATUS.md)
 
 ```
 $ python3 host/try.py examples/tutorial.rw --core controller ask=1010 --core device answer=0110 --core none
