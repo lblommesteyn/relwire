@@ -9,6 +9,7 @@ Verilog, compiled to WebAssembly, and loads programs through the chip's pins.
 | `chip.mjs` | loads the chip, builds the loader's bytes, runs one message |
 | `sim.cc`, `demo.v` | the harness around the RTL |
 | `shim/` | empty thread types: WebAssembly has one thread, Verilator's runtime expects more |
+| `chip/` | pictures of the chip's layout, one at rest and one per lit core, rendered from its placed cells and wires |
 | `images.py` | compiles the programs and records reference runs in Icarus |
 | `check.mjs` | compares the page's chip with those runs |
 | `build.sh` | does all of it |

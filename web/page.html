@@ -6,76 +6,95 @@
 <title>RelWire simulator</title>
 <!-- SPDX-License-Identifier: Apache-2.0. Built by web/build.sh from web/page.html: edit that one. -->
 <style>
-:root { color-scheme:light; --red:#c8102e; --mono:Menlo,Consolas,"DejaVu Sans Mono",monospace; --side:240px; }
+:root { color-scheme:dark; --c1:#5aa9ff; --c2:#ff9a4d; --c3:#45e08f; --c4:#ff5c96; --bad:#ffd21f; --dim:#8f96a3; --rule:#2c2f36; --mono:Menlo,Consolas,"DejaVu Sans Mono",monospace; --side:250px; }
 * { box-sizing:border-box; }
-body { margin:0; background:#fff; color:#000; font:15px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif; }
-main { max-width:1040px; margin:0 auto; padding:30px 24px 60px; }
-header { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid #000; padding-bottom:6px; }
-h1 { font-size:19px; margin:0; } h2 { font-size:15px; margin:34px 0 6px; }
-p { margin:12px 0; max-width:70ch; }
-a { color:#0000c8; }
+body { margin:0; background:#000; color:#e9ebef; font:16px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif; }
+main { max-width:1180px; margin:0 auto; padding:26px 28px 70px; }
+header { display:grid; grid-template-columns:var(--side) minmax(0,1fr) auto; align-items:baseline; }
+h1 { font-size:32px; line-height:1; letter-spacing:-.03em; margin:0; } h2 { font-size:20px; letter-spacing:-.01em; margin:56px 0 4px; }
+header p { margin:0; max-width:62ch; } header a { font-size:14px; padding-left:30px; }
+p { margin:12px 0; max-width:74ch; }
+a { color:inherit; text-decoration-color:#777; text-underline-offset:3px; } a:hover { text-decoration-color:currentColor; }
 select, button { font:inherit; color:inherit; }
-label select { margin-left:6px; }
-:focus-visible { outline:2px solid #0000c8; outline-offset:1px; }
-#fig { position:relative; margin-top:20px; border-top:1px solid #000; border-bottom:1px solid #000; padding:10px 0; }
+:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+#chip { position:relative; margin:14px 0 0; }
+#chip img { display:block; width:100%; height:auto; }
+#chip img + img { position:absolute; left:0; top:0; width:50%; height:100%; mix-blend-mode:screen; opacity:0; }
+#chip span { position:absolute; transform:translate(-50%,-50%); background:#000; font-size:13px; line-height:20px; padding:0 7px; white-space:nowrap; }
+.cap { font-size:14px; color:var(--dim); margin:6px 0 0 var(--side); }
+#pick { margin-top:26px; display:flex; flex-wrap:wrap; gap:4px 26px; }
+#pick button { background:none; border:0; border-bottom:2px solid transparent; padding:3px 0; color:var(--dim); cursor:pointer; }
+#pick button:hover { color:#fff; } #pick [aria-pressed=true] { color:#fff; border-color:#fff; }
+#about { min-height:3em; max-width:none; margin:10px 0 0; }
+#fig { position:relative; margin-top:4px; padding:10px 0; }
 .row { display:grid; grid-template-columns:var(--side) minmax(0,1fr); align-items:center; }
 .row svg { display:block; width:100%; overflow:visible; }
-.row path { fill:none; stroke:#000; vector-effect:non-scaling-stroke; }
-.wire { font:13px var(--mono); height:44px; }
-.wire svg { height:44px; }
-.band { height:20px; position:relative; font-size:12px; }
-.band div { position:absolute; top:0; height:18px; line-height:17px; border:1px solid #000; border-width:0 1px; text-align:center; white-space:nowrap; overflow:hidden; }
-.lane { border-top:1px solid #ccc; padding:5px 0; }
-.lane > div:first-child { display:flex; align-items:center; gap:8px; padding-right:12px; }
-.lane b { width:12px; } .lane select { flex:1; min-width:0; }
-.names { font:10px/16px var(--mono); color:#666; text-align:right; }
-.note { font-size:11.5px; position:absolute; white-space:nowrap; background:#fff; padding:0 3px; line-height:14px; }
+.row path { fill:none; stroke:#7c8493; vector-effect:non-scaling-stroke; }
+.mine path { stroke:var(--k); }
+.wire { font:14px var(--mono); height:62px; }
+.wire svg { height:62px; }
+.band { height:22px; position:relative; font-size:12.5px; color:#c3c8d1; }
+.band div { position:absolute; top:0; height:20px; line-height:20px; border:1px solid #555b67; border-width:0 1px; text-align:center; white-space:nowrap; overflow:hidden; }
+.lane { border-top:1px solid var(--rule); padding:7px 0; }
+.lane > div:first-child { display:flex; align-items:center; gap:10px; padding-right:14px; }
+.lane b { width:14px; font-size:18px; }
+.lane select { flex:1; min-width:0; height:28px; font-size:14px; background:#000; border:1px solid #444a55; border-radius:0; padding:0 4px; }
+.names { font:10px/16px var(--mono); color:var(--dim); text-align:right; }
+.note { font-size:12.5px; position:absolute; white-space:nowrap; background:#000; padding:0 4px; line-height:16px; }
 .over { position:absolute; left:var(--side); right:0; top:0; bottom:0; cursor:crosshair; touch-action:pan-y; }
-#line { position:absolute; top:0; bottom:0; width:1px; background:#000; pointer-events:none; }
-#line span { position:absolute; bottom:-21px; left:0; transform:translateX(-50%); font:11px var(--mono); white-space:nowrap; background:#fff; padding:0 3px; }
-.short { position:absolute; background:repeating-linear-gradient(135deg,var(--red) 0 1.5px,transparent 1.5px 6px); border:1px solid var(--red); pointer-events:none; }
-#verdict { margin:28px 0 0; min-height:3em; max-width:none; }
-#verdict button { margin-left:8px; color:#000; }
+#line { position:absolute; top:0; bottom:0; width:1px; background:#fff; pointer-events:none; }
+#line span { position:absolute; bottom:-20px; left:0; transform:translateX(-50%); font:11px var(--mono); white-space:nowrap; background:#000; padding:0 3px; }
+.short { position:absolute; background:repeating-linear-gradient(135deg,var(--bad) 0 1.5px,transparent 1.5px 6px); border:1px solid var(--bad); pointer-events:none; }
+#under { display:grid; grid-template-columns:var(--side) minmax(0,1fr); margin-top:26px; align-items:start; }
+#under button { justify-self:start; background:none; border:1px solid #666d7a; padding:3px 14px; cursor:pointer; } #under button:hover { background:#fff; color:#000; }
+#verdict { margin:3px 0 0; min-height:4.5em; max-width:none; }
+#verdict button { margin-left:10px; padding:0 8px; }
 .wide { overflow-x:auto; }
-table { border-collapse:collapse; font-size:14px; }
-th, td { text-align:left; vertical-align:top; padding:5px 18px 5px 0; border-bottom:1px solid #ccc; font-weight:400; }
-thead th { border-bottom:1px solid #000; } tbody th { white-space:nowrap; }
-td { font:13px/1.55 var(--mono); }
+table { border-collapse:collapse; font-size:15px; margin-top:14px; }
+th, td { text-align:left; vertical-align:top; padding:7px 24px 7px 0; border-bottom:1px solid var(--rule); font-weight:400; }
+thead th { border-bottom:1px solid #777; } tbody th { white-space:nowrap; } th b { display:inline-block; width:22px; }
+td { font:14px/1.55 var(--mono); }
 td div { max-width:17em; overflow-wrap:anywhere; }
-td button { border:0; border-bottom:1px solid #000; background:none; padding:0 1px; margin-right:2px; font:inherit; cursor:pointer; }
-td button:hover { background:#000; color:#fff; }
-td small { font:12px "Helvetica Neue",Helvetica,Arial,sans-serif; color:#555; }
-.no { color:var(--red); font-weight:700; }
-#prog { columns:2; column-gap:40px; column-rule:1px solid #ccc; font-size:13px; line-height:20px; margin-top:10px; }
+td button { border:0; border-bottom:1px solid currentColor; background:none; padding:0 1px; margin-right:2px; font:inherit; cursor:pointer; }
+td button:hover { background:#fff; color:#000 !important; }
+td small { font:12px "Helvetica Neue",Helvetica,Arial,sans-serif; color:var(--dim); }
+.no { background:var(--bad); color:#000; font-weight:700; }
+#prog { columns:2; column-gap:52px; font-size:14px; line-height:22px; margin-top:16px; }
 #prog div { display:flex; break-inside:avoid; }
-#prog i { font:11px/20px var(--mono); width:28px; flex:none; color:#666; }
+#prog i { font:11px/22px var(--mono); width:30px; flex:none; color:var(--dim); }
 #prog span { flex:1; min-width:0; } #prog .in span { padding-left:16px; }
-#prog u { flex:none; width:17px; height:20px; text-decoration:none; text-align:center; font:12px/20px var(--mono); }
-#prog u.own { font-weight:700; } #prog u.at { background:#000; color:#fff; }
-#prog .head { border-bottom:1px solid #000; break-after:avoid; }
-footer { margin-top:36px; border-top:1px solid #000; font-size:13px; }
-@media (max-width:720px) {
-  main { padding:18px 14px 50px; }
+#prog u { flex:none; width:20px; height:22px; text-decoration:none; text-align:center; font:12px/22px var(--mono); color:#5b616d; }
+#prog u.own { color:var(--c); } #prog u.at { background:var(--c); color:#000; }
+#prog .head { border-bottom:1px solid #777; break-after:avoid; } #prog .head u { font-weight:700; color:var(--c); }
+footer { margin-top:50px; border-top:1px solid var(--rule); font-size:14px; color:var(--dim); }
+@media (max-width:760px) {
+  main { padding:20px 16px 50px; }
   :root { --side:0px; }
+  header { display:block; } header p { margin:12px 0; } header a { padding:0; }
+  main > #chip { margin-left:-10px; margin-right:-10px; } #chip span { font-size:11px; line-height:15px; padding:0 4px; }
   .row { grid-template-columns:minmax(0,1fr); }
-  .wire { height:62px; } .lane > div:first-child { padding:0 0 4px; position:relative; z-index:2; } .names { display:none; }
+  .wire { height:80px; } .lane > div:first-child { padding:0 0 6px; position:relative; z-index:2; } .names { display:none; }
+  #under { display:block; } #verdict { margin-top:14px; }
   #prog { columns:1; }
 }
 </style>
 </head>
 <body>
 <main>
-  <header><h1>RelWire simulator</h1><a href="https://github.com/lblommesteyn/relwire">Code and write-up</a></header>
-  <p>RelWire is a chip with four cores that all run the same program. The program describes a whole conversation on a few wires, and each core is told which part to play. This page runs the chip’s Verilog.</p>
-  <p><label>Protocol <select id="pick"></select></label></p>
-  <p id="about"></p>
-  <p>Drag across a wire to short it to ground. The top traces are the wires; below them is what each core drives, and a grey line means it is only listening.</p>
+  <header><h1>RelWire</h1>
+    <p>A chip with four cores that all run the same program. The program describes a whole conversation on a few wires, and each core is told which part to play. This page runs the chip’s Verilog.</p>
+    <a href="https://github.com/lblommesteyn/relwire">Code and write-up</a></header>
 
+  <div id="pick" role="group" aria-label="Protocol"></div>
+  <p id="about"></p>
+
+  <div id="chip" role="img" aria-label="The chip’s layout: four coloured cores on the left, the program memory on the right."><!--LAYERS--></div>
   <div id="fig" tabindex="0" role="group" aria-label="Timing diagram. Left and right arrows move the cursor. Number keys short that wire to ground at the cursor."></div>
-  <p id="verdict" aria-live="polite"></p>
+  <div id="under"><button id="play">Pause</button><p id="verdict" aria-live="polite"></p></div>
+  <p class="cap">The picture is the chip’s real layout. A core lights up while it is driving a wire, and the wire takes its colour. Drag across a wire to short it to ground.</p>
 
   <h2>Messages</h2>
-  <p>Underlined bits are what that core was given to send. Click one to flip it. The rest is what it read off the wires.</p>
+  <p>Coloured bits are what that core was given to send. Click one to flip it. The rest is what it read off the wires.</p>
   <div class="wide"><table id="table"></table></div>
 
   <h2>Program</h2>
@@ -253,7 +272,7 @@ function verdict() {
   const bits = f => [...Array(prog.layout[f][1]).keys()];
   const agree = visible().every(f => bits(f).every(i => new Set(run.got.map(g => g[f][i]).filter(b => b !== '·')).size <= 1));
   const garbled = short && visible().some(f => run.got.some((g, c) => g[f] !== run.clean.got[c][f]));
-  if (!agree) out.push('The cores did not all end with the same message. Bits that differ are red below.');
+  if (!agree) out.push('The cores did not all end with the same message. Bits that differ are marked in yellow below.');
   else if (!stuck.length) {
     if (garbled) out.push(`All four cores agree on what the wires said, but it isn’t the message that was sent${out.length ? '' : ', and nobody noticed'}.`);
     else out.push(short ? 'The right message still got through to all four cores.' : 'All four cores ended with the same message.');
@@ -262,6 +281,7 @@ function verdict() {
 }
 
 
+const tag = c => el('b', {textContent: c + 1, style: `color:var(--c${c + 1})`});
 const pct = k => `${100 * k / run.ticks}%`;
 const svg = (h, body) => `<svg viewBox="0 0 ${run.ticks} ${h}" preserveAspectRatio="none" style="height:${h}px" aria-hidden="true">${body}</svg>`;
 
@@ -282,6 +302,20 @@ function trace(w, high, low, width, on = () => true) {
   return `<path d="${d}" stroke-width="${width}"/>` + (gap ? `<path d="${gap}" stroke-width="1" stroke-dasharray="2 3"/>` : '');
 }
 
+// A wire, coloured by the core driving it. Where cores share it, their colours alternate.
+const own = m => m ? 31 - Math.clz32(m & -m) : 4;
+function wireTrace(w, high, low) {
+  const d = ['', '', '', '', ''], y = v => v === 1 ? high : v === 0 ? low : (high + low) / 2, v = k => run.level[4 * k + w], o = k => own(run.driver[4 * k + w]), shared = ['', '', '', ''];
+  for (let k = 1, from = 0; k <= run.ticks; k++) {
+    if (k < run.ticks && v(k) === v(from) && run.driver[4 * k + w] === run.driver[4 * from + w]) continue;
+    d[o(from)] += `M${from} ${y(v(from ? from - 1 : 0))}V${y(v(from))}H${k}`;
+    for (let c = o(from) + 1; c < 4; c++) if (run.driver[4 * from + w] >> c & 1) shared[c] += `M${from} ${y(v(from))}H${k}`;
+    from = k;
+  }
+  return [4, 0, 1, 2, 3].map(c => `<path d="${d[c]}" stroke-width="${c === 4 ? 1.6 : 2.6}"${c === 4 ? '' : ` style="stroke:var(--c${c + 1})"`}/>`).join('') +
+    shared.map((p, c) => `<path d="${p}" stroke-width="2.6" stroke-dasharray="7 7" style="stroke:var(--c${c + 1})"/>`).join('');
+}
+
 const side = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--side'));
 let line, wireRows = [];
 function drawFigure() {
@@ -295,23 +329,23 @@ function drawFigure() {
     box.style.width = pct(s.to - s.from + 2 * pad);
     band.append(box);
   }
-  wireRows = prog.wires.map(([name], w) => el('div', {className: 'row wire'}, el('div', {textContent: name}), el('div', {innerHTML: svg(44, trace(w, 9, 35, 1.6))})));
+  wireRows = prog.wires.map(([name], w) => el('div', {className: 'row wire'}, el('div', {textContent: name}), el('div', {innerHTML: svg(62, wireTrace(w, 12, 50))})));
   const lanes = cores.map((core, c) => {
     const pick = el('select', {onchange: e => { core.part = +e.target.value; changed(); document.querySelectorAll('.lane select')[c].focus(); }},
       ...scene.parts.map((p, i) => el('option', {value: i, textContent: p.label, selected: i === core.part})));
     pick.setAttribute('aria-label', `Part played by core ${c + 1}`);
-    const body = prog.wires.map((_, w) => `<path d="M0 ${16 * w + 8}H${run.ticks}" stroke-width="1" style="stroke:#bbb"/>` +
+    const body = prog.wires.map((_, w) => `<path d="M0 ${16 * w + 8}H${run.ticks}" stroke-width="1" style="stroke:#3a3f49"/>` +
       trace(w, 16 * w + 3, 16 * w + 13, 2.6, k => !!(run.driver[4 * k + w] >> c & 1))).join('');
-    const lane = el('div', {innerHTML: svg(16 * n, body), style: 'position:relative'});
+    const lane = el('div', {innerHTML: `<div style="--k:var(--c${c + 1})" class="mine">${svg(16 * n, body)}</div>`, style: 'position:relative'});
     // the first thing that went wrong for this core, at the moment it happened
     const e = run.events.find(e => e[0] === c && e[2] >= 3);
     if (e) {
       const note = el('span', {className: 'note', textContent: {3: 'lets go', 4: 'too late', 5: 'too early', 6: 'clash', 7: 'wrong bit'}[e[2]]});
-      note.style.cssText = `left:${pct(e[1])};top:${8 * n - 7}px;margin-left:4px;${e[2] === 3 && !(short && e[1] >= short.from) ? '' : 'color:var(--red)'}`;
+      note.style.cssText = `left:${pct(e[1])};top:${8 * n - 7}px;margin-left:4px;${e[2] === 3 && !(short && e[1] >= short.from) ? '' : 'color:var(--bad)'}`;
       if (e[1] > run.ticks * .85) note.style.transform = 'translateX(-110%)';
       lane.append(note);
     }
-    return el('div', {className: 'row lane'}, el('div', {}, el('b', {textContent: c + 1}), pick, el('div', {className: 'names', innerHTML: prog.wires.map(([x]) => x).join('<br>')})), lane);
+    return el('div', {className: 'row lane'}, el('div', {}, tag(c), pick, el('div', {className: 'names', innerHTML: prog.wires.map(([x]) => x).join('<br>')})), lane);
   });
   const over = el('div', {className: 'over'});
   line = el('div', {id: 'line'}, el('span'));
@@ -322,7 +356,7 @@ function drawFigure() {
 }
 function shade(w, from, to) {
   const s = el('div', {className: 'short'}), r = wireRows[w];
-  s.style.cssText = `left:${pct(from)};width:max(3px,${pct(to - from)});top:${r.offsetTop + r.offsetHeight - 40}px;height:36px`;
+  s.style.cssText = `left:${pct(from)};width:max(3px,${pct(to - from)});top:${r.offsetTop + r.offsetHeight - 56}px;height:50px`;
   return s;
 }
 
@@ -349,6 +383,7 @@ function down(e) {
 $('#fig').addEventListener('mousemove', e => { if (!e.buttons && e.target.closest('.over')) move(tickAt(e)); });
 $('#fig').addEventListener('keydown', e => {
   if (e.target !== $('#fig')) return;
+  if (e.key.startsWith('Arrow')) setPlaying(false);
   const step = Math.max(1, run.ticks / 200), w = +e.key - 1;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') e.preventDefault(), move(Math.max(0, Math.min(run.ticks - 1, t + (e.key === 'ArrowLeft' ? -step : step))));
   else if (prog.wires[w]) short = {wire: w, from: Math.floor(t), to: Math.floor(t + run.ticks * .045)}, changed();
@@ -357,7 +392,7 @@ $('#fig').addEventListener('keydown', e => {
 function drawTable() {
   const shown = visible().filter(f => run.got.some(g => /[01]/.test(g[f])));
   const head = el('tr', {}, el('th', {textContent: 'Core'}), ...shown.map(f => el('th', {textContent: scene.names[f] ?? f})));
-  const rows = cores.map((core, c) => el('tr', {}, el('th', {textContent: `${c + 1}  ${partOf(c).label}`}), ...shown.map(f => {
+  const rows = cores.map((core, c) => el('tr', {}, el('th', {}, tag(c), partOf(c).label), ...shown.map(f => {
     const got = run.got[c][f], mine = partOf(c).roles.includes(prog.owners[f]), auto = (scene.auto ?? []).includes(f), td = el('td');
     const wire = i => short ? run.clean.got[c][f][i] : mode(run.got.map(g => g[f][i]));
     const read = () => el('div', {}, ...(/[01]/.test(got) ? [...got].map((b, i) => el('span', {textContent: b, className: b !== '·' && wire(i) !== '·' && b !== wire(i) ? 'no' : ''})) : ['–']));
@@ -370,6 +405,7 @@ function drawTable() {
         changed();
         $(`[data-b="${c}${f}${i}"]`)?.focus();
       }});
+      k.style.color = `var(--c${c + 1})`;
       k.dataset.b = `${c}${f}${i}`;
       k.setAttribute('aria-label', `Core ${c + 1}, ${scene.names[f] ?? f}, bit ${i + 1}: ${b}`);
       return k;
@@ -384,9 +420,9 @@ let marks = [], seen = [];
 function drawProgram() {
   const loops = code.filter(d => d.body).map(d => d.body);
   marks = [];
-  $('#prog').replaceChildren(el('div', {className: 'head'}, el('i'), el('span', {textContent: 'Step'}), ...cores.map((_, c) => el('u', {textContent: c + 1}))),
+  $('#prog').replaceChildren(el('div', {className: 'head'}, el('i'), el('span', {textContent: 'Step'}), ...cores.map((_, c) => el('u', {textContent: c + 1, style: `--c:var(--c${c + 1})`}))),
     ...code.map((d, i) => {
-      marks[i] = cores.map((_, c) => el('u', {textContent: d.role === null ? '' : drives(c, d) ? '■' : '·', className: drives(c, d) ? 'own' : ''}));
+      marks[i] = cores.map((_, c) => el('u', {textContent: d.role === null ? '' : drives(c, d) ? '■' : '·', className: drives(c, d) ? 'own' : '', style: `--c:var(--c${c + 1})`}));
       return el('div', {className: loops.some(([a, b]) => i >= a && i <= b) ? 'in' : ''}, el('i', {textContent: i + 1}), el('span', {textContent: d.text}), ...marks[i]);
     }));
 }
@@ -399,6 +435,28 @@ function move(k) {
   seen = cores.map((_, c) => marks[run.halted[c] >= 0 && t >= run.halted[c] ? code.length - 1 : run.pc[4 * Math.floor(t) + c]]?.[c]).filter(Boolean);
   seen.forEach(b => b.classList.add('at'));
 }
+
+// The cursor plays through the message; pointing at the diagram takes it over.
+const LAYERS = [...document.querySelectorAll('#chip img + img')], glow = [0, 0, 0, 0], SECONDS = 14;
+let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches, held = false, before = 0;
+function frame(now) {
+  const dt = Math.min(.05, (now - before) / 1000), from = Math.floor(t);
+  before = now;
+  if (playing && !held) move((t + dt * run.ticks / SECONDS) % run.ticks);
+  // Light a core if it drove anything just now, and fade slowly so that fast bits don't flicker.
+  const back = Math.max(0, Math.min(from, Math.floor(t) - Math.ceil(run.ticks / 90)));
+  for (let c = 0; c < 4; c++) {
+    let on = 0;
+    for (let k = back; k <= t && !on; k++) for (let w = 0; w < prog.wires.length; w++) on |= run.driver[4 * k + w] >> c & 1;
+    glow[c] += (on - glow[c]) * (1 - Math.exp(-dt / (on ? .12 : .45)));
+    LAYERS[c].style.opacity = glow[c].toFixed(3);
+  }
+  requestAnimationFrame(frame);
+}
+const setPlaying = on => { playing = on; $('#play').textContent = on ? 'Pause' : 'Play'; };
+$('#play').onclick = () => setPlaying(!playing);
+$('#fig').addEventListener('pointerenter', () => held = true);
+$('#fig').addEventListener('pointerleave', () => held = false);
 
 // The chip runs again after every change.
 function changed() {
@@ -417,13 +475,15 @@ function open(s) {
   cores = s.cores.map(([part, inputs]) => ({part, inputs: {...inputs}}));
   short = null;
   $('#about').textContent = s.about;
-  $('#size').textContent = `This is all of it: ${prog.words.length} steps, loaded once and run by all four cores. ■ means the core does the step, · means it watches for it. The black squares follow the cursor in the diagram.`;
+  [...$('#pick').children].forEach((b, i) => b.setAttribute('aria-pressed', SCENES[i] === s));
+  $('#size').textContent = `This is all of it: ${prog.words.length} steps, loaded once and run by all four cores. ■ means the core does the step, · means it watches for it. The filled squares follow the cursor in the diagram.`;
   changed();
-  move((run.events.find(e => e[2] === 3)?.[1] ?? run.ticks * .4));
+  move(playing ? 0 : run.events.find(e => e[2] === 3)?.[1] ?? run.ticks * .4);
 }
-$('#pick').append(...SCENES.map((s, i) => el('option', {value: i, textContent: s.tab, selected: i === 1})));
-$('#pick').onchange = e => open(SCENES[e.target.value]);
+$('#pick').append(...SCENES.map(s => el('button', {textContent: s.tab, onclick: () => open(s)})));
 open(SCENES[1]);
+setPlaying(playing);
+requestAnimationFrame(frame);
 let width = innerWidth;
 addEventListener('resize', () => { if (innerWidth !== width) width = innerWidth, drawFigure(), move(t); });
 </script>
